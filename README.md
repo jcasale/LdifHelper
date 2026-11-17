@@ -1,6 +1,6 @@
 # LdifHelper
 
-[![NuGet](https://img.shields.io/nuget/v/LdifHelper.svg)](https://www.nuget.org/packages/LdifHelper/) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![NuGet](https://img.shields.io/nuget/v/LdifHelper.svg)](https://www.nuget.org/packages/LdifHelper/) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A library for reading and writing RFC 2849 LDIF files.
 
@@ -8,169 +8,125 @@ A library for reading and writing RFC 2849 LDIF files.
 
 ### Reading
 
-```csharp
-using System;
-using System.IO;
-using System.Text;
-using System.Text.RegularExpressions;
+LDIF content is read by passing a `TextReader` to the deserializer, which returns each record as an `LdifRecord`, the abstract base class shared by all record classes.
+The deserializer optionally accepts an `LdifReaderOptions` instance to control its behavior.
 
+```csharp
 using LdifHelper;
 
-internal class Program
+const string content =
+    """
+    version: 1
+
+    dn: CN=Ada Lovelace,OU=users,DC=company,DC=com
+    changetype: add
+    objectclass: top
+    objectclass: person
+    objectclass: organizationalPerson
+    title;lang-en: Mathematician and Writer
+
+    dn: CN=Niklaus Wirth,OU=users,DC=company,DC=com
+    control: 1.2.840.113556.1.4.805 true
+    changetype: delete
+
+    dn: CN=Leonardo Pisano Bigollo,OU=users,DC=company,DC=com
+    control: 1.3.6.1.1.13.1 true:: MCAEDXBvc3RhbEFkZHJlc3MED3RlbGVwaG9uZU51bWJlcg==
+    control: 1.3.6.1.1.13.2 true:: MCAEDXBvc3RhbEFkZHJlc3MED3RlbGVwaG9uZU51bWJlcg==
+    changetype: modify
+    add: postaladdress
+    postaladdress: 2400 Fulton St, San Francisco, CA 94118, USA
+    -
+    add: telephonenumber
+    telephonenumber: +1 415 555 1234
+    telephonenumber: +1 628 555 0000
+    -
+
+    dn: CN=Sophie Germain,OU=users,DC=company,DC=com
+    control: 1.3.6.1.1.13.2 false
+    changetype: modrdn
+    newrdn: CN=Sophie Germain
+    deleteoldrdn: 1
+    newsuperior: OU=admins,DC=company,DC=com
+
+    """;
+
+using var reader = new StringReader(content);
+
+await foreach (var record in LdifSerializer.DeserializeAsyncEnumerable(reader))
 {
-    /// <summary>
-    /// Pattern splits a distinguished name on the first unescaped comma.
-    /// </summary>
-    private static readonly Regex DistinguishedNameRegex =
-        new(@"\s*(?<=[^\\]),\s*(?=\w+\s*=\s*)", RegexOptions.Compiled, TimeSpan.FromSeconds(1));
-
-    private static void Main()
-    {
-        // Open and parse an ASCII encoded file. Use 1252 when reading Microsoft's ldifde.exe output.
-        using var streamReader = new StreamReader("input.ldif", Encoding.GetEncoding(20127), false);
-
-        foreach (var changeRecord in LdifReader.Parse(streamReader))
-        {
-            if (changeRecord is ChangeAdd changeAdd)
-            {
-                Console.WriteLine($"Adding {changeAdd.DistinguishedName}");
-                foreach (var attribute in changeAdd)
-                {
-                    Console.WriteLine($"  * {attribute.AttributeType}");
-                    foreach (var value in attribute)
-                    {
-                        Console.WriteLine($"    - {value}");
-                    }
-                }
-
-                continue;
-            }
-
-            if (changeRecord is ChangeDelete changeDelete)
-            {
-                Console.WriteLine($"Deleting {changeDelete.DistinguishedName}");
-
-                continue;
-            }
-
-            if (changeRecord is ChangeModDn changeModDn)
-            {
-                var components = DistinguishedNameRegex.Split(changeModDn.DistinguishedName, 2);
-                if (components.Length != 2)
-                {
-                    throw new InvalidOperationException(
-                        $"Invalid distinguished name found for {changeModDn.DistinguishedName}.");
-                }
-
-                // Only the newsuperior field is optional.
-                var newDistinguishedName =
-                    changeModDn.NewSuperior is null
-                        ? $"{changeModDn.NewRdn},{changeModDn.DistinguishedName.Substring(components[0].Length + 1)}"
-                        : $"{changeModDn.NewRdn},{changeModDn.NewSuperior}";
-
-                Console.WriteLine($"Renaming {changeModDn.DistinguishedName}");
-                Console.WriteLine($"  * New DN: {newDistinguishedName}.");
-                Console.WriteLine($"  * Delete old rdn: {changeModDn.DeleteOldRdn}.");
-
-                continue;
-            }
-
-            if (changeRecord is ChangeModify changeModify)
-            {
-                Console.WriteLine($"Modifying {changeModify.DistinguishedName}");
-                foreach (var modSpec in changeModify.ModSpecs)
-                {
-                    switch (modSpec.ModSpecType)
-                    {
-                        case ModSpecType.Add:
-                            Console.WriteLine($"  * Adding the following values to {modSpec.AttributeType}:");
-                            foreach (var value in modSpec)
-                            {
-                                Console.WriteLine($"    - {value}");
-                            }
-
-                            break;
-
-                        case ModSpecType.Delete:
-                            if (modSpec.Count == 0)
-                            {
-                                Console.WriteLine($"  * Deleting all values from {modSpec.AttributeType}.");
-                            }
-                            else
-                            {
-                                Console.WriteLine($"  * Deleting the following values from {modSpec.AttributeType}:");
-                                foreach (var value in modSpec)
-                                {
-                                    Console.WriteLine($"    - {value}");
-                                }
-                            }
-
-                            break;
-
-                        case ModSpecType.Replace:
-                            Console.WriteLine($"  * Replacing all values from {modSpec.AttributeType}:");
-                            foreach (var value in modSpec)
-                            {
-                                Console.WriteLine($"    - {value}");
-                            }
-
-                            break;
-
-                        default:
-                            throw new InvalidOperationException(
-                                $"Unknown mod-spec type: {modSpec.ModSpecType}.");
-                    }
-                }
-            }
-            else
-            {
-                throw new InvalidOperationException(
-                    $"Unknown change record type: {changeRecord.GetType().BaseType}.");
-            }
-        }
-    }
+    Console.WriteLine(record);
 }
 ```
 
 ### Writing
 
+LDIF content is written by passing a `TextWriter` and a collection of `LdifRecord` instances to the serializer.
+The serializer optionally accepts an `LdifWriterOptions` instance to control its output, such as line folding.
+
 ```csharp
-using System.Collections;
-using System.Collections.Generic;
-using System.DirectoryServices;
-using System.IO;
-using System.Text;
 using LdifHelper;
 
-internal class Program
-{
-    private static void Main()
-    {
-        using var fileStream = new FileStream("output.ldif", FileMode.Create);
-        using var streamWriter = new StreamWriter(fileStream, Encoding.ASCII);
-        using var directorySearcher = new DirectorySearcher();
+using System.Text;
 
-        foreach (SearchResult searchResult in directorySearcher.FindAll())
-        {
-            var ldifAttributes = new List<LdifAttribute>();
-            foreach (DictionaryEntry dictionaryEntry in searchResult.Properties)
-            {
-                var values = new List<object>();
-                foreach (var value in (ResultPropertyValueCollection)dictionaryEntry.Value)
-                {
-                    /*
-                     * The library does not make assumptions on what the string representation of an object should be.
-                     * All types must be converted to either a string or byte[] before being boxed.
-                     */
-                    values.Add(value is byte[] ? value : value.ToString());
-                }
+var controlValue = Convert.FromBase64String("MCAEDXBvc3RhbEFkZHJlc3MED3RlbGVwaG9uZU51bWJlcg==");
 
-                ldifAttributes.Add(new LdifAttribute((string)dictionaryEntry.Key, values));
-            }
+LdifRecord[] records =
+[
+    new ChangeAddRecord(
+        "CN=Ada Lovelace,OU=users,DC=company,DC=com",
+        [],
+        [
+            new AttrvalSpec("objectclass", [], "top", false),
+            new AttrvalSpec("objectclass", [], "person", false),
+            new AttrvalSpec("objectclass", [], "organizationalPerson", false),
+            new AttrvalSpec("title", ["lang-en"], "Mathematician and Writer", false)
+        ]),
+    new ChangeDeleteRecord(
+        "CN=Niklaus Wirth,OU=users,DC=company,DC=com",
+        [new LdapControl("1.2.840.113556.1.4.805", true)]),
+    new ChangeModifyRecord(
+        "CN=Leonardo Pisano Bigollo,OU=users,DC=company,DC=com",
+        [
+            new LdapControl("1.3.6.1.1.13.1", true, controlValue),
+            new LdapControl("1.3.6.1.1.13.2", true, controlValue)
+        ],
+        [
+            new ModSpecAddEntry(
+                "postaladdress",
+                [],
+                [
+                    new AttrvalSpec("postaladdress", [], "2400 Fulton St, San Francisco, CA 94118, USA", false)
+                ]),
+            new ModSpecAddEntry(
+                "telephonenumber",
+                [],
+                [
+                    new AttrvalSpec("telephonenumber", [], "+1 415 555 1234", false),
+                    new AttrvalSpec("telephonenumber", [], "+1 628 555 0000", false)
+                ])
+        ]),
+    new ChangeModDnRecord(
+        "CN=Sophie Germain,OU=users,DC=company,DC=com",
+        [new LdapControl("1.3.6.1.1.13.2", false)],
+        "CN=Sophie Germain",
+        true,
+        "OU=admins,DC=company,DC=com")
+];
 
-            var changeAdd = new ChangeAdd(searchResult.Path.Substring(7), ldifAttributes);
-            streamWriter.WriteLine(changeAdd.Dump());
-        }
-    }
-}
+var strictUtf8 = new UTF8Encoding(false, true);
+await using var streamWriter = new StreamWriter("output.ldif", false, strictUtf8);
+var options = new LdifWriterOptions { FoldLines = false };
+await LdifSerializer.SerializeAsync(streamWriter, records, options);
 ```
+
+## Notes
+
+* The deserializer optionally accepts `change-add` records without any `attrval-spec` entries, contrary to RFC 2849. This accommodates output from Active Directory's `ldifde.exe` utility when the caller has permission to enumerate an object but lacks permission to read its attributes.
+* The deserializer accepts unsafe plain-text values that the serializer encodes as Base64 when written.
+* The deserializer treats a bare CR as a line break, which is less restrictive than RFC 2849, where `SEP` permits only CRLF or LF.
+* The deserializer identifies values represented as URLs but does not attempt to retrieve their contents.
+* The deserializer accepts unsafe URLs due to ambiguities in RFC 2849 regarding URL syntax.
+* The deserializer silently interprets an `ldif-change-record` in an `ldif-content` file as an `ldif-attrval-record`. RFC 2849 specifies that a file contains either entries or changes, "but not both." If the first record does not contain `changetype:`, the file is interpreted as `ldif-content`. Subsequent `changetype:` lines are treated as attributes named `changetype`, with values such as `add`, `delete`, `modify`, or `moddn`. The reverse combination produces an error, resulting in asymmetric validation. Neither RFC 2849 nor RFC 4512 prohibits an LDAP directory server from defining an attribute named `changetype`. Consequently, the deserializer must make an assumption when parsing begins.
+* The serializer does not preserve round-trip fidelity for `modrdn` and `moddn` records. Both deserialize into the same record type and are subsequently serialized as `moddn`.
+* The API accepts only `TextReader` and `TextWriter`, relying on the caller to enforce strict UTF-8 decoding. It cannot detect when invalid UTF-8 sequences have been silently replaced with `U+FFFD`.
+* The change-modify record requires attribute-value lines to match the attribute name and options specified by the corresponding mod-spec, which is more restrictive than RFC 2849.

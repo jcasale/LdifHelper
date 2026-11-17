@@ -1,40 +1,97 @@
-﻿namespace LdifHelper;
-
-using System.Collections.Generic;
-using System.Linq;
+namespace LdifHelper;
 
 /// <summary>
-/// Represents constants used by the assembly.
+/// Represents LDIF (LDAP Data Interchange Format) related constants.
 /// </summary>
-public static class Constants
+internal static class Constants
 {
     /// <summary>
-    /// Gets the maximum line length before a wrap is required.
+    /// Represents the changetype value <i>add</i>.
     /// </summary>
-    /// <value>The maximum line length before a wrap is required.</value>
-    public static int MaxLineLength => 76;
+    public const string ChangeTypeAdd = "add";
 
     /// <summary>
-    /// Gets a collection of integers representing the ASCII characters deemed unsafe as the non leading character in a string.
+    /// Represents the changetype value <i>delete</i>.
     /// </summary>
-    /// <value>The collection of integers representing the ASCII characters deemed unsafe as the non leading character in a string.</value>
-    public static HashSet<int> UnsafeAsciiChars { get; } = new(new[] { 0, 10, 13 });
+    public const string ChangeTypeDelete = "delete";
 
     /// <summary>
-    /// Gets a collection of integers representing the ASCII characters deemed unsafe as the leading character in a string.
+    /// Represents the changetype value <i>moddn</i>.
     /// </summary>
-    /// <value>The collection of integers representing the ASCII characters deemed unsafe as the leading character in a string.</value>
-    public static HashSet<int> UnsafeAsciiInitChars { get; } = new(new[] { 0, 10, 13, 32, 58, 60 });
+    public const string ChangeTypeModDn = "moddn";
 
     /// <summary>
-    /// Gets a collection of integers representing the ASCII characters deemed safe as the non leading character in a string.
+    /// Represents the changetype value <i>modify</i>.
     /// </summary>
-    /// <value>The collection of integers representing the ASCII characters deemed safe as the non leading character in a string.</value>
-    public static HashSet<int> SafeAsciiChars { get; } = new(Enumerable.Range(1, 127).Except(UnsafeAsciiChars));
+    public const string ChangeTypeModify = "modify";
 
     /// <summary>
-    /// Gets a collection of integers representing the ASCII characters deemed safe as the leading character in a string.
+    /// Represents the changetype value <i>modrdn</i>.
     /// </summary>
-    /// <value>The collection of integers representing the ASCII characters deemed safe as the leading character in a string.</value>
-    public static HashSet<int> SafeAsciiInitChars { get; } = new(Enumerable.Range(1, 127).Except(UnsafeAsciiInitChars));
+    public const string ChangeTypeModRdn = "modrdn";
+
+    /// <summary>
+    /// Represents the keyword of a <i>dn-spec</i> line.
+    /// </summary>
+    public const string KeywordDn = "dn";
+
+    /// <summary>
+    /// Represents the keyword of a <i>newrdn</i> line.
+    /// </summary>
+    public const string KeywordNewRdn = "newrdn";
+
+    /// <summary>
+    /// Represents the name of a <i>newsuperior</i> line.
+    /// </summary>
+    public const string KeywordNewSuperior = "newsuperior";
+
+    /// <summary>
+    /// Represents the prefix for a <i>changetype</i> line.
+    /// </summary>
+    public const string PrefixChangeType = "changetype:";
+
+    /// <summary>
+    /// Represents the prefix for a <i>control</i> line.
+    /// </summary>
+    public const string PrefixControl = "control:";
+
+    /// <summary>
+    /// Represents the prefix for a <i>deleteoldrdn</i> line.
+    /// </summary>
+    public const string PrefixDeleteOldRdn = "deleteoldrdn:";
+
+    /// <summary>
+    /// Represents the prefix for a <i>dn-spec</i> line.
+    /// </summary>
+    public const string PrefixDnSpec = KeywordDn + ":";
+
+    /// <summary>
+    /// Represents the prefix for a <i>mod-spec add</i> line.
+    /// </summary>
+    public const string PrefixModSpecAdd = "add:";
+
+    /// <summary>
+    /// Represents the prefix for a <i>mod-spec delete</i> line.
+    /// </summary>
+    public const string PrefixModSpecDelete = "delete:";
+
+    /// <summary>
+    /// Represents the prefix for a <i>mod-spec replace</i> line.
+    /// </summary>
+    public const string PrefixModSpecReplace = "replace:";
+
+    /// <summary>
+    /// Represents the prefix for a <i>newrdn</i> line.
+    /// </summary>
+    public const string PrefixNewRdn = KeywordNewRdn + ":";
+
+    /// <summary>
+    /// Represents the prefix for a <i>newsuperior</i> line.
+    /// </summary>
+    public const string PrefixNewSuperior = KeywordNewSuperior + ":";
+
+    /// <summary>
+    /// Represents the prefix for a <i>version-spec</i> line.
+    /// </summary>
+    public const string PrefixVersionSpec = "version:";
 }

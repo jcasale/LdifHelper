@@ -1,0 +1,4 @@
+[*.cs]
+dotnet_diagnostic.CA2007.severity = none # Do not directly await a Task.
+
+dotnet_diagnostic.MA0004.severity = none # Use Task.ConfigureAwait.

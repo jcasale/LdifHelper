@@ -1,22 +1,27 @@
-﻿namespace LdifHelper;
+namespace LdifHelper;
 
 /// <summary>
-/// Represents the type of mod-spec operation for an RFC2849 change-modify record.
+/// Represents the possible LDIF mod-spec types.
 /// </summary>
-public enum ModSpecType
+internal enum ModSpecType
 {
     /// <summary>
-    /// Represents an add mod-spec.
+    /// Represents the default, unused type.
+    /// </summary>
+    None = 0,
+
+    /// <summary>
+    /// Represents a change-add entry.
     /// </summary>
     Add,
 
     /// <summary>
-    /// Represents a delete mod-spec.
+    /// Represents a change-delete entry.
     /// </summary>
     Delete,
 
     /// <summary>
-    /// Represents a replace mod-spec.
+    /// Represents a change-replace entry.
     /// </summary>
     Replace
 }

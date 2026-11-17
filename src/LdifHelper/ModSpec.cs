@@ -1,88 +1,89 @@
-﻿namespace LdifHelper;
+namespace LdifHelper;
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.ComponentModel;
+using System.Text;
 
 /// <summary>
-/// Represents a mod-spec operation for an RFC2849 change-modify record.
+/// Represents the base class for a mod-spec in a change-modify LDIF (LDAP Data Interchange Format) change record.
 /// </summary>
-public class ModSpec : IEnumerable<object>
+public abstract record ModSpec : AttributeDescription
 {
-    /// <summary>
-    /// Represents the attribute values for the mod-spec operation.
-    /// </summary>
-    private readonly List<object> attributeValues;
+    private static readonly MultisetComparer<AttrvalSpec> AttributeComparer = new(EqualityComparer<AttrvalSpec>.Default);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ModSpec"/> class.
     /// </summary>
-    /// <param name="modSpecType">The type of mod-spec operation.</param>
-    /// <param name="attributeType">The attribute type associated with the mod-spec operation.</param>
-    /// <param name="attributeValues">The attribute values associated with the mod-spec operation.</param>
-    public ModSpec(ModSpecType modSpecType, string attributeType, IEnumerable<object> attributeValues)
+    /// <param name="name">The attribute name.</param>
+    /// <param name="options">A collection of zero or more attribute options.</param>
+    /// <param name="attributes">A collection of zero or more attribute-value specifications, each with the same name and options as the mod-spec.</param>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="name"/> is not a valid attribute name, an option is not valid, an attribute is <see langword="null"/>, or an attribute has a different name or different options than the mod-spec.</exception>
+    private protected ModSpec(string name, IEnumerable<string> options, IEnumerable<AttrvalSpec> attributes)
+        : base(name, options)
     {
-        if (!Enum.IsDefined(typeof(ModSpecType), modSpecType))
-        {
-            throw new InvalidEnumArgumentException(nameof(modSpecType), (int)modSpecType, typeof(ModSpecType));
-        }
+        ArgumentNullException.ThrowIfNull(attributes);
 
-        if (string.IsNullOrWhiteSpace(attributeType))
-        {
-            throw new ArgumentException("Value cannot be null or whitespace.", nameof(attributeType));
-        }
+        Attributes = [.. attributes];
 
-        this.ModSpecType = modSpecType;
-        this.AttributeType = attributeType;
-        this.attributeValues = attributeValues is null ? new List<object>() : new List<object>(attributeValues);
+        ArgumentException.ThrowIfAnyNull(Attributes, nameof(attributes));
 
-        if (this.ModSpecType == ModSpecType.Add
-            && this.attributeValues.Count == 0)
+        foreach (var attribute in Attributes)
         {
-            throw new InvalidOperationException("At least one attribute value must be present with an Add mod-spec.");
+            if (!string.Equals(Name, attribute.Name, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException($"The attribute-value specification \"{attribute.Name}\" has a different name than the mod-spec \"{Name}\".", nameof(attributes));
+            }
+
+            if (!StringMultisetComparer.OrdinalIgnoreCase.Equals(Options, attribute.Options))
+            {
+                throw new ArgumentException($"The attribute-value specification \"{attribute.Name}\" has different options than the mod-spec.", nameof(attributes));
+            }
         }
     }
 
     /// <summary>
-    /// Gets the attribute type for the mod-spec operation.
+    /// Gets the attribute-value specifications.
     /// </summary>
-    /// <value>The attribute type for the mod-spec operation.</value>
-    public string AttributeType { get; }
+    public IReadOnlyList<AttrvalSpec> Attributes { get; }
+
+    /// <inheritdoc/>
+    public virtual bool Equals(ModSpec? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        if (other is null)
+        {
+            return false;
+        }
+
+        if (!base.Equals(other))
+        {
+            return false;
+        }
+
+        return AttributeComparer.Equals(Attributes, other.Attributes);
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode() => HashCode.Combine(base.GetHashCode(), AttributeComparer.GetHashCode(Attributes));
 
     /// <summary>
-    /// Gets the attribute values for the mod-spec operation.
+    /// Appends the members of the record to the specified builder, representing collections by their counts.
     /// </summary>
-    /// <value>The attribute values for the mod-spec operation.</value>
-    public IEnumerable<object> AttributeValues => this.attributeValues;
+    /// <param name="builder">The builder to append the members to.</param>
+    /// <returns><see langword="true"/> if members were appended; otherwise, <see langword="false"/>.</returns>
+    protected override bool PrintMembers(StringBuilder builder)
+    {
+        ArgumentNullException.ThrowIfNull(builder);
 
-    /// <summary>
-    /// Gets the number of attribute values in the mod-spec operation.
-    /// </summary>
-    /// <value>The number of attribute values in the mod-spec operation.</value>
-    public int Count => this.attributeValues.Count;
+        if (base.PrintMembers(builder))
+        {
+            builder.Append(", ");
+        }
 
-    /// <summary>
-    /// Gets the type of mod-spec operation.
-    /// </summary>
-    /// <value>The type of mod-spec operation.</value>
-    public ModSpecType ModSpecType { get; }
+        builder.Append("Attributes (count) = ").Append(Attributes.Count);
 
-    /// <summary>
-    /// Returns an enumerator that iterates through the attribute values in the mod-spec operation.
-    /// </summary>
-    /// <returns>An enumerator that can be used to iterate through the attribute values in the mod-spec operation.</returns>
-    public IEnumerator<object> GetEnumerator() => this.attributeValues.GetEnumerator();
-
-    /// <summary>
-    /// Returns an enumerator that iterates through the attribute values in the mod-spec operation.
-    /// </summary>
-    /// <returns>An enumerator that can be used to iterate through the attribute values in the mod-spec operation.</returns>
-    IEnumerator IEnumerable.GetEnumerator() => this.GetEnumerator();
-
-    /// <summary>
-    /// Returns a string that represents the current object.
-    /// </summary>
-    /// <returns>A string that represents the current object.</returns>
-    public override string ToString() => $"{this.ModSpecType}<{this.AttributeType}>";
+        return true;
+    }
 }
