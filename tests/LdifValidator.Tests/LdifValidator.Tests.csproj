@@ -1,0 +1,17 @@
+<Project Sdk="MSTest.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>LdifValidator.Tests</AssemblyName>
+    <RootNamespace>LdifHelper.Tests</RootNamespace>
+    <MSTestAnalysisMode>all</MSTestAnalysisMode>
+    <MSTestParallelizeScope>MethodLevel</MSTestParallelizeScope>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\LdifHelper\LdifHelper.csproj" />
+  </ItemGroup>
+
+</Project>

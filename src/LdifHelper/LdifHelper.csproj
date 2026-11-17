@@ -1,42 +1,54 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <AssemblyTitle>LdifHelper</AssemblyTitle>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
     <AssemblyName>LdifHelper</AssemblyName>
     <RootNamespace>LdifHelper</RootNamespace>
-    <TargetFrameworks>netstandard2.0</TargetFrameworks>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <LangVersion>latest</LangVersion>
-    <AnalysisLevel>latest-All</AnalysisLevel>
   </PropertyGroup>
 
   <PropertyGroup>
     <PackageId>LdifHelper</PackageId>
     <Product>LdifHelper</Product>
     <Title>LdifHelper</Title>
-    <Description>A library for reading and writing RFC 2849 LDIF files.</Description>
-    <Copyright>Joseph L. Casale</Copyright>
-    <NeutralLanguage>en-US</NeutralLanguage>
+    <Description>A .NET library for parsing, reading, and writing LDAP Data Interchange Format (LDIF) files in accordance with RFC 2849.</Description>
+    <Copyright>Copyright © 2026 Joseph L. Casale</Copyright>
     <Authors>Joseph L. Casale</Authors>
-    <PackageTags>ldap;ldif</PackageTags>
+    <PackageTags>ldap;ldif;rfc2849</PackageTags>
     <PackageProjectUrl>https://github.com/jcasale/LdifHelper</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <CLSCompliant>true</CLSCompliant>
-    <ComVisible>false</ComVisible>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="..\..\README.md" Pack="true" PackagePath="\"/>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.1.1" PrivateAssets="All" />
+    <InternalsVisibleTo Include="Exceptions.Tests" />
+    <InternalsVisibleTo Include="LdifLogicalLineReader.Tests" />
+    <InternalsVisibleTo Include="LdifPhysicalLineReader.Tests" />
+    <InternalsVisibleTo Include="LdifReader.Tests" />
+    <InternalsVisibleTo Include="LdifSafeStringExtensions.Tests" />
+    <InternalsVisibleTo Include="LdifSerializer.Read.Tests" />
+    <InternalsVisibleTo Include="LdifSerializer.Write.Tests" />
+    <InternalsVisibleTo Include="LdifValidator.Tests" />
+    <InternalsVisibleTo Include="Models.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
 </Project>

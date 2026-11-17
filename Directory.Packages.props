@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <NoWarn>$(NoWarn);NU1507</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.350" />
+    <PackageVersion Include="MinVer" Version="8.1.0-alpha.1" />
+    <PackageVersion Include="StyleCop.Analyzers" Version="1.4.47-beta" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,2 @@
+[TryParseControlTests.cs]
+dotnet_diagnostic.SA1515.severity = none # Single-line comment should be preceded by blank line.

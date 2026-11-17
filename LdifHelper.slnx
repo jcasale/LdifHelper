@@ -1,0 +1,29 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".runsettings" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="exclusion.dic" />
+    <File Path="global.json" />
+    <File Path="testconfig.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/LdifHelper.Examples.Reading/LdifHelper.Examples.Reading.csproj" />
+    <Project Path="src/LdifHelper.Examples.Writing/LdifHelper.Examples.Writing.csproj" />
+    <Project Path="src/LdifHelper/LdifHelper.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <File Path="tests/.editorconfig" />
+    <Project Path="tests/Common/Common.csproj" />
+    <Project Path="tests/Exceptions.Tests/Exceptions.Tests.csproj" />
+    <Project Path="tests/LdifLogicalLineReader.Tests/LdifLogicalLineReader.Tests.csproj" />
+    <Project Path="tests/LdifPhysicalLineReader.Tests/LdifPhysicalLineReader.Tests.csproj" />
+    <Project Path="tests/LdifReader.Tests/LdifReader.Tests.csproj" />
+    <Project Path="tests/LdifSafeStringExtensions.Tests/LdifSafeStringExtensions.Tests.csproj" />
+    <Project Path="tests/LdifSerializer.Read.Tests/LdifSerializer.Read.Tests.csproj" />
+    <Project Path="tests/LdifSerializer.Write.Tests/LdifSerializer.Write.Tests.csproj" />
+    <Project Path="tests/LdifValidator.Tests/LdifValidator.Tests.csproj" />
+    <Project Path="tests/Models.Tests/Models.Tests.csproj" />
+  </Folder>
+</Solution>
