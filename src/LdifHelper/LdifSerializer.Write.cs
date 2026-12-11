@@ -6,7 +6,9 @@ using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Text;
 
-using static LdifHelper.LdifConstants;
+using LdifHelper.Writing;
+
+using static LdifHelper.Syntax.LdifConstants;
 
 public static partial class LdifSerializer
 {

@@ -1,6 +1,6 @@
 namespace LdifHelper;
 
-using static LdifHelper.LdifErrorMessages;
+using static LdifHelper.Reading.LdifErrorMessages;
 
 /// <summary>
 /// Represents the base exception for all LDIF-related errors.

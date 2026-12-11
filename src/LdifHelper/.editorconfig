@@ -1,12 +1,6 @@
 [LdifException.cs]
 dotnet_diagnostic.MA0015.severity = none # Specify a valid parameter name (the LineRange init accessor reports the property name instead of its implicit value parameter).
 
-[LdifReader.cs]
-dotnet_diagnostic.IDE0010.severity = none # Add missing cases to switch expression.
-
-[LdifSafeStringExtensions.cs]
-dotnet_diagnostic.SA1201.severity = none # Elements should appear in the correct order (the analyzer does not support extension blocks).
-
 [LdifSerializer.Read.TextReader.cs]
 dotnet_diagnostic.SA1601.severity = none # Partial elements should be documented.
 
@@ -30,6 +24,3 @@ dotnet_diagnostic.SA1601.severity = none # Partial elements should be documented
 [LdifWriterOptions.cs]
 dotnet_diagnostic.SA1500.severity = none # Braces for multi-line statements should not share line.
 dotnet_diagnostic.SA1513.severity = none # Closing brace should be followed by blank line.
-
-[MultisetComparer\{T\}.cs]
-dotnet_diagnostic.IDE0410.severity = none # Use labeled jump statement.

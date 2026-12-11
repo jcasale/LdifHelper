@@ -2,6 +2,9 @@ namespace LdifHelper;
 
 using System.Text;
 
+using LdifHelper.Comparers;
+using LdifHelper.Syntax;
+
 /// <summary>
 /// Represents a collection of attribute-value pairs describing an LDAP entry in an LDIF (LDAP Data Interchange Format) record.
 /// </summary>

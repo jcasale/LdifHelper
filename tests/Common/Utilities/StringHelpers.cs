@@ -1,6 +1,8 @@
-namespace LdifHelper.Tests.Utilities;
+namespace Common.Utilities;
 
 using System.Text;
+
+using LdifHelper;
 
 /// <summary>
 /// Represents string helper utilities for tests.

@@ -1,4 +1,4 @@
-namespace LdifHelper.Tests.Stubs;
+namespace Common.Stubs;
 
 /// <summary>
 /// Represents a <see cref="StringReader"/> that throws an exception when a line is read after a number of lines were read successfully.

@@ -1,4 +1,6 @@
-namespace LdifHelper.Tests.Utilities;
+namespace Common.Utilities;
+
+using LdifHelper;
 
 /// <summary>
 /// Represents extension members for reading attribute and control values in tests.

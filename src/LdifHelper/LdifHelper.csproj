@@ -33,15 +33,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="Exceptions.Tests" />
-    <InternalsVisibleTo Include="LdifLogicalLineReader.Tests" />
-    <InternalsVisibleTo Include="LdifPhysicalLineReader.Tests" />
-    <InternalsVisibleTo Include="LdifReader.Tests" />
-    <InternalsVisibleTo Include="LdifSafeStringExtensions.Tests" />
-    <InternalsVisibleTo Include="LdifSerializer.Read.Tests" />
-    <InternalsVisibleTo Include="LdifSerializer.Write.Tests" />
-    <InternalsVisibleTo Include="LdifValidator.Tests" />
-    <InternalsVisibleTo Include="Models.Tests" />
+    <InternalsVisibleTo Include="LdifHelper.Tests" />
   </ItemGroup>
 
   <ItemGroup>

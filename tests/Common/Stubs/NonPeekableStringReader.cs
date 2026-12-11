@@ -1,4 +1,4 @@
-namespace LdifHelper.Tests.Stubs;
+namespace Common.Stubs;
 
 /// <summary>
 /// Represents a <see cref="StringReader"/> that mimics a non-seekable source by always returning <c>-1</c> from <see cref="Peek"/>.

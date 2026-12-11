@@ -2,6 +2,9 @@ namespace LdifHelper;
 
 using System.Text;
 
+using LdifHelper.Comparers;
+using LdifHelper.Syntax;
+
 /// <summary>
 /// Represents the base LDIF (LDAP Data Interchange Format) change record.
 /// </summary>

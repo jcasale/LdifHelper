@@ -3,6 +3,8 @@ namespace LdifHelper;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 
+using LdifHelper.Syntax;
+
 /// <summary>
 /// Represents an LDAP v3 control.
 /// </summary>

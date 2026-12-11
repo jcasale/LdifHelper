@@ -5,7 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>Common</AssemblyName>
-    <RootNamespace>LdifHelper.Tests</RootNamespace>
+    <RootNamespace>Common</RootNamespace>
+    <IsPackable>false</IsPackable>
   </PropertyGroup>
 
   <ItemGroup>

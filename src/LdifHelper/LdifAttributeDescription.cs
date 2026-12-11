@@ -3,6 +3,9 @@ namespace LdifHelper;
 using System.Collections.Immutable;
 using System.Text;
 
+using LdifHelper.Comparers;
+using LdifHelper.Syntax;
+
 /// <summary>
 /// Represents an attribute name and options for a record in an LDIF (LDAP Data Interchange Format) record.
 /// </summary>

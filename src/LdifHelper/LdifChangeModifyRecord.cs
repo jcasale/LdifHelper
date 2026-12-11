@@ -2,6 +2,8 @@ namespace LdifHelper;
 
 using System.Text;
 
+using LdifHelper.Syntax;
+
 /// <summary>
 /// Represents a change record that modifies an existing LDAP entry in an LDIF (LDAP Data Interchange Format) change record.
 /// </summary>

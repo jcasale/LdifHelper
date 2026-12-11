@@ -2,6 +2,8 @@ namespace LdifHelper;
 
 using System.Buffers;
 
+using LdifHelper.Writing;
+
 public static partial class LdifSerializer
 {
     private const int InitialCapacity = 256;

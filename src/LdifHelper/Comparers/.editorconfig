@@ -1,0 +1,2 @@
+[MultisetComparer\{T\}.cs]
+dotnet_diagnostic.IDE0410.severity = none # Use labeled jump statement.

@@ -2,6 +2,8 @@ namespace LdifHelper;
 
 using System.Text;
 
+using LdifHelper.Syntax;
+
 /// <summary>
 /// Represents the base class for an LDIF (LDAP Data Interchange Format) record.
 /// </summary>

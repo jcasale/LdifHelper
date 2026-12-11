@@ -3,10 +3,13 @@ namespace LdifHelper;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-using static LdifHelper.LdifConstants;
-using static LdifHelper.LdifErrorMessages;
-using static LdifHelper.LdifReader;
-using static LdifHelper.LdifValidator;
+using LdifHelper.Comparers;
+using LdifHelper.Reading;
+
+using static LdifHelper.Reading.LdifErrorMessages;
+using static LdifHelper.Reading.LdifLineParser;
+using static LdifHelper.Syntax.LdifConstants;
+using static LdifHelper.Syntax.LdifValidator;
 
 public static partial class LdifSerializer
 {

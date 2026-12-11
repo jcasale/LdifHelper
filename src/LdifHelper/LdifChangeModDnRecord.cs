@@ -1,5 +1,7 @@
 namespace LdifHelper;
 
+using LdifHelper.Syntax;
+
 /// <summary>
 /// Represents a change record that modifies the distinguished name of an existing LDAP entry in an LDIF (LDAP Data Interchange Format) change record.
 /// </summary>

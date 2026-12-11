@@ -16,14 +16,7 @@
   <Folder Name="/tests/">
     <File Path="tests/.editorconfig" />
     <Project Path="tests/Common/Common.csproj" />
-    <Project Path="tests/Exceptions.Tests/Exceptions.Tests.csproj" />
-    <Project Path="tests/LdifLogicalLineReader.Tests/LdifLogicalLineReader.Tests.csproj" />
-    <Project Path="tests/LdifPhysicalLineReader.Tests/LdifPhysicalLineReader.Tests.csproj" />
-    <Project Path="tests/LdifReader.Tests/LdifReader.Tests.csproj" />
-    <Project Path="tests/LdifSafeStringExtensions.Tests/LdifSafeStringExtensions.Tests.csproj" />
-    <Project Path="tests/LdifSerializer.Read.Tests/LdifSerializer.Read.Tests.csproj" />
-    <Project Path="tests/LdifSerializer.Write.Tests/LdifSerializer.Write.Tests.csproj" />
-    <Project Path="tests/LdifValidator.Tests/LdifValidator.Tests.csproj" />
-    <Project Path="tests/Models.Tests/Models.Tests.csproj" />
+    <Project Path="tests/Common.Tests/Common.Tests.csproj" />
+    <Project Path="tests/LdifHelper.Tests/LdifHelper.Tests.csproj" />
   </Folder>
 </Solution>
