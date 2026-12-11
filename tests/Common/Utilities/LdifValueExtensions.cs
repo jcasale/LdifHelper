@@ -8,10 +8,10 @@ using LdifHelper;
 public static class LdifValueExtensions
 {
     /// <summary>
-    /// Represents extension members for <see cref="LdifAttrvalSpec"/> instances.
+    /// Represents extension members for <see cref="AttrvalSpec"/> instances.
     /// </summary>
-    /// <param name="attribute">The <see cref="LdifAttrvalSpec"/> to get the value from.</param>
-    extension(LdifAttrvalSpec attribute)
+    /// <param name="attribute">The <see cref="AttrvalSpec"/> to get the value from.</param>
+    extension(AttrvalSpec attribute)
     {
         /// <summary>
         /// Gets the text value of the attribute.

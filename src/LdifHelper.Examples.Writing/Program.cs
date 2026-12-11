@@ -6,7 +6,7 @@ var controlValue = Convert.FromBase64String("MCAEDXBvc3RhbEFkZHJlc3MED3RlbGVwaG9
 
 LdifRecord[] records =
 [
-    new LdifChangeAddRecord(
+    new ChangeAddRecord(
         "CN=Ada Lovelace,OU=users,DC=company,DC=com",
         [],
         [
@@ -15,23 +15,23 @@ LdifRecord[] records =
             new("objectclass", [], "organizationalPerson", false),
             new("title", ["lang-en"], "Mathematician and Writer", false)
         ]),
-    new LdifChangeDeleteRecord(
+    new ChangeDeleteRecord(
         "CN=Niklaus Wirth,OU=users,DC=company,DC=com",
         [new("1.2.840.113556.1.4.805", true)]),
-    new LdifChangeModifyRecord(
+    new ChangeModifyRecord(
         "CN=Leonardo Pisano Bigollo,OU=users,DC=company,DC=com",
         [
             new("1.3.6.1.1.13.1", true, controlValue),
             new("1.3.6.1.1.13.2", true, controlValue)
         ],
         [
-            new LdifModSpecAddEntry(
+            new ModSpecAddEntry(
                 "postaladdress",
                 [],
                 [
                     new("postaladdress", [], "2400 Fulton St, San Francisco, CA 94118, USA", false)
                 ]),
-            new LdifModSpecAddEntry(
+            new ModSpecAddEntry(
                 "telephonenumber",
                 [],
                 [
@@ -39,7 +39,7 @@ LdifRecord[] records =
                     new("telephonenumber", [], "+1 628 555 0000", false)
                 ])
         ]),
-    new LdifChangeModDnRecord(
+    new ChangeModDnRecord(
         "CN=Sophie Germain,OU=users,DC=company,DC=com",
         [new("1.3.6.1.1.13.2", false)],
         "CN=Sophie Germain",

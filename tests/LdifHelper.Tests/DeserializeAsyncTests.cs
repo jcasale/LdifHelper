@@ -23,9 +23,9 @@ public class DeserializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task DeserializeAsync_WithCanceledToken_ShouldThrow(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task DeserializeAsync_WithCanceledToken_ShouldThrow(NewLineKind newLineKind)
     {
         // Arrange.
         var content = MergeLines(newLineKind, "dn: cn=a", "cn: a");
@@ -93,9 +93,9 @@ public class DeserializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task DeserializeAsync_WithMultipleRecords_ReturnsAllRecordsInOrder(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task DeserializeAsync_WithMultipleRecords_ReturnsAllRecordsInOrder(NewLineKind newLineKind)
     {
         // Arrange.
         var content = MergeLines(newLineKind, "version: 1", "dn: cn=a", "cn: a", string.Empty, "dn: cn=b", "cn: b");
@@ -107,7 +107,7 @@ public class DeserializeAsyncTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=a", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -117,7 +117,7 @@ public class DeserializeAsyncTests
         Assert.IsTrue(r0A0.TryGetString(out var r0A0Value));
         Assert.AreEqual("a", r0A0Value, StringComparer.Ordinal);
 
-        var r1 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[1]);
+        var r1 = Assert.IsInstanceOfType<AttrvalRecord>(actual[1]);
         Assert.AreEqual("cn=b", r1.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r1.Attributes);
 
@@ -165,7 +165,7 @@ public class DeserializeAsyncTests
     public async Task DeserializeAsync_WithoutAttributeValuesAndAllowEmptyChangeAdd_ReturnsExpectedResults()
     {
         // Arrange.
-        var content = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=a", "changetype: add", string.Empty);
+        var content = MergeLines(NewLineKind.Unix, "dn: cn=a", "changetype: add", string.Empty);
         var options = new LdifReaderOptions { AllowEmptyChangeAdd = true };
         using var reader = new StringReader(content);
 
@@ -175,7 +175,7 @@ public class DeserializeAsyncTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=a", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.IsEmpty(record.Attributes);
@@ -190,7 +190,7 @@ public class DeserializeAsyncTests
     public async Task DeserializeAsync_WithoutAttributeValuesAndDefaultOptions_ShouldThrow()
     {
         // Arrange.
-        var content = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=a", "changetype: add", string.Empty);
+        var content = MergeLines(NewLineKind.Unix, "dn: cn=a", "changetype: add", string.Empty);
         using var reader = new StringReader(content);
 
         // Act.
@@ -210,9 +210,9 @@ public class DeserializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task DeserializeAsync_WithSyntaxErrorInLaterRecord_ShouldThrow(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task DeserializeAsync_WithSyntaxErrorInLaterRecord_ShouldThrow(NewLineKind newLineKind)
     {
         // Arrange.
         var content = MergeLines(newLineKind, "dn: cn=a", "cn: a", string.Empty, "dn: cn=b", "cn b");

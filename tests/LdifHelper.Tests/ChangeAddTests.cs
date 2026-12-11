@@ -3,7 +3,7 @@ namespace LdifHelper;
 using Common.Utilities;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifChangeAddRecord"/> class.
+/// Represents tests for the <see cref="ChangeAddRecord"/> class.
 /// </summary>
 [TestClass]
 public class ChangeAddTests
@@ -101,7 +101,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(2, r0.Attributes);
@@ -145,7 +145,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(2, r0.Attributes);
@@ -191,7 +191,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(3, r0.Attributes);
@@ -248,7 +248,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(6, r0.Attributes);
@@ -364,7 +364,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=Admin User,ou=IT,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(2, r0.Controls);
         Assert.HasCount(13, r0.Attributes);
@@ -556,7 +556,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(2, r0.Controls);
         Assert.HasCount(2, r0.Attributes);
@@ -615,7 +615,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Controls);
         Assert.HasCount(2, r0.Attributes);
@@ -667,7 +667,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(2, r0.Attributes);
@@ -856,7 +856,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User1,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(2, r0.Attributes);
@@ -873,7 +873,7 @@ public class ChangeAddTests
         Assert.AreEqual("User1", r0A1.GetString(), StringComparer.Ordinal);
         Assert.IsFalse(r0A1.IsUrl);
 
-        var r1 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[1]);
+        var r1 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[1]);
         Assert.AreEqual("cn=User2,dc=domain,dc=com", r1.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r1.Controls);
         Assert.HasCount(2, r1.Attributes);
@@ -919,7 +919,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=Jean Dupont,ou=Sales,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(3, r0.Attributes);
@@ -1034,7 +1034,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(2, r0.Attributes);
@@ -1108,12 +1108,12 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r0 = (LdifChangeAddRecord)actual[0];
+        var r0 = (ChangeAddRecord)actual[0];
         Assert.AreEqual("cn=User0,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.IsEmpty(r0.Attributes);
 
-        var r1 = (LdifChangeAddRecord)actual[1];
+        var r1 = (ChangeAddRecord)actual[1];
         Assert.AreEqual("cn=User1,dc=domain,dc=com", r1.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r1.Controls);
         Assert.HasCount(1, r1.Attributes);
@@ -1210,7 +1210,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Attributes);
@@ -1282,7 +1282,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(4, r0.Attributes);
@@ -1341,7 +1341,7 @@ public class ChangeAddTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.AreEqual("cn=User,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Controls);
         Assert.HasCount(2, r0.Attributes);

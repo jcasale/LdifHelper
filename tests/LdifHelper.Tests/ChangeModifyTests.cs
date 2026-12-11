@@ -3,7 +3,7 @@ namespace LdifHelper;
 using Common.Utilities;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifChangeModifyRecord"/> class.
+/// Represents tests for the <see cref="ChangeModifyRecord"/> class.
 /// </summary>
 [TestClass]
 public class ChangeModifyTests
@@ -105,10 +105,10 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.HasCount(1, record.Changes);
 
-        var c0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var c0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("description", c0.Name, StringComparer.Ordinal);
         Assert.HasCount(2, c0.Options);
         Assert.AreEqual("lang-en", c0.Options[0], StringComparer.Ordinal);
@@ -251,12 +251,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(2, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("mail", m0.Name, StringComparer.Ordinal);
         Assert.HasCount(1, m0.Options);
         Assert.AreEqual("lang-en", m0.Options[0], StringComparer.Ordinal);
@@ -269,7 +269,7 @@ public class ChangeModifyTests
         Assert.AreEqual("a", m0A0.GetString(), StringComparer.Ordinal);
         Assert.IsFalse(m0A0.IsUrl);
 
-        var m1 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[1]);
+        var m1 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[1]);
         Assert.AreEqual("mail", m1.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m1.Options);
         Assert.HasCount(1, m1.Attributes);
@@ -311,7 +311,7 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(2, record.Controls);
         Assert.HasCount(1, record.Changes);
@@ -330,7 +330,7 @@ public class ChangeModifyTests
         Assert.IsFalse(c1.TryGetBytes(out _));
         Assert.IsFalse(c1.IsUrl);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("cn", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(1, m0.Attributes);
@@ -400,17 +400,17 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.IsEmpty(r0.Changes);
 
-        var r1 = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[1]);
+        var r1 = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[1]);
         Assert.AreEqual("cn=John Doe,ou=Sales,dc=domain,dc=com", r1.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r1.Controls);
         Assert.HasCount(1, r1.Changes);
 
-        var r1C0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(r1.Changes[0]);
+        var r1C0 = Assert.IsInstanceOfType<ModSpecAddEntry>(r1.Changes[0]);
         Assert.AreEqual("description", r1C0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(r1C0.Options);
         Assert.HasCount(1, r1C0.Attributes);
@@ -605,7 +605,7 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.IsEmpty(record.Changes);
@@ -647,12 +647,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r0.Controls);
         Assert.HasCount(1, r0.Changes);
 
-        var r0C0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(r0.Changes[0]);
+        var r0C0 = Assert.IsInstanceOfType<ModSpecAddEntry>(r0.Changes[0]);
         Assert.AreEqual("description", r0C0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(r0C0.Options);
         Assert.HasCount(1, r0C0.Attributes);
@@ -663,7 +663,7 @@ public class ChangeModifyTests
         Assert.AreEqual("Manager", r0C0A0.GetString(), StringComparer.Ordinal);
         Assert.IsFalse(r0C0A0.IsUrl);
 
-        var r1 = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[1]);
+        var r1 = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[1]);
         Assert.AreEqual("cn=John Doe,ou=Sales,dc=domain,dc=com", r1.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(r1.Controls);
         Assert.IsEmpty(r1.Changes);
@@ -692,7 +692,7 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.IsEmpty(record.Changes);
@@ -724,7 +724,7 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, record.Controls);
         Assert.IsEmpty(record.Changes);
@@ -797,12 +797,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("telephoneNumber", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(1, m0.Attributes);
@@ -845,12 +845,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(2, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("description", m0.Name, StringComparer.Ordinal);
         Assert.HasCount(1, m0.Options);
         Assert.AreEqual("lang-fr", m0.Options[0], StringComparer.Ordinal);
@@ -863,7 +863,7 @@ public class ChangeModifyTests
         Assert.AreEqual("Ingénieur Logiciel", m0A1.GetString(), StringComparer.Ordinal);
         Assert.IsFalse(m0A1.IsUrl);
 
-        var m1 = Assert.IsInstanceOfType<LdifModSpecReplaceEntry>(record.Changes[1]);
+        var m1 = Assert.IsInstanceOfType<ModSpecReplaceEntry>(record.Changes[1]);
         Assert.AreEqual("title", m1.Name, StringComparer.Ordinal);
         Assert.HasCount(1, m1.Options);
         Assert.AreEqual("lang-en", m1.Options[0], StringComparer.Ordinal);
@@ -906,12 +906,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("mail", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(2, m0.Attributes);
@@ -957,12 +957,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("jpegPhoto", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(1, m0.Attributes);
@@ -1002,12 +1002,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("title", m0.Name, StringComparer.Ordinal);
         Assert.HasCount(2, m0.Options);
         Assert.AreEqual("en-us", m0.Options[0], StringComparer.Ordinal);
@@ -1051,12 +1051,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("description", m0.Name, StringComparer.Ordinal);
         Assert.HasCount(1, m0.Options);
         Assert.AreEqual("lang-en", m0.Options[0], StringComparer.Ordinal);
@@ -1078,9 +1078,9 @@ public class ChangeModifyTests
     /// <param name="expectedType">The expected type of the change.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow("add", typeof(LdifModSpecAddEntry))]
-    [DataRow("delete", typeof(LdifModSpecDeleteEntry))]
-    [DataRow("replace", typeof(LdifModSpecReplaceEntry))]
+    [DataRow("add", typeof(ModSpecAddEntry))]
+    [DataRow("delete", typeof(ModSpecDeleteEntry))]
+    [DataRow("replace", typeof(ModSpecReplaceEntry))]
     public async Task DeserializeAsyncEnumerable_WithModSpecAndNoValues_ReturnsExpectedResults(string modSpecType, Type expectedType)
     {
         // Arrange.
@@ -1101,7 +1101,7 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
@@ -1141,12 +1141,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("2.5.4.3", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(1, m0.Attributes);
@@ -1186,12 +1186,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var c0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var c0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("description", c0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(c0.Options);
         Assert.HasCount(1, c0.Attributes);
@@ -1231,12 +1231,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecDeleteEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecDeleteEntry>(record.Changes[0]);
         Assert.AreEqual("facsimileTelephoneNumber", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(1, m0.Attributes);
@@ -1278,18 +1278,18 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(2, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecDeleteEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecDeleteEntry>(record.Changes[0]);
         Assert.AreEqual("jpegPhoto", m0.Name, StringComparer.Ordinal);
         Assert.HasCount(1, m0.Options);
         Assert.AreEqual("binary", m0.Options[0], StringComparer.Ordinal);
         Assert.IsEmpty(m0.Attributes);
 
-        var m1 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[1]);
+        var m1 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[1]);
         Assert.AreEqual("thumbnailPhoto", m1.Name, StringComparer.Ordinal);
         Assert.HasCount(1, m1.Options);
         Assert.AreEqual("binary", m1.Options[0], StringComparer.Ordinal);
@@ -1332,12 +1332,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecDeleteEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecDeleteEntry>(record.Changes[0]);
         Assert.AreEqual("telephoneNumber", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(2, m0.Attributes);
@@ -1383,12 +1383,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecDeleteEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecDeleteEntry>(record.Changes[0]);
         Assert.AreEqual("description", m0.Name, StringComparer.Ordinal);
         Assert.HasCount(1, m0.Options);
         Assert.AreEqual("lang-fr", m0.Options[0], StringComparer.Ordinal);
@@ -1652,12 +1652,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecReplaceEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecReplaceEntry>(record.Changes[0]);
         Assert.AreEqual("description", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(1, m0.Attributes);
@@ -1698,12 +1698,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecReplaceEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecReplaceEntry>(record.Changes[0]);
         Assert.AreEqual("postalAddress", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(2, m0.Attributes);
@@ -1749,12 +1749,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecReplaceEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecReplaceEntry>(record.Changes[0]);
         Assert.AreEqual("title", m0.Name, StringComparer.Ordinal);
         Assert.HasCount(1, m0.Options);
         Assert.AreEqual("lang-en", m0.Options[0], StringComparer.Ordinal);
@@ -1893,12 +1893,12 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var c0 = Assert.IsInstanceOfType<LdifModSpecDeleteEntry>(record.Changes[0]);
+        var c0 = Assert.IsInstanceOfType<ModSpecDeleteEntry>(record.Changes[0]);
         Assert.AreEqual("telephoneNumber", c0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(c0.Options);
         Assert.IsEmpty(c0.Attributes);
@@ -1947,15 +1947,15 @@ public class ChangeModifyTests
     /// <param name="secondType">The expected type of the second change.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow("add", "add", typeof(LdifModSpecAddEntry), typeof(LdifModSpecAddEntry))]
-    [DataRow("add", "delete", typeof(LdifModSpecAddEntry), typeof(LdifModSpecDeleteEntry))]
-    [DataRow("add", "replace", typeof(LdifModSpecAddEntry), typeof(LdifModSpecReplaceEntry))]
-    [DataRow("delete", "add", typeof(LdifModSpecDeleteEntry), typeof(LdifModSpecAddEntry))]
-    [DataRow("delete", "delete", typeof(LdifModSpecDeleteEntry), typeof(LdifModSpecDeleteEntry))]
-    [DataRow("delete", "replace", typeof(LdifModSpecDeleteEntry), typeof(LdifModSpecReplaceEntry))]
-    [DataRow("replace", "add", typeof(LdifModSpecReplaceEntry), typeof(LdifModSpecAddEntry))]
-    [DataRow("replace", "delete", typeof(LdifModSpecReplaceEntry), typeof(LdifModSpecDeleteEntry))]
-    [DataRow("replace", "replace", typeof(LdifModSpecReplaceEntry), typeof(LdifModSpecReplaceEntry))]
+    [DataRow("add", "add", typeof(ModSpecAddEntry), typeof(ModSpecAddEntry))]
+    [DataRow("add", "delete", typeof(ModSpecAddEntry), typeof(ModSpecDeleteEntry))]
+    [DataRow("add", "replace", typeof(ModSpecAddEntry), typeof(ModSpecReplaceEntry))]
+    [DataRow("delete", "add", typeof(ModSpecDeleteEntry), typeof(ModSpecAddEntry))]
+    [DataRow("delete", "delete", typeof(ModSpecDeleteEntry), typeof(ModSpecDeleteEntry))]
+    [DataRow("delete", "replace", typeof(ModSpecDeleteEntry), typeof(ModSpecReplaceEntry))]
+    [DataRow("replace", "add", typeof(ModSpecReplaceEntry), typeof(ModSpecAddEntry))]
+    [DataRow("replace", "delete", typeof(ModSpecReplaceEntry), typeof(ModSpecDeleteEntry))]
+    [DataRow("replace", "replace", typeof(ModSpecReplaceEntry), typeof(ModSpecReplaceEntry))]
     public async Task DeserializeAsyncEnumerable_WithTwoModSpecs_ReturnsExpectedResults(string firstKind, string secondKind, Type firstType, Type secondType)
     {
         // Arrange.
@@ -1980,7 +1980,7 @@ public class ChangeModifyTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(2, record.Changes);

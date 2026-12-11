@@ -45,7 +45,7 @@ public class CommentsAndLineNumbersTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=a", record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, record.Attributes);
 
@@ -88,14 +88,14 @@ public class CommentsAndLineNumbersTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.HasCount(2, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("mail", m0.Name, StringComparer.Ordinal);
         Assert.HasCount(1, m0.Attributes);
 
-        var m1 = Assert.IsInstanceOfType<LdifModSpecDeleteEntry>(record.Changes[1]);
+        var m1 = Assert.IsInstanceOfType<ModSpecDeleteEntry>(record.Changes[1]);
         Assert.AreEqual("phone", m1.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m1.Attributes);
     }
@@ -147,7 +147,7 @@ public class CommentsAndLineNumbersTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.HasCount(1, record.Attributes);
         Assert.IsTrue(record.Attributes[0].TryGetString(out var value));
         Assert.AreEqual("abc#def", value, StringComparer.Ordinal);
@@ -208,7 +208,7 @@ public class CommentsAndLineNumbersTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.IsTrue(record.Attributes[0].TryGetString(out var value));
         Assert.AreEqual("a # not a comment", value, StringComparer.Ordinal);
     }

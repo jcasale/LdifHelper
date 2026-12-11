@@ -3,7 +3,7 @@ namespace LdifHelper.Reading;
 using Common.Stubs;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> method.
+/// Represents tests for the <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> method.
 /// </summary>
 [TestClass]
 public class NextLineStartsWithSpaceAsyncTests
@@ -14,7 +14,7 @@ public class NextLineStartsWithSpaceAsyncTests
     public required TestContext TestContext { get; init; }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> after
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> after
     /// all lines have been read returns false.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -24,7 +24,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "version: 1";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         // Act.
         while (await physicalLineReader.ReadLineAsync(TestContext.CancellationToken) is { Text: not null })
@@ -39,7 +39,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> after
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> after
     /// a line has been read returns true for a continuation line.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -49,7 +49,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "dn: cn=Test,\n dc=domain,dc=com";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         // Act.
         _ = await physicalLineReader.ReadLineAsync(TestContext.CancellationToken);
@@ -60,7 +60,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/>
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/>
     /// multiple times returns the same result.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -70,7 +70,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = " continuation";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         // Act.
         var actual0 = await physicalLineReader.NextLineStartsWithSpaceAsync(TestContext.CancellationToken);
@@ -84,7 +84,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> does
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> does
     /// not affect the line number.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -94,7 +94,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "version: 1";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         var expected = physicalLineReader.LineNumber;
 
@@ -108,8 +108,8 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> does
-    /// not affect a subsequent <see cref="LdifPhysicalLineReader.ReadLineAsync(CancellationToken)"/> call.
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> does
+    /// not affect a subsequent <see cref="PhysicalLineReader.ReadLineAsync(CancellationToken)"/> call.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
@@ -118,7 +118,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "version: 1";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         // Act.
         _ = await physicalLineReader.NextLineStartsWithSpaceAsync(TestContext.CancellationToken);
@@ -130,7 +130,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with a
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with a
     /// canceled token throws an exception.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -140,7 +140,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "a";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
         using var source = new CancellationTokenSource();
         await source.CancelAsync();
 
@@ -151,7 +151,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with
     /// content returns false.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -161,7 +161,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "version: 1";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         // Act.
         var actual = await physicalLineReader.NextLineStartsWithSpaceAsync(TestContext.CancellationToken);
@@ -171,7 +171,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with
     /// empty content returns false.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -180,7 +180,7 @@ public class NextLineStartsWithSpaceAsyncTests
     {
         // Arrange.
         using var reader = new StringReader(string.Empty);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         // Act.
         var actual = await physicalLineReader.NextLineStartsWithSpaceAsync(TestContext.CancellationToken);
@@ -190,7 +190,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with
     /// an empty line returns false.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -200,7 +200,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "\nversion: 1";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         // Act.
         var actual = await physicalLineReader.NextLineStartsWithSpaceAsync(TestContext.CancellationToken);
@@ -210,8 +210,8 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.ReadLineAsync(CancellationToken)"/> after
-    /// <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> reached the end of the input
+    /// Verifies that calling <see cref="PhysicalLineReader.ReadLineAsync(CancellationToken)"/> after
+    /// <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> reached the end of the input
     /// returns the end of the input without advancing the line number.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -221,7 +221,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "a";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
         await physicalLineReader.ReadLineAsync(TestContext.CancellationToken);
 
         // Act.
@@ -236,7 +236,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> does
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> does
     /// not advance the line number until the buffered line is read.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -246,7 +246,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "a\n b\nc";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
         await physicalLineReader.ReadLineAsync(TestContext.CancellationToken);
 
         // Act.
@@ -263,7 +263,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with a
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> with a
     /// reader that fails throws an exception reporting the line that could not be read.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -275,12 +275,12 @@ public class NextLineStartsWithSpaceAsyncTests
 
         var innerException = new IOException("The data could not be read.");
         using var reader = new FailingStringReader(content, 1, innerException);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         await physicalLineReader.ReadLineAsync(TestContext.CancellationToken);
 
         // Act.
-        var actual = await Assert.ThrowsExactlyAsync<LdifPhysicalLineReaderException>(
+        var actual = await Assert.ThrowsExactlyAsync<PhysicalLineReaderException>(
             async () => await physicalLineReader.NextLineStartsWithSpaceAsync(TestContext.CancellationToken),
             "Expected a failing reader to throw an exception.");
 
@@ -291,7 +291,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/>
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/>
     /// returns true for a continuation line when the underlying reader's <see cref="TextReader.Peek"/> method returns -1.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -300,7 +300,7 @@ public class NextLineStartsWithSpaceAsyncTests
     {
         // Arrange.
         using var reader = new NonPeekableStringReader("version: 1\n continued");
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         // Act.
         _ = await physicalLineReader.ReadLineAsync(TestContext.CancellationToken);
@@ -311,7 +311,7 @@ public class NextLineStartsWithSpaceAsyncTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifPhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> when
+    /// Verifies that calling <see cref="PhysicalLineReader.NextLineStartsWithSpaceAsync(CancellationToken)"/> when
     /// the next line starts with a tab returns false.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -321,7 +321,7 @@ public class NextLineStartsWithSpaceAsyncTests
         // Arrange.
         const string content = "\tindented";
         using var reader = new StringReader(content);
-        var physicalLineReader = new LdifPhysicalLineReader(reader);
+        var physicalLineReader = new PhysicalLineReader(reader);
 
         // Act.
         var actual = await physicalLineReader.NextLineStartsWithSpaceAsync(TestContext.CancellationToken);

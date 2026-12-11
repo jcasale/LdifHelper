@@ -22,8 +22,8 @@ internal sealed class LdifWriter
     /// <param name="fold">A value indicating whether lines longer than <paramref name="maxLineLength"/> characters are folded.</param>
     /// <param name="maxLineLength">The maximum number of characters in a line, including the leading space of a continuation line, when folding is enabled.</param>
     /// <param name="newLineKind">The kind of line terminator written between lines.</param>
-    /// <exception cref="ArgumentOutOfRangeException">Thrown when the <paramref name="maxLineLength"/> is less than <c>3</c>, the smallest length that can hold a leading space and a surrogate pair, whether folding is enabled, or when <paramref name="newLineKind"/> is not a defined <see cref="LdifWriterNewLineKind"/> member.</exception>
-    public LdifWriter(ArrayBufferWriter<char> buffer, bool fold, int maxLineLength, LdifWriterNewLineKind newLineKind)
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the <paramref name="maxLineLength"/> is less than <c>3</c>, the smallest length that can hold a leading space and a surrogate pair, whether folding is enabled, or when <paramref name="newLineKind"/> is not a defined <see cref="NewLineKind"/> member.</exception>
+    public LdifWriter(ArrayBufferWriter<char> buffer, bool fold, int maxLineLength, NewLineKind newLineKind)
     {
         ArgumentNullException.ThrowIfNull(buffer);
         ArgumentOutOfRangeException.ThrowIfLessThan(maxLineLength, 3);
@@ -33,8 +33,8 @@ internal sealed class LdifWriter
         _maxLineLength = maxLineLength;
         _newLine = newLineKind switch
         {
-            LdifWriterNewLineKind.Windows => "\r\n",
-            LdifWriterNewLineKind.Unix => "\n",
+            NewLineKind.Windows => "\r\n",
+            NewLineKind.Unix => "\n",
             _ => throw new ArgumentOutOfRangeException(nameof(newLineKind), newLineKind, "The value must be a defined newline kind.")
         };
     }

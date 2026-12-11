@@ -1,13 +1,13 @@
 namespace LdifHelper.Writing;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifSafeStringExtensions.IsSafeInitChar"/> extension member.
+/// Represents tests for the <see cref="SafeStringExtensions.IsSafeInitChar"/> extension member.
 /// </summary>
 [TestClass]
 public sealed class IsSafeInitCharTests
 {
     /// <summary>
-    /// Verifies that calling <see cref="LdifSafeStringExtensions.IsSafeInitChar"/> with every character returns the expected result for the SAFE-INIT-CHAR class of RFC 2849.
+    /// Verifies that calling <see cref="SafeStringExtensions.IsSafeInitChar"/> with every character returns the expected result for the SAFE-INIT-CHAR class of RFC 2849.
     /// </summary>
     /// <remarks>
     /// The LDIF specification defines a SAFE-INIT-CHAR as:

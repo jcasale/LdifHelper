@@ -23,7 +23,7 @@ public sealed class LdifWriterTests
     [DataRow(false, 2)]
     public void Ctor_WithMaximumLineLengthLessThanThree_ShouldThrow(bool fold, int maxLineLength) =>
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(
-            () => _ = new LdifWriter(new(), fold, maxLineLength, LdifWriterNewLineKind.Windows),
+            () => _ = new LdifWriter(new(), fold, maxLineLength, NewLineKind.Windows),
             "Expected a maximum line length less than three to throw an exception.");
 
     /// <summary>
@@ -32,7 +32,7 @@ public sealed class LdifWriterTests
     [TestMethod]
     public void Ctor_WithNullBuffer_ShouldThrow() =>
         Assert.ThrowsExactly<ArgumentNullException>(
-            () => _ = new LdifWriter(null!, true, 76, LdifWriterNewLineKind.Windows),
+            () => _ = new LdifWriter(null!, true, 76, NewLineKind.Windows),
             "Expected a null buffer to throw an exception.");
 
     /// <summary>
@@ -44,7 +44,7 @@ public sealed class LdifWriterTests
     [DataRow(2)]
     public void Ctor_WithUndefinedNewLineKind_ShouldThrow(int value) =>
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(
-            () => _ = new LdifWriter(new(), true, 76, (LdifWriterNewLineKind)value),
+            () => _ = new LdifWriter(new(), true, 76, (NewLineKind)value),
             "Expected an undefined newline kind to throw an exception.");
 
     /// <summary>
@@ -53,9 +53,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithDataSpanningThreeLines_ShouldFoldCorrectly(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithDataSpanningThreeLines_ShouldFoldCorrectly(NewLineKind newLineKind)
     {
         // Arrange.
         const string content = "dn: 1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901";
@@ -79,9 +79,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithEmptyData_ShouldReturnSingleNewline(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithEmptyData_ShouldReturnSingleNewline(NewLineKind newLineKind)
     {
         // Arrange.
         const string content = "";
@@ -100,9 +100,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithExactly76Characters_ShouldNotFold(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithExactly76Characters_ShouldNotFold(NewLineKind newLineKind)
     {
         // Arrange.
         const string content = "dn: 123456789012345678901234567890123456789012345678901234567890123456789012";
@@ -121,9 +121,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithExactly77Characters_ShouldFoldMinimally(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithExactly77Characters_ShouldFoldMinimally(NewLineKind newLineKind)
     {
         // Arrange.
         const string content = "dn: 1234567890123456789012345678901234567890123456789012345678901234567890123";
@@ -147,9 +147,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithFoldingDisabled_ShouldNotFold(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithFoldingDisabled_ShouldNotFold(NewLineKind newLineKind)
     {
         // Arrange.
         var content = new string('a', 200);
@@ -169,9 +169,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithLoneHighSurrogateAtFoldBoundary_ShouldFoldAtTheBoundary(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithLoneHighSurrogateAtFoldBoundary_ShouldFoldAtTheBoundary(NewLineKind newLineKind)
     {
         // Arrange.
         var content = string.Concat(new('a', 75), "\uD83D", "b");
@@ -190,9 +190,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithLongData_ShouldFoldCorrectly(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithLongData_ShouldFoldCorrectly(NewLineKind newLineKind)
     {
         // Arrange.
         const string line = "dn: cn=Jane Doe,ou=Engineering,ou=IdentityAndAccessManagement,ou=SecurityArchitecture,ou=InformationSecurity,ou=EnterpriseTechnology,ou=GlobalITServices,ou=CorporateOperations,ou=HeadOffice,ou=NorthAmerica,ou=United States of America,ou=Employees,ou=People,dc=example,dc=corp,dc=internal";
@@ -218,9 +218,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithMaximumLineLengthOfTen_ShouldFoldAtTen(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithMaximumLineLengthOfTen_ShouldFoldAtTen(NewLineKind newLineKind)
     {
         // Arrange.
         const string content = "abcdefghijklmnopqrstuvwxyz";
@@ -244,9 +244,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithShortData_ShouldNotFold(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithShortData_ShouldNotFold(NewLineKind newLineKind)
     {
         // Arrange.
         const string content = "dn: cn=John Doe,dc=example,dc=com";
@@ -266,9 +266,9 @@ public sealed class LdifWriterTests
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public void Write_WithSurrogatePairAtFoldBoundary_ShouldNotSplitThePair(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public void Write_WithSurrogatePairAtFoldBoundary_ShouldNotSplitThePair(NewLineKind newLineKind)
     {
         // Arrange.
         var content = string.Concat(new('a', 75), "\U0001F600", "b");
@@ -291,7 +291,7 @@ public sealed class LdifWriterTests
     /// <param name="fold">A value indicating whether lines are folded.</param>
     /// <param name="maxLineLength">The maximum line length when folding.</param>
     /// <returns>The content of the buffer.</returns>
-    private static string WriteLine(ArrayBufferWriter<char> buffer, LdifWriterNewLineKind newLineKind, string value, bool fold = true, int maxLineLength = 76)
+    private static string WriteLine(ArrayBufferWriter<char> buffer, NewLineKind newLineKind, string value, bool fold = true, int maxLineLength = 76)
     {
         var writer = new LdifWriter(buffer, fold, maxLineLength, newLineKind);
 

@@ -35,7 +35,7 @@ public class FoldedLineTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.IsTrue(record.Attributes[0].TryGetBytes(out var bytes));
         Assert.AreSequenceEqual((byte[])[1, 2, 3], bytes);
     }
@@ -62,7 +62,7 @@ public class FoldedLineTests
 
         // Assert.
         Assert.HasCount(1, actual);
-        Assert.IsInstanceOfType<LdifChangeDeleteRecord>(actual[0]);
+        Assert.IsInstanceOfType<ChangeDeleteRecord>(actual[0]);
     }
 
     /// <summary>
@@ -90,7 +90,7 @@ public class FoldedLineTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeDeleteRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeDeleteRecord>(actual[0]);
         Assert.HasCount(1, record.Controls);
 
         var c0 = record.Controls[0];
@@ -117,7 +117,7 @@ public class FoldedLineTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", record.DistinguishedName, StringComparer.Ordinal);
     }
 
@@ -144,7 +144,7 @@ public class FoldedLineTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Users", record.DistinguishedName, StringComparer.Ordinal);
     }
 
@@ -174,7 +174,7 @@ public class FoldedLineTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.HasCount(1, record.Changes);
         Assert.AreEqual("telephoneNumber", record.Changes[0].Name, StringComparer.Ordinal);
     }
@@ -206,7 +206,7 @@ public class FoldedLineTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModDnRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModDnRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe", record.NewRdn, StringComparer.Ordinal);
         Assert.IsTrue(record.DeleteOldRdn);
         Assert.AreEqual("ou=People,dc=example", record.NewSuperior, StringComparer.Ordinal);
@@ -237,7 +237,7 @@ public class FoldedLineTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.IsTrue(record.Attributes[0].TryGetString(out var value));
         Assert.AreEqual(expected, value, StringComparer.Ordinal);
     }

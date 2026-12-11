@@ -18,12 +18,12 @@ public static class StringHelpers
     /// <param name="newLineKind">The kind of line terminator to append to each line.</param>
     /// <param name="lines">An array of strings to be merged into a single string.</param>
     /// <returns>A string containing all input strings concatenated with newline characters.</returns>
-    public static string MergeLines(LdifWriterNewLineKind newLineKind, params string[] lines)
+    public static string MergeLines(NewLineKind newLineKind, params string[] lines)
     {
         var newLine = newLineKind switch
         {
-            LdifWriterNewLineKind.Windows => "\r\n",
-            LdifWriterNewLineKind.Unix => "\n",
+            NewLineKind.Windows => "\r\n",
+            NewLineKind.Unix => "\n",
             _ => throw new ArgumentOutOfRangeException(nameof(newLineKind), newLineKind, "The value must be a defined newline kind.")
         };
 

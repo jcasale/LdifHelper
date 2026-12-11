@@ -1,2 +1,2 @@
-[LdifSafeStringExtensions.cs]
+[SafeStringExtensions.cs]
 dotnet_diagnostic.SA1201.severity = none # Elements should appear in the correct order (the analyzer does not support extension blocks).

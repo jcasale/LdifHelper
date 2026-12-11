@@ -1,15 +1,15 @@
 namespace LdifHelper.Reading;
 
-using static LdifHelper.Reading.LdifLineParser;
+using static LdifHelper.Reading.LineParser;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifLineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/> method.
+/// Represents tests for the <see cref="LineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/> method.
 /// </summary>
 [TestClass]
 public sealed class TryParseDnSpecTests
 {
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
     /// with a DN and an empty value returns an empty string.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -34,7 +34,7 @@ public sealed class TryParseDnSpecTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
     /// with a DN in Base64 form returns the expected results.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -59,7 +59,7 @@ public sealed class TryParseDnSpecTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
     /// with a DN in standard form, including special characters and trailing spaces, returns the expected results.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -94,7 +94,7 @@ public sealed class TryParseDnSpecTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
     /// with an empty or null line throws an exception.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -106,7 +106,7 @@ public sealed class TryParseDnSpecTests
         "Expected an empty or null line to throw an exception.");
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
     /// with invalid data returns false.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -127,7 +127,7 @@ public sealed class TryParseDnSpecTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseDnSpec(ReadOnlySpan{char}, out string, out bool, out string?)"/>
     /// with a very long distinguished name returns the whole name.
     /// </summary>
     [TestMethod]

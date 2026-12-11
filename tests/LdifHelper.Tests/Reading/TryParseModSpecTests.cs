@@ -1,9 +1,9 @@
 namespace LdifHelper.Reading;
 
-using static LdifHelper.Reading.LdifLineParser;
+using static LdifHelper.Reading.LineParser;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifLineParser.TryParseModSpec(ReadOnlySpan{char}, out LdifModSpecType, out string, IList{string}, out string?)"/> method.
+/// Represents tests for the <see cref="LineParser.TryParseModSpec(ReadOnlySpan{char}, out ModSpecType, out string, IList{string}, out string?)"/> method.
 /// </summary>
 [TestClass]
 internal sealed class TryParseModSpecTests
@@ -50,34 +50,34 @@ internal sealed class TryParseModSpecTests
     /// <summary>
     /// Gets the valid mod-spec lines paired with their expected parsed values.
     /// </summary>
-    public static IEnumerable<(string Line, LdifModSpecType ModSpecType, string Name, ICollection<string> Options)> ModSpecValidData =>
+    public static IEnumerable<(string Line, ModSpecType ModSpecType, string Name, ICollection<string> Options)> ModSpecValidData =>
     [
-        ("add: description", LdifModSpecType.Add, "description", []),
-        ("delete: description", LdifModSpecType.Delete, "description", []),
-        ("replace: description", LdifModSpecType.Replace, "description", []),
-        ("Add: description", LdifModSpecType.Add, "description", []),
-        ("DELETE: description", LdifModSpecType.Delete, "description", []),
-        ("Replace: description", LdifModSpecType.Replace, "description", []),
-        ("add: description;lang-en", LdifModSpecType.Add, "description", ["lang-en"]),
-        ("delete: description;lang-en", LdifModSpecType.Delete, "description", ["lang-en"]),
-        ("replace: description;lang-en", LdifModSpecType.Replace, "description", ["lang-en"]),
-        ("add: description;lang-en;en-us", LdifModSpecType.Add, "description", ["lang-en", "en-us"]),
-        ("delete: description;lang-en;en-us", LdifModSpecType.Delete, "description", ["lang-en", "en-us"]),
-        ("replace: description;lang-en;en-us", LdifModSpecType.Replace, "description", ["lang-en", "en-us"]),
-        ("add: 2.5.4.3", LdifModSpecType.Add, "2.5.4.3", []),
-        ("delete: 2.5.4.3", LdifModSpecType.Delete, "2.5.4.3", []),
-        ("replace: 2.5.4.3", LdifModSpecType.Replace, "2.5.4.3", []),
-        ("add: 2.5.4.3;lang-en", LdifModSpecType.Add, "2.5.4.3", ["lang-en"]),
-        ("add: 0.9.2342.19200300.100.1.1", LdifModSpecType.Add, "0.9.2342.19200300.100.1.1", []),
-        ("add: cn;1", LdifModSpecType.Add, "cn", ["1"]),
-        ("add: cn;-x;1-2", LdifModSpecType.Add, "cn", ["-x", "1-2"]),
-        ("add:cn", LdifModSpecType.Add, "cn", []),
-        ("add:  cn", LdifModSpecType.Add, "cn", []),
-        ("replace:cn;lang-en", LdifModSpecType.Replace, "cn", ["lang-en"])
+        ("add: description", ModSpecType.Add, "description", []),
+        ("delete: description", ModSpecType.Delete, "description", []),
+        ("replace: description", ModSpecType.Replace, "description", []),
+        ("Add: description", ModSpecType.Add, "description", []),
+        ("DELETE: description", ModSpecType.Delete, "description", []),
+        ("Replace: description", ModSpecType.Replace, "description", []),
+        ("add: description;lang-en", ModSpecType.Add, "description", ["lang-en"]),
+        ("delete: description;lang-en", ModSpecType.Delete, "description", ["lang-en"]),
+        ("replace: description;lang-en", ModSpecType.Replace, "description", ["lang-en"]),
+        ("add: description;lang-en;en-us", ModSpecType.Add, "description", ["lang-en", "en-us"]),
+        ("delete: description;lang-en;en-us", ModSpecType.Delete, "description", ["lang-en", "en-us"]),
+        ("replace: description;lang-en;en-us", ModSpecType.Replace, "description", ["lang-en", "en-us"]),
+        ("add: 2.5.4.3", ModSpecType.Add, "2.5.4.3", []),
+        ("delete: 2.5.4.3", ModSpecType.Delete, "2.5.4.3", []),
+        ("replace: 2.5.4.3", ModSpecType.Replace, "2.5.4.3", []),
+        ("add: 2.5.4.3;lang-en", ModSpecType.Add, "2.5.4.3", ["lang-en"]),
+        ("add: 0.9.2342.19200300.100.1.1", ModSpecType.Add, "0.9.2342.19200300.100.1.1", []),
+        ("add: cn;1", ModSpecType.Add, "cn", ["1"]),
+        ("add: cn;-x;1-2", ModSpecType.Add, "cn", ["-x", "1-2"]),
+        ("add:cn", ModSpecType.Add, "cn", []),
+        ("add:  cn", ModSpecType.Add, "cn", []),
+        ("replace:cn;lang-en", ModSpecType.Replace, "cn", ["lang-en"])
     ];
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseModSpec(ReadOnlySpan{char}, out LdifModSpecType, out string, IList{string}, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseModSpec(ReadOnlySpan{char}, out ModSpecType, out string, IList{string}, out string?)"/>
     /// with an empty or null line throws an exception.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -96,7 +96,7 @@ internal sealed class TryParseModSpecTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseModSpec(ReadOnlySpan{char}, out LdifModSpecType, out string, IList{string}, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseModSpec(ReadOnlySpan{char}, out ModSpecType, out string, IList{string}, out string?)"/>
     /// with invalid data returns false.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -118,7 +118,7 @@ internal sealed class TryParseModSpecTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseModSpec(ReadOnlySpan{char}, out LdifModSpecType, out string, IList{string}, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseModSpec(ReadOnlySpan{char}, out ModSpecType, out string, IList{string}, out string?)"/>
     /// with valid data returns the expected results.
     /// </summary>
     /// <param name="line">The original line of text representing the mod-spec.</param>
@@ -127,7 +127,7 @@ internal sealed class TryParseModSpecTests
     /// <param name="options">The expected collection of zero or more attribute options.</param>
     [TestMethod]
     [DynamicData(nameof(ModSpecValidData))]
-    public void TryParseModSpec_WithValidData_ReturnsExpectedResults(string line, LdifModSpecType modSpecType, string name, ICollection<string> options)
+    public void TryParseModSpec_WithValidData_ReturnsExpectedResults(string line, ModSpecType modSpecType, string name, ICollection<string> options)
     {
         // Arrange.
         IList<string> actualOptions = [];

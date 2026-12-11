@@ -1,9 +1,9 @@
 namespace LdifHelper.Reading;
 
-using static LdifHelper.Reading.LdifLineParser;
+using static LdifHelper.Reading.LineParser;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifLineParser.TryParseChangeRecord(ReadOnlySpan{char}, out LdifChangeType, out string?)"/> method.
+/// Represents tests for the <see cref="LineParser.TryParseChangeRecord(ReadOnlySpan{char}, out ChangeType, out string?)"/> method.
 /// </summary>
 [TestClass]
 internal sealed class TryParseChangeRecordTests
@@ -29,38 +29,38 @@ internal sealed class TryParseChangeRecordTests
     /// <summary>
     /// Gets the valid changerecord lines paired with their expected change types.
     /// </summary>
-    public static IEnumerable<(string Line, LdifChangeType Expected)> ChangeRecordValidData =>
+    public static IEnumerable<(string Line, ChangeType Expected)> ChangeRecordValidData =>
     [
-        ("changetype: add", LdifChangeType.Add),
-        ("changetype:add", LdifChangeType.Add),
-        ("changetype:  add", LdifChangeType.Add),
-        ("changetype: delete", LdifChangeType.Delete),
-        ("changetype:delete", LdifChangeType.Delete),
-        ("changetype:  delete", LdifChangeType.Delete),
-        ("changetype: modrdn", LdifChangeType.ModRdn),
-        ("changetype:modrdn", LdifChangeType.ModRdn),
-        ("changetype:  modrdn", LdifChangeType.ModRdn),
-        ("changetype: moddn", LdifChangeType.ModDn),
-        ("changetype:moddn", LdifChangeType.ModDn),
-        ("changetype:  moddn", LdifChangeType.ModDn),
-        ("changetype: modify", LdifChangeType.Modify),
-        ("changetype:modify", LdifChangeType.Modify),
-        ("changetype:  modify", LdifChangeType.Modify),
-        ("changetype: Add", LdifChangeType.Add),
-        ("changetype:ADD", LdifChangeType.Add),
-        ("changetype: Delete", LdifChangeType.Delete),
-        ("changetype:DELETE", LdifChangeType.Delete),
-        ("changetype: Modrdn", LdifChangeType.ModRdn),
-        ("changetype:MODRDN", LdifChangeType.ModRdn),
-        ("changetype: Moddn", LdifChangeType.ModDn),
-        ("changetype:MODDN", LdifChangeType.ModDn),
-        ("changetype: Modify", LdifChangeType.Modify),
-        ("changetype:MODIFY", LdifChangeType.Modify),
-        ("ChangeType: ADD", LdifChangeType.Add)
+        ("changetype: add", ChangeType.Add),
+        ("changetype:add", ChangeType.Add),
+        ("changetype:  add", ChangeType.Add),
+        ("changetype: delete", ChangeType.Delete),
+        ("changetype:delete", ChangeType.Delete),
+        ("changetype:  delete", ChangeType.Delete),
+        ("changetype: modrdn", ChangeType.ModRdn),
+        ("changetype:modrdn", ChangeType.ModRdn),
+        ("changetype:  modrdn", ChangeType.ModRdn),
+        ("changetype: moddn", ChangeType.ModDn),
+        ("changetype:moddn", ChangeType.ModDn),
+        ("changetype:  moddn", ChangeType.ModDn),
+        ("changetype: modify", ChangeType.Modify),
+        ("changetype:modify", ChangeType.Modify),
+        ("changetype:  modify", ChangeType.Modify),
+        ("changetype: Add", ChangeType.Add),
+        ("changetype:ADD", ChangeType.Add),
+        ("changetype: Delete", ChangeType.Delete),
+        ("changetype:DELETE", ChangeType.Delete),
+        ("changetype: Modrdn", ChangeType.ModRdn),
+        ("changetype:MODRDN", ChangeType.ModRdn),
+        ("changetype: Moddn", ChangeType.ModDn),
+        ("changetype:MODDN", ChangeType.ModDn),
+        ("changetype: Modify", ChangeType.Modify),
+        ("changetype:MODIFY", ChangeType.Modify),
+        ("ChangeType: ADD", ChangeType.Add)
     ];
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseChangeRecord(ReadOnlySpan{char}, out LdifChangeType, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseChangeRecord(ReadOnlySpan{char}, out ChangeType, out string?)"/>
     /// with an empty or null line throws an exception.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -73,7 +73,7 @@ internal sealed class TryParseChangeRecordTests
             "Expected an empty or null line to throw an exception.");
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseChangeRecord(ReadOnlySpan{char}, out LdifChangeType, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseChangeRecord(ReadOnlySpan{char}, out ChangeType, out string?)"/>
     /// with invalid data returns false.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -91,14 +91,14 @@ internal sealed class TryParseChangeRecordTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseChangeRecord(ReadOnlySpan{char}, out LdifChangeType, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseChangeRecord(ReadOnlySpan{char}, out ChangeType, out string?)"/>
     /// with valid data returns the expected results.
     /// </summary>
     /// <param name="line">The original line of text representing the changerecord.</param>
     /// <param name="expected">The expected changerecord type.</param>
     [TestMethod]
     [DynamicData(nameof(ChangeRecordValidData))]
-    public void TryParseChangeRecord_WithValidData_ReturnsExpectedResults(string line, LdifChangeType expected)
+    public void TryParseChangeRecord_WithValidData_ReturnsExpectedResults(string line, ChangeType expected)
     {
         // Arrange, Act.
         var actual = TryParseChangeRecord(line, out var changeType, out var error);

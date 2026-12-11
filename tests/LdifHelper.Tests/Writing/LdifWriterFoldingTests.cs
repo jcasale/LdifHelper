@@ -42,7 +42,7 @@ public sealed class LdifWriterFoldingTests
         // Arrange.
         var expected = new string('a', 76) + "\n" + new string('b', 76) + "\n";
         var buffer = new ArrayBufferWriter<char>();
-        var writer = new LdifWriter(buffer, true, 76, LdifWriterNewLineKind.Unix);
+        var writer = new LdifWriter(buffer, true, 76, NewLineKind.Unix);
 
         // Act.
         writer.Write(new string('a', 76));
@@ -66,7 +66,7 @@ public sealed class LdifWriterFoldingTests
     {
         // Arrange.
         var buffer = new ArrayBufferWriter<char>();
-        var writer = new LdifWriter(buffer, true, 76, LdifWriterNewLineKind.Unix);
+        var writer = new LdifWriter(buffer, true, 76, NewLineKind.Unix);
 
         // Act.
         for (var i = 0; i < count; i++)
@@ -90,7 +90,7 @@ public sealed class LdifWriterFoldingTests
         // Arrange.
         var expected = new string('x', 200) + "\n";
         var buffer = new ArrayBufferWriter<char>();
-        var writer = new LdifWriter(buffer, false, 76, LdifWriterNewLineKind.Unix);
+        var writer = new LdifWriter(buffer, false, 76, NewLineKind.Unix);
 
         // Act.
         for (var i = 0; i < 200; i++)
@@ -114,7 +114,7 @@ public sealed class LdifWriterFoldingTests
         // Arrange.
         var expected = "a" + new string('b', 75) + "\n b\n";
         var buffer = new ArrayBufferWriter<char>();
-        var writer = new LdifWriter(buffer, true, 76, LdifWriterNewLineKind.Unix);
+        var writer = new LdifWriter(buffer, true, 76, NewLineKind.Unix);
 
         // Act.
         writer.Write('a');
@@ -136,7 +136,7 @@ public sealed class LdifWriterFoldingTests
         // Arrange.
         var expected = "abc\n de\n fg\n h\n";
         var buffer = new ArrayBufferWriter<char>();
-        var writer = new LdifWriter(buffer, true, 3, LdifWriterNewLineKind.Unix);
+        var writer = new LdifWriter(buffer, true, 3, NewLineKind.Unix);
 
         // Act.
         writer.Write("abcdefgh");
@@ -157,7 +157,7 @@ public sealed class LdifWriterFoldingTests
         // Arrange.
         var expected = "ab\n \U0001F600\n c\n";
         var buffer = new ArrayBufferWriter<char>();
-        var writer = new LdifWriter(buffer, true, 3, LdifWriterNewLineKind.Unix);
+        var writer = new LdifWriter(buffer, true, 3, NewLineKind.Unix);
 
         // Act.
         writer.Write("ab\U0001F600c");
@@ -179,7 +179,7 @@ public sealed class LdifWriterFoldingTests
     {
         // Arrange.
         var buffer = new ArrayBufferWriter<char>();
-        var writer = new LdifWriter(buffer, true, 76, LdifWriterNewLineKind.Unix);
+        var writer = new LdifWriter(buffer, true, 76, NewLineKind.Unix);
 
         // Act.
         writer.Write(new string('x', length));
@@ -199,7 +199,7 @@ public sealed class LdifWriterFoldingTests
         // Arrange.
         var expected = new string('a', 74) + "\U0001F600\n b\n";
         var buffer = new ArrayBufferWriter<char>();
-        var writer = new LdifWriter(buffer, true, 76, LdifWriterNewLineKind.Unix);
+        var writer = new LdifWriter(buffer, true, 76, NewLineKind.Unix);
 
         // Act.
         writer.Write(new string('a', 74) + "\U0001F600b");
@@ -219,7 +219,7 @@ public sealed class LdifWriterFoldingTests
         // Arrange.
         var expected = new string('a', 75) + "\n \U0001F600b\n";
         var buffer = new ArrayBufferWriter<char>();
-        var writer = new LdifWriter(buffer, true, 76, LdifWriterNewLineKind.Unix);
+        var writer = new LdifWriter(buffer, true, 76, NewLineKind.Unix);
 
         // Act.
         writer.Write(new string('a', 75) + "\U0001F600b");

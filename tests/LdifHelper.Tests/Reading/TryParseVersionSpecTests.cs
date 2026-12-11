@@ -1,9 +1,9 @@
 namespace LdifHelper.Reading;
 
-using static LdifHelper.Reading.LdifLineParser;
+using static LdifHelper.Reading.LineParser;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifLineParser.TryParseVersionSpec(ReadOnlySpan{char}, out ReadOnlySpan{char}, out string?)"/> method.
+/// Represents tests for the <see cref="LineParser.TryParseVersionSpec(ReadOnlySpan{char}, out ReadOnlySpan{char}, out string?)"/> method.
 /// </summary>
 [TestClass]
 public sealed class TryParseVersionSpecTests
@@ -34,7 +34,7 @@ public sealed class TryParseVersionSpecTests
     ];
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseVersionSpec(ReadOnlySpan{char}, out ReadOnlySpan{char}, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseVersionSpec(ReadOnlySpan{char}, out ReadOnlySpan{char}, out string?)"/>
     /// with an empty line throws an exception.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -46,7 +46,7 @@ public sealed class TryParseVersionSpecTests
         "Expected an empty or null line to throw an exception.");
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseVersionSpec(ReadOnlySpan{char}, out ReadOnlySpan{char}, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseVersionSpec(ReadOnlySpan{char}, out ReadOnlySpan{char}, out string?)"/>
     /// with invalid data returns false.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -64,7 +64,7 @@ public sealed class TryParseVersionSpecTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseVersionSpec(ReadOnlySpan{char}, out ReadOnlySpan{char}, out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseVersionSpec(ReadOnlySpan{char}, out ReadOnlySpan{char}, out string?)"/>
     /// with valid data returns the expected results.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>

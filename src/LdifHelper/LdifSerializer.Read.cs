@@ -6,10 +6,10 @@ using System.Runtime.InteropServices;
 using LdifHelper.Comparers;
 using LdifHelper.Reading;
 
-using static LdifHelper.Reading.LdifErrorMessages;
-using static LdifHelper.Reading.LdifLineParser;
-using static LdifHelper.Syntax.LdifConstants;
-using static LdifHelper.Syntax.LdifValidator;
+using static LdifHelper.Reading.ErrorMessages;
+using static LdifHelper.Reading.LineParser;
+using static LdifHelper.Syntax.Constants;
+using static LdifHelper.Syntax.Validator;
 
 public static partial class LdifSerializer
 {
@@ -19,15 +19,15 @@ public static partial class LdifSerializer
     /// <param name="kind">The kind of value that was parsed.</param>
     /// <param name="name">The attribute name.</param>
     /// <param name="options">The attribute options.</param>
-    /// <param name="stringValue">The text value when <paramref name="kind"/> is <see cref="LdifValueKind.String"/> or <see cref="LdifValueKind.Url"/>.</param>
-    /// <param name="bytesValue">The decoded value when <paramref name="kind"/> is <see cref="LdifValueKind.Bytes"/>, which is owned by the result.</param>
+    /// <param name="stringValue">The text value when <paramref name="kind"/> is <see cref="ValueKind.String"/> or <see cref="ValueKind.Url"/>.</param>
+    /// <param name="bytesValue">The decoded value when <paramref name="kind"/> is <see cref="ValueKind.Bytes"/>, which is owned by the result.</param>
     /// <returns>The attrval-spec.</returns>
     /// <exception cref="InvalidOperationException">Thrown when the <paramref name="kind"/> is not a kind that can create an attrval-spec.</exception>
-    private static LdifAttrvalSpec CreateAttrvalSpec(LdifValueKind kind, string name, IList<string> options, string? stringValue, byte[]? bytesValue) => kind switch
+    private static AttrvalSpec CreateAttrvalSpec(ValueKind kind, string name, IList<string> options, string? stringValue, byte[]? bytesValue) => kind switch
     {
-        LdifValueKind.String => new(name, options, stringValue!, false),
-        LdifValueKind.Url => new(name, options, stringValue!, true),
-        LdifValueKind.Bytes => new(name, options, ImmutableCollectionsMarshal.AsImmutableArray(bytesValue!)),
+        ValueKind.String => new(name, options, stringValue!, false),
+        ValueKind.Url => new(name, options, stringValue!, true),
+        ValueKind.Bytes => new(name, options, ImmutableCollectionsMarshal.AsImmutableArray(bytesValue!)),
         _ => throw new InvalidOperationException($"An attrval-spec cannot be created from a value of kind \"{kind}\".")
     };
 
@@ -37,16 +37,16 @@ public static partial class LdifSerializer
     /// <param name="kind">The kind of value that was parsed.</param>
     /// <param name="oid">The object identifier of the control type.</param>
     /// <param name="isCritical">The optional criticality of the control.</param>
-    /// <param name="stringValue">The text value when <paramref name="kind"/> is <see cref="LdifControlKind.String"/> or <see cref="LdifControlKind.Url"/>.</param>
-    /// <param name="bytesValue">The decoded value when <paramref name="kind"/> is <see cref="LdifControlKind.Bytes"/>, which is owned by the result.</param>
+    /// <param name="stringValue">The text value when <paramref name="kind"/> is <see cref="ControlKind.String"/> or <see cref="ControlKind.Url"/>.</param>
+    /// <param name="bytesValue">The decoded value when <paramref name="kind"/> is <see cref="ControlKind.Bytes"/>, which is owned by the result.</param>
     /// <returns>The control.</returns>
     /// <exception cref="InvalidOperationException">Thrown when the <paramref name="kind"/> is not a kind that can create a control.</exception>
-    private static LdapControl CreateControl(LdifControlKind kind, string oid, bool? isCritical, string? stringValue, byte[]? bytesValue) => kind switch
+    private static LdapControl CreateControl(ControlKind kind, string oid, bool? isCritical, string? stringValue, byte[]? bytesValue) => kind switch
     {
-        LdifControlKind.NoValue => new(oid, isCritical),
-        LdifControlKind.String => new(oid, isCritical, stringValue!, false),
-        LdifControlKind.Url => new(oid, isCritical, stringValue!, true),
-        LdifControlKind.Bytes => new(oid, isCritical, ImmutableCollectionsMarshal.AsImmutableArray(bytesValue!)),
+        ControlKind.NoValue => new(oid, isCritical),
+        ControlKind.String => new(oid, isCritical, stringValue!, false),
+        ControlKind.Url => new(oid, isCritical, stringValue!, true),
+        ControlKind.Bytes => new(oid, isCritical, ImmutableCollectionsMarshal.AsImmutableArray(bytesValue!)),
         _ => throw new InvalidOperationException($"A control cannot be created from a value of kind \"{kind}\".")
     };
 
@@ -59,13 +59,13 @@ public static partial class LdifSerializer
     /// </remarks>
     /// <param name="state">The parser state to check.</param>
     /// <returns><see langword="true"/> if the record can be closed at EOF; otherwise, <see langword="false"/>.</returns>
-    private static bool IsRecordClosableAtEof(LdifReaderState state) => state is
-        LdifReaderState.ContentRecordBody or
-        LdifReaderState.ChangeAddBody or
-        LdifReaderState.ChangeDeleteBody or
-        LdifReaderState.ChangeModDnNewSuperior or
-        LdifReaderState.ChangeModDnClosing or
-        LdifReaderState.ChangeModifyModSpec;
+    private static bool IsRecordClosableAtEof(ReaderState state) => state is
+        ReaderState.ContentRecordBody or
+        ReaderState.ChangeAddBody or
+        ReaderState.ChangeDeleteBody or
+        ReaderState.ChangeModDnNewSuperior or
+        ReaderState.ChangeModDnClosing or
+        ReaderState.ChangeModifyModSpec;
 
     /// <summary>
     /// Determines whether the specified state indicates a record is currently open.
@@ -76,18 +76,18 @@ public static partial class LdifSerializer
     /// </remarks>
     /// <param name="state">The parser state to check.</param>
     /// <returns><see langword="true"/> if a record is open; otherwise, <see langword="false"/>.</returns>
-    private static bool IsRecordOpen(LdifReaderState state) => state is
-        LdifReaderState.Discriminating or
-        LdifReaderState.ContentRecordBody or
-        LdifReaderState.ChangeRecordControls or
-        LdifReaderState.ChangeAddBody or
-        LdifReaderState.ChangeDeleteBody or
-        LdifReaderState.ChangeModDnNewRdn or
-        LdifReaderState.ChangeModDnDeleteOldRdn or
-        LdifReaderState.ChangeModDnNewSuperior or
-        LdifReaderState.ChangeModDnClosing or
-        LdifReaderState.ChangeModifyModSpec or
-        LdifReaderState.ChangeModifyAttrvalSpec;
+    private static bool IsRecordOpen(ReaderState state) => state is
+        ReaderState.Discriminating or
+        ReaderState.ContentRecordBody or
+        ReaderState.ChangeRecordControls or
+        ReaderState.ChangeAddBody or
+        ReaderState.ChangeDeleteBody or
+        ReaderState.ChangeModDnNewRdn or
+        ReaderState.ChangeModDnDeleteOldRdn or
+        ReaderState.ChangeModDnNewSuperior or
+        ReaderState.ChangeModDnClosing or
+        ReaderState.ChangeModifyModSpec or
+        ReaderState.ChangeModifyAttrvalSpec;
 
     /// <summary>
     /// Parses LDIF (LDAP Data Interchange Format) content.
@@ -96,30 +96,30 @@ public static partial class LdifSerializer
     /// <param name="readerOptions">The options that control how the content is read, which have already been validated.</param>
     /// <param name="cancellationToken">A cancellation token that can be used to cancel the asynchronous parsing operation.</param>
     /// <returns>An asynchronous sequence of LDIF records parsed from the content.</returns>
-    /// <exception cref="LdifPhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
-    /// <exception cref="LdifLogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
+    /// <exception cref="PhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
+    /// <exception cref="LogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
     /// <exception cref="LdifSyntaxException">Thrown when the LDIF content contains invalid syntax.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the parser reaches an inconsistent internal state.</exception>
     /// <exception cref="OperationCanceledException">Thrown when the <paramref name="cancellationToken"/> is canceled.</exception>
     private static async IAsyncEnumerable<LdifRecord> ReadRecordsAsync(TextReader reader, LdifReaderOptions readerOptions, [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        var physicalReader = new LdifPhysicalLineReader(reader);
-        var logicalReader = new LdifLogicalLineReader(physicalReader);
+        var physicalReader = new PhysicalLineReader(reader);
+        var logicalReader = new LogicalLineReader(physicalReader);
 
-        var state = LdifReaderState.Version;
-        LdifLogicalLine line;
+        var state = ReaderState.Version;
+        LogicalLine line;
 
         string? distinguishedName = null;
         IList<string> options = [];
-        var attributes = new List<LdifAttrvalSpec>();
+        var attributes = new List<AttrvalSpec>();
         var controls = new List<LdapControl>();
         string? newRdn = null;
         bool? deleteOldRdn = null;
         string? newSuperior = null;
-        LdifModSpecType modSpecType = default;
+        ModSpecType modSpecType = default;
         string? modSpecName = null;
         IList<string> modSpecOptions = [];
-        var changes = new List<LdifModSpec>();
+        var changes = new List<ModSpec>();
 
         while (true)
         {
@@ -138,16 +138,16 @@ public static partial class LdifSerializer
             string name;
             string? stringValue;
             byte[]? bytesValue;
-            LdifValueKind kind;
+            ValueKind kind;
             bool isEncoded;
             string? error;
 
             switch (state)
             {
                 // A new LDIF file has started, checking for an optional version-spec.
-                case LdifReaderState.Version:
+                case ReaderState.Version:
 
-                    state = LdifReaderState.InitialDistinguishedName;
+                    state = ReaderState.InitialDistinguishedName;
 
                     // If a version-spec is present, it must be the first line.
                     if (span.StartsWith(PrefixVersionSpec, StringComparison.OrdinalIgnoreCase))
@@ -173,10 +173,10 @@ public static partial class LdifSerializer
                     }
 
                     // Begin looking for a dn-spec.
-                    goto case LdifReaderState.InitialDistinguishedName;
+                    goto case ReaderState.InitialDistinguishedName;
 
                 // A new LDIF file has started with or without a version-spec, expecting a dn-spec.
-                case LdifReaderState.InitialDistinguishedName:
+                case ReaderState.InitialDistinguishedName:
 
                     // Skip any leading empty lines before the start of the first record.
                     if (span.IsEmpty)
@@ -230,35 +230,35 @@ public static partial class LdifSerializer
                         };
                     }
 
-                    state = LdifReaderState.Discriminating;
+                    state = ReaderState.Discriminating;
 
                     break;
 
                 // The LDIF file is discriminating between content and changes.
-                case LdifReaderState.Discriminating:
+                case ReaderState.Discriminating:
 
                     // An optional control line indicates the input file must contain change records.
                     if (span.StartsWith(PrefixControl, StringComparison.OrdinalIgnoreCase))
                     {
                         // Set the state to change records.
-                        state = LdifReaderState.ChangeRecordControls;
+                        state = ReaderState.ChangeRecordControls;
 
-                        goto case LdifReaderState.ChangeRecordControls;
+                        goto case ReaderState.ChangeRecordControls;
                     }
 
                     // A changetype line indicates the input file must contain change records.
                     if (span.StartsWith(PrefixChangeType, StringComparison.OrdinalIgnoreCase))
                     {
-                        goto case LdifReaderState.ChangeRecordChangeType;
+                        goto case ReaderState.ChangeRecordChangeType;
                     }
 
                     // The input file must contain attrval records.
-                    state = LdifReaderState.ContentRecordBody;
+                    state = ReaderState.ContentRecordBody;
 
-                    goto case LdifReaderState.ContentRecordBody;
+                    goto case ReaderState.ContentRecordBody;
 
                 // A new attrval record is opening.
-                case LdifReaderState.ContentDistinguishedName:
+                case ReaderState.ContentDistinguishedName:
 
                     // Skip any leading empty lines before the start of a new record.
                     if (span.IsEmpty)
@@ -312,12 +312,12 @@ public static partial class LdifSerializer
                         };
                     }
 
-                    state = LdifReaderState.ContentRecordBody;
+                    state = ReaderState.ContentRecordBody;
 
                     break;
 
                 // A new change record is opening.
-                case LdifReaderState.ChangesDistinguishedName:
+                case ReaderState.ChangesDistinguishedName:
 
                     // Skip any leading empty lines before the start of a new record.
                     if (span.IsEmpty)
@@ -371,19 +371,19 @@ public static partial class LdifSerializer
                         };
                     }
 
-                    state = LdifReaderState.ChangeRecordControls;
+                    state = ReaderState.ChangeRecordControls;
 
                     break;
 
                 // An open change record is parsing controls or starting the change record.
-                case LdifReaderState.ChangeRecordControls:
+                case ReaderState.ChangeRecordControls:
 
                     // Continue parsing optional controls.
                     if (span.StartsWith(PrefixControl, StringComparison.OrdinalIgnoreCase))
                     {
                         var controlKind = TryParseControl(span, out var controlType, out var criticality, out stringValue, out bytesValue, out error);
 
-                        if (controlKind is LdifControlKind.Invalid)
+                        if (controlKind is ControlKind.Invalid)
                         {
                             throw new LdifSyntaxException("A change record contains an invalid control.")
                             {
@@ -400,7 +400,7 @@ public static partial class LdifSerializer
                     // Otherwise a change record is required.
                     if (span.StartsWith(PrefixChangeType, StringComparison.OrdinalIgnoreCase))
                     {
-                        goto case LdifReaderState.ChangeRecordChangeType;
+                        goto case ReaderState.ChangeRecordChangeType;
                     }
 
                     throw new LdifSyntaxException("A change record requires a changetype line after the dn or control lines.")
@@ -409,7 +409,7 @@ public static partial class LdifSerializer
                     };
 
                 // An open change record is discriminating the type.
-                case LdifReaderState.ChangeRecordChangeType:
+                case ReaderState.ChangeRecordChangeType:
 
                     if (!TryParseChangeRecord(span, out var changeType, out error))
                     {
@@ -422,17 +422,17 @@ public static partial class LdifSerializer
 
                     state = changeType switch
                     {
-                        LdifChangeType.Add => LdifReaderState.ChangeAddBody,
-                        LdifChangeType.Delete => LdifReaderState.ChangeDeleteBody,
-                        LdifChangeType.ModDn or LdifChangeType.ModRdn => LdifReaderState.ChangeModDnNewRdn,
-                        LdifChangeType.Modify => LdifReaderState.ChangeModifyModSpec,
+                        ChangeType.Add => ReaderState.ChangeAddBody,
+                        ChangeType.Delete => ReaderState.ChangeDeleteBody,
+                        ChangeType.ModDn or ChangeType.ModRdn => ReaderState.ChangeModDnNewRdn,
+                        ChangeType.Modify => ReaderState.ChangeModifyModSpec,
                         _ => throw new InvalidOperationException(CreateLdifErrorMessage($"A change record contains an unknown changetype: \"{changeType}\".", line))
                     };
 
                     break;
 
                 // An open change-add record is either continuing or closing.
-                case LdifReaderState.ChangeAddBody:
+                case ReaderState.ChangeAddBody:
 
                     if (span.IsEmpty)
                     {
@@ -450,20 +450,20 @@ public static partial class LdifSerializer
                             };
                         }
 
-                        yield return new LdifChangeAddRecord(distinguishedName, controls, attributes, readerOptions.AllowEmptyChangeAdd);
+                        yield return new ChangeAddRecord(distinguishedName, controls, attributes, readerOptions.AllowEmptyChangeAdd);
 
                         distinguishedName = null;
                         controls.Clear();
                         attributes.Clear();
 
-                        state = LdifReaderState.ChangesDistinguishedName;
+                        state = ReaderState.ChangesDistinguishedName;
 
                         break;
                     }
 
                     kind = TryParseAttrvalSpec(span, out name, options, out stringValue, out bytesValue, out error);
 
-                    if (kind is LdifValueKind.Invalid)
+                    if (kind is ValueKind.Invalid)
                     {
                         throw new LdifSyntaxException("A change-add record contains an invalid attrval-spec.")
                         {
@@ -479,7 +479,7 @@ public static partial class LdifSerializer
                     break;
 
                 // An open change-delete record is closing.
-                case LdifReaderState.ChangeDeleteBody:
+                case ReaderState.ChangeDeleteBody:
 
                     if (span.IsEmpty)
                     {
@@ -489,12 +489,12 @@ public static partial class LdifSerializer
                             throw new InvalidOperationException(CreateLdifErrorMessage("A change-delete record was terminated without a dn.", line));
                         }
 
-                        yield return new LdifChangeDeleteRecord(distinguishedName, controls);
+                        yield return new ChangeDeleteRecord(distinguishedName, controls);
 
                         distinguishedName = null;
                         controls.Clear();
 
-                        state = LdifReaderState.ChangesDistinguishedName;
+                        state = ReaderState.ChangesDistinguishedName;
 
                         break;
                     }
@@ -505,7 +505,7 @@ public static partial class LdifSerializer
                     };
 
                 // An open change-moddn record is continuing with a newrdn line.
-                case LdifReaderState.ChangeModDnNewRdn:
+                case ReaderState.ChangeModDnNewRdn:
 
                     if (!span.StartsWith(PrefixNewRdn, StringComparison.OrdinalIgnoreCase))
                     {
@@ -521,7 +521,7 @@ public static partial class LdifSerializer
 
                     switch (kind)
                     {
-                        case LdifValueKind.Invalid:
+                        case ValueKind.Invalid:
 
                             throw new LdifSyntaxException("A change-moddn record contains an invalid newrdn value.")
                             {
@@ -529,14 +529,14 @@ public static partial class LdifSerializer
                                 Detail = error
                             };
 
-                        case LdifValueKind.Url:
+                        case ValueKind.Url:
 
                             throw new LdifSyntaxException("A change-moddn record cannot specify the newrdn value in URL form.")
                             {
                                 LineRange = line
                             };
 
-                        case LdifValueKind.Bytes:
+                        case ValueKind.Bytes:
 
                             try
                             {
@@ -560,7 +560,7 @@ public static partial class LdifSerializer
 
                             break;
 
-                        case LdifValueKind.String:
+                        case ValueKind.String:
 
                             newRdn = stringValue;
 
@@ -579,12 +579,12 @@ public static partial class LdifSerializer
                         };
                     }
 
-                    state = LdifReaderState.ChangeModDnDeleteOldRdn;
+                    state = ReaderState.ChangeModDnDeleteOldRdn;
 
                     break;
 
                 // An open change-moddn record is continuing with a deleteoldrdn line.
-                case LdifReaderState.ChangeModDnDeleteOldRdn:
+                case ReaderState.ChangeModDnDeleteOldRdn:
 
                     if (!span.StartsWith(PrefixDeleteOldRdn, StringComparison.OrdinalIgnoreCase))
                     {
@@ -600,7 +600,7 @@ public static partial class LdifSerializer
 
                     switch (kind)
                     {
-                        case LdifValueKind.Invalid:
+                        case ValueKind.Invalid:
 
                             throw new LdifSyntaxException("A change-moddn record contains an invalid deleteoldrdn value.")
                             {
@@ -608,21 +608,21 @@ public static partial class LdifSerializer
                                 Detail = error
                             };
 
-                        case LdifValueKind.Bytes:
+                        case ValueKind.Bytes:
 
                             throw new LdifSyntaxException("A change-moddn record cannot specify the deleteoldrdn value in Base64-encoded form.")
                             {
                                 LineRange = line
                             };
 
-                        case LdifValueKind.Url:
+                        case ValueKind.Url:
 
                             throw new LdifSyntaxException("A change-moddn record cannot specify the deleteoldrdn value in URL form.")
                             {
                                 LineRange = line
                             };
 
-                        case LdifValueKind.String:
+                        case ValueKind.String:
 
                             break;
 
@@ -647,12 +647,12 @@ public static partial class LdifSerializer
                         };
                     }
 
-                    state = LdifReaderState.ChangeModDnNewSuperior;
+                    state = ReaderState.ChangeModDnNewSuperior;
 
                     break;
 
                 // An open change-moddn record is either continuing with a newsuperior line or closing.
-                case LdifReaderState.ChangeModDnNewSuperior:
+                case ReaderState.ChangeModDnNewSuperior:
 
                     if (span.IsEmpty)
                     {
@@ -672,7 +672,7 @@ public static partial class LdifSerializer
                             throw new InvalidOperationException(CreateLdifErrorMessage("A change-moddn record was terminated without a deleteoldrdn value.", line));
                         }
 
-                        yield return new LdifChangeModDnRecord(distinguishedName, controls, newRdn, deleteOldRdn.Value, newSuperior);
+                        yield return new ChangeModDnRecord(distinguishedName, controls, newRdn, deleteOldRdn.Value, newSuperior);
 
                         distinguishedName = null;
                         controls.Clear();
@@ -680,7 +680,7 @@ public static partial class LdifSerializer
                         deleteOldRdn = null;
                         newSuperior = null;
 
-                        state = LdifReaderState.ChangesDistinguishedName;
+                        state = ReaderState.ChangesDistinguishedName;
 
                         break;
                     }
@@ -699,7 +699,7 @@ public static partial class LdifSerializer
 
                     switch (kind)
                     {
-                        case LdifValueKind.Invalid:
+                        case ValueKind.Invalid:
 
                             throw new LdifSyntaxException("A change-moddn record contains an invalid newsuperior value.")
                             {
@@ -707,14 +707,14 @@ public static partial class LdifSerializer
                                 Detail = error
                             };
 
-                        case LdifValueKind.Url:
+                        case ValueKind.Url:
 
                             throw new LdifSyntaxException("A change-moddn record cannot specify the newsuperior value in URL form.")
                             {
                                 LineRange = line
                             };
 
-                        case LdifValueKind.Bytes:
+                        case ValueKind.Bytes:
 
                             try
                             {
@@ -730,7 +730,7 @@ public static partial class LdifSerializer
 
                             break;
 
-                        case LdifValueKind.String:
+                        case ValueKind.String:
 
                             newSuperior = stringValue ?? string.Empty;
 
@@ -750,12 +750,12 @@ public static partial class LdifSerializer
                         };
                     }
 
-                    state = LdifReaderState.ChangeModDnClosing;
+                    state = ReaderState.ChangeModDnClosing;
 
                     break;
 
                 // An open change-moddn record has parsed newsuperior and is expecting an empty line to close.
-                case LdifReaderState.ChangeModDnClosing:
+                case ReaderState.ChangeModDnClosing:
 
                     if (!span.IsEmpty)
                     {
@@ -786,7 +786,7 @@ public static partial class LdifSerializer
                         throw new InvalidOperationException(CreateLdifErrorMessage("A change-moddn record was terminated without a newsuperior value.", line));
                     }
 
-                    yield return new LdifChangeModDnRecord(distinguishedName, controls, newRdn, deleteOldRdn.Value, newSuperior);
+                    yield return new ChangeModDnRecord(distinguishedName, controls, newRdn, deleteOldRdn.Value, newSuperior);
 
                     distinguishedName = null;
                     controls.Clear();
@@ -794,12 +794,12 @@ public static partial class LdifSerializer
                     deleteOldRdn = null;
                     newSuperior = null;
 
-                    state = LdifReaderState.ChangesDistinguishedName;
+                    state = ReaderState.ChangesDistinguishedName;
 
                     break;
 
                 // An open change-modify record is discriminating the mod-spec type or closing.
-                case LdifReaderState.ChangeModifyModSpec:
+                case ReaderState.ChangeModifyModSpec:
 
                     if (span.IsEmpty)
                     {
@@ -809,13 +809,13 @@ public static partial class LdifSerializer
                             throw new InvalidOperationException(CreateLdifErrorMessage("A change-modify record was terminated without a dn value.", line));
                         }
 
-                        yield return new LdifChangeModifyRecord(distinguishedName, controls, changes);
+                        yield return new ChangeModifyRecord(distinguishedName, controls, changes);
 
                         distinguishedName = null;
                         controls.Clear();
                         changes.Clear();
 
-                        state = LdifReaderState.ChangesDistinguishedName;
+                        state = ReaderState.ChangesDistinguishedName;
 
                         break;
                     }
@@ -829,12 +829,12 @@ public static partial class LdifSerializer
                         };
                     }
 
-                    state = LdifReaderState.ChangeModifyAttrvalSpec;
+                    state = ReaderState.ChangeModifyAttrvalSpec;
 
                     break;
 
                 // An open change-modify record is either continuing with an attrval-spec line or closing the mod-spec.
-                case LdifReaderState.ChangeModifyAttrvalSpec:
+                case ReaderState.ChangeModifyAttrvalSpec:
 
                     if (span.IsEmpty)
                     {
@@ -846,12 +846,12 @@ public static partial class LdifSerializer
 
                     if (span.Length == 1 && span[0] == '-')
                     {
-                        goto case LdifReaderState.ChangeModifyModSpecFinalizing;
+                        goto case ReaderState.ChangeModifyModSpecFinalizing;
                     }
 
                     kind = TryParseAttrvalSpec(span, out name, options, out stringValue, out bytesValue, out error);
 
-                    if (kind is LdifValueKind.Invalid)
+                    if (kind is ValueKind.Invalid)
                     {
                         throw new LdifSyntaxException("A change-modify record contains an invalid attrval-spec.")
                         {
@@ -883,7 +883,7 @@ public static partial class LdifSerializer
                     break;
 
                 // An open attrval record is either continuing or closing.
-                case LdifReaderState.ContentRecordBody:
+                case ReaderState.ContentRecordBody:
 
                     if (span.IsEmpty)
                     {
@@ -901,19 +901,19 @@ public static partial class LdifSerializer
                             };
                         }
 
-                        yield return new LdifAttrvalRecord(distinguishedName, attributes);
+                        yield return new AttrvalRecord(distinguishedName, attributes);
 
                         distinguishedName = null;
                         attributes.Clear();
 
-                        state = LdifReaderState.ContentDistinguishedName;
+                        state = ReaderState.ContentDistinguishedName;
 
                         break;
                     }
 
                     kind = TryParseAttrvalSpec(span, out name, options, out stringValue, out bytesValue, out error);
 
-                    if (kind is LdifValueKind.Invalid)
+                    if (kind is ValueKind.Invalid)
                     {
                         throw new LdifSyntaxException("An attrval record contains an invalid attrval-spec.")
                         {
@@ -929,7 +929,7 @@ public static partial class LdifSerializer
                     break;
 
                 // An open change-modify record is finalizing the mod-spec.
-                case LdifReaderState.ChangeModifyModSpecFinalizing:
+                case ReaderState.ChangeModifyModSpecFinalizing:
 
                     if (string.IsNullOrEmpty(modSpecName))
                     {
@@ -941,21 +941,21 @@ public static partial class LdifSerializer
 
                     switch (modSpecType)
                     {
-                        case LdifModSpecType.Add:
+                        case ModSpecType.Add:
 
-                            changes.Add(new LdifModSpecAddEntry(modSpecName, modSpecOptions, attributes));
-
-                            break;
-
-                        case LdifModSpecType.Delete:
-
-                            changes.Add(new LdifModSpecDeleteEntry(modSpecName, modSpecOptions, attributes));
+                            changes.Add(new ModSpecAddEntry(modSpecName, modSpecOptions, attributes));
 
                             break;
 
-                        case LdifModSpecType.Replace:
+                        case ModSpecType.Delete:
 
-                            changes.Add(new LdifModSpecReplaceEntry(modSpecName, modSpecOptions, attributes));
+                            changes.Add(new ModSpecDeleteEntry(modSpecName, modSpecOptions, attributes));
+
+                            break;
+
+                        case ModSpecType.Replace:
+
+                            changes.Add(new ModSpecReplaceEntry(modSpecName, modSpecOptions, attributes));
 
                             break;
 
@@ -969,7 +969,7 @@ public static partial class LdifSerializer
                     modSpecOptions.Clear();
                     attributes.Clear();
 
-                    state = LdifReaderState.ChangeModifyModSpec;
+                    state = ReaderState.ChangeModifyModSpec;
 
                     break;
 

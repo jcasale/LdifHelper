@@ -21,16 +21,16 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithAttrvalRecordFollowedByChangeRecord_ShouldThrow(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithAttrvalRecordFollowedByChangeRecord_ShouldThrow(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe,dc=domain,dc=com", "cn: Jane Doe", string.Empty);
         LdifRecord[] records =
         [
-            new LdifAttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]),
-            new LdifChangeDeleteRecord("cn=John Doe,dc=domain,dc=com", [])
+            new AttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]),
+            new ChangeDeleteRecord("cn=John Doe,dc=domain,dc=com", [])
         ];
         await using var writer = new StringWriter();
 
@@ -71,16 +71,16 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeAddRecordsWithoutAttributes_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeAddRecordsWithoutAttributes_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe,dc=domain,dc=com", "changetype: add", string.Empty, "dn: cn=John Doe,dc=domain,dc=com", "control: 1.2.840.113556.1.4.805 true", "changetype: add", string.Empty);
         LdifRecord[] records =
         [
-            new LdifChangeAddRecord("cn=Jane Doe,dc=domain,dc=com", [], [], true),
-            new LdifChangeAddRecord("cn=John Doe,dc=domain,dc=com", [new("1.2.840.113556.1.4.805", true)], [], true)
+            new ChangeAddRecord("cn=Jane Doe,dc=domain,dc=com", [], [], true),
+            new ChangeAddRecord("cn=John Doe,dc=domain,dc=com", [new("1.2.840.113556.1.4.805", true)], [], true)
         ];
         await using var writer = new StringWriter();
 
@@ -99,16 +99,16 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeRecordFollowedByAttrvalRecord_ShouldThrow(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeRecordFollowedByAttrvalRecord_ShouldThrow(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe,dc=domain,dc=com", "changetype: delete", string.Empty);
         LdifRecord[] records =
         [
-            new LdifChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []),
-            new LdifAttrvalRecord("cn=John Doe,dc=domain,dc=com", [new("cn", [], "John Doe", false)])
+            new ChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []),
+            new AttrvalRecord("cn=John Doe,dc=domain,dc=com", [new("cn", [], "John Doe", false)])
         ];
         await using var writer = new StringWriter();
 
@@ -126,16 +126,16 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeRecordsOfDifferentTypes_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeRecordsOfDifferentTypes_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe,dc=domain,dc=com", "changetype: add", "cn: Jane Doe", string.Empty, "dn: cn=John Doe,dc=domain,dc=com", "changetype: delete", string.Empty);
         LdifRecord[] records =
         [
-            new LdifChangeAddRecord("cn=Jane Doe,dc=domain,dc=com", [], [new("cn", [], "Jane Doe", false)]),
-            new LdifChangeDeleteRecord("cn=John Doe,dc=domain,dc=com", [])
+            new ChangeAddRecord("cn=Jane Doe,dc=domain,dc=com", [], [new("cn", [], "Jane Doe", false)]),
+            new ChangeDeleteRecord("cn=John Doe,dc=domain,dc=com", [])
         ];
         await using var writer = new StringWriter();
 
@@ -154,13 +154,13 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithDefaultOptions_WritesHeaderBeforeFirstRecord(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithDefaultOptions_WritesHeaderBeforeFirstRecord(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "version: 1", string.Empty, "dn: cn=Jane Doe,dc=domain,dc=com", "changetype: delete", string.Empty);
-        LdifRecord[] records = [new LdifChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", [])];
+        LdifRecord[] records = [new ChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", [])];
         await using var writer = new StringWriter();
 
         // Act.
@@ -178,9 +178,9 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithEmptyRecordsAndHeader_WritesNothing(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithEmptyRecordsAndHeader_WritesNothing(NewLineKind newLineKind)
     {
         // Arrange.
         await using var writer = new StringWriter();
@@ -219,14 +219,14 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithFoldingDisabled_WritesLongLineUnfolded(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithFoldingDisabled_WritesLongLineUnfolded(NewLineKind newLineKind)
     {
         // Arrange.
         var distinguishedName = "cn=" + new string('a', 100);
         var expected = MergeLines(newLineKind, "dn: " + distinguishedName, "changetype: delete", string.Empty);
-        LdifRecord[] records = [new LdifChangeDeleteRecord(distinguishedName, [])];
+        LdifRecord[] records = [new ChangeDeleteRecord(distinguishedName, [])];
         var options = new LdifWriterOptions { FoldLines = false, IncludeHeader = false, NewLineKind = newLineKind };
         await using var writer = new StringWriter();
 
@@ -245,13 +245,13 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithMaximumLineLength_FoldsAtMaximumLength(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithMaximumLineLength_FoldsAtMaximumLength(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=" + new string('a', 13), " " + new string('a', 17), "changetype: delete", string.Empty);
-        LdifRecord[] records = [new LdifChangeDeleteRecord("cn=" + new string('a', 30), [])];
+        LdifRecord[] records = [new ChangeDeleteRecord("cn=" + new string('a', 30), [])];
         var options = new LdifWriterOptions { IncludeHeader = false, MaximumLineLength = 20, NewLineKind = newLineKind };
         await using var writer = new StringWriter();
 
@@ -270,17 +270,17 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithMultipleRecords_SeparatesRecordsWithSingleEmptyLine(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithMultipleRecords_SeparatesRecordsWithSingleEmptyLine(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "version: 1", string.Empty, "dn: cn=Jane Doe,dc=domain,dc=com", "cn: Jane Doe", string.Empty, "dn: cn=John Doe,dc=domain,dc=com", "cn: John Doe", string.Empty, "dn: cn=Jack Doe,dc=domain,dc=com", "cn: Jack Doe", string.Empty);
         LdifRecord[] records =
         [
-            new LdifAttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]),
-            new LdifAttrvalRecord("cn=John Doe,dc=domain,dc=com", [new("cn", [], "John Doe", false)]),
-            new LdifAttrvalRecord("cn=Jack Doe,dc=domain,dc=com", [new("cn", [], "Jack Doe", false)])
+            new AttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]),
+            new AttrvalRecord("cn=John Doe,dc=domain,dc=com", [new("cn", [], "John Doe", false)]),
+            new AttrvalRecord("cn=Jack Doe,dc=domain,dc=com", [new("cn", [], "Jack Doe", false)])
         ];
         await using var writer = new StringWriter();
 
@@ -305,7 +305,7 @@ public class SerializeAsyncCollectionTests
 
         // Act, Assert.
         await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-            async () => await LdifSerializer.SerializeAsync(writer, [new LdifChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", [])], null!, TestContext.CancellationToken),
+            async () => await LdifSerializer.SerializeAsync(writer, [new ChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", [])], null!, TestContext.CancellationToken),
             "Expected null options to throw an exception.");
     }
 
@@ -352,7 +352,7 @@ public class SerializeAsyncCollectionTests
     [TestMethod]
     public async Task SerializeAsync_WithNullWriter_ShouldThrow() =>
         await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-            async () => await LdifSerializer.SerializeAsync(null!, [new LdifChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", [])], TestContext.CancellationToken),
+            async () => await LdifSerializer.SerializeAsync(null!, [new ChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", [])], TestContext.CancellationToken),
             "Expected a null writer to throw an exception.");
 
     /// <summary>
@@ -365,7 +365,7 @@ public class SerializeAsyncCollectionTests
     {
         // Arrange.
         await using var writer = new StringWriter();
-        var record = new LdifChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []);
+        var record = new ChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []);
 
         // Act, Assert.
         await Assert.ThrowsExactlyAsync<ArgumentNullException>(
@@ -397,13 +397,13 @@ public class SerializeAsyncCollectionTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithSingleRecordWithoutHeader_WritesRecordOnly(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithSingleRecordWithoutHeader_WritesRecordOnly(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe,dc=domain,dc=com", "cn: Jane Doe", string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]);
+        var record = new AttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]);
         await using var writer = new StringWriter();
 
         // Act.
@@ -423,6 +423,6 @@ public class SerializeAsyncCollectionTests
     {
         onEnumerated();
 
-        yield return new LdifChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []);
+        yield return new ChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []);
     }
 }

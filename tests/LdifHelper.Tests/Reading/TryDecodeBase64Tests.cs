@@ -1,15 +1,15 @@
 namespace LdifHelper.Reading;
 
-using static LdifHelper.Reading.LdifLineParser;
+using static LdifHelper.Reading.LineParser;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifLineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> method.
+/// Represents tests for the <see cref="LineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> method.
 /// </summary>
 [TestClass]
 public sealed class TryDecodeBase64Tests
 {
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> with
+    /// Verifies that calling <see cref="LineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> with
     /// an empty value returns an empty array.
     /// </summary>
     [TestMethod]
@@ -26,7 +26,7 @@ public sealed class TryDecodeBase64Tests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> with
+    /// Verifies that calling <see cref="LineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> with
     /// an invalid value returns false.
     /// </summary>
     /// <param name="value">The Base64 text under test.</param>
@@ -63,7 +63,7 @@ public sealed class TryDecodeBase64Tests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> with
+    /// Verifies that calling <see cref="LineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> with
     /// a long value returns the decoded bytes.
     /// </summary>
     [TestMethod]
@@ -87,7 +87,7 @@ public sealed class TryDecodeBase64Tests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> with
+    /// Verifies that calling <see cref="LineParser.TryDecodeBase64(ReadOnlySpan{char}, out byte[], out string)"/> with
     /// a valid value returns the decoded bytes.
     /// </summary>
     /// <param name="value">The Base64 text under test.</param>

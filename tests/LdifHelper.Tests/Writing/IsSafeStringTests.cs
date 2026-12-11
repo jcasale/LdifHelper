@@ -1,13 +1,13 @@
 namespace LdifHelper.Writing;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifSafeStringExtensions.IsSafeString"/> extension member.
+/// Represents tests for the <see cref="SafeStringExtensions.IsSafeString"/> extension member.
 /// </summary>
 [TestClass]
 public sealed class IsSafeStringTests
 {
     /// <summary>
-    /// Verifies that calling <see cref="LdifSafeStringExtensions.IsSafeString"/> with an empty span throws an exception.
+    /// Verifies that calling <see cref="SafeStringExtensions.IsSafeString"/> with an empty span throws an exception.
     /// </summary>
     [TestMethod]
     public void IsSafeString_WithEmptySpan_ShouldThrow() => Assert.ThrowsExactly<ArgumentException>(
@@ -15,7 +15,7 @@ public sealed class IsSafeStringTests
         "Expected an empty span to throw an exception.");
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifSafeStringExtensions.IsSafeString"/> with a value in the SAFE-STRING class returns <see langword="true"/>.
+    /// Verifies that calling <see cref="SafeStringExtensions.IsSafeString"/> with a value in the SAFE-STRING class returns <see langword="true"/>.
     /// </summary>
     /// <param name="value">The value under test.</param>
     [TestMethod]
@@ -39,7 +39,7 @@ public sealed class IsSafeStringTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifSafeStringExtensions.IsSafeString"/> with a value that is not in the SAFE-STRING class returns <see langword="false"/>.
+    /// Verifies that calling <see cref="SafeStringExtensions.IsSafeString"/> with a value that is not in the SAFE-STRING class returns <see langword="false"/>.
     /// </summary>
     /// <param name="value">The value under test.</param>
     [TestMethod]

@@ -24,11 +24,11 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithAttributeOptions_ReturnsExpectedResults()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=Jane Doe", "description;lang-en;x-note: Engineer", string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("description", ["lang-en", "x-note"], "Engineer", false)]);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", "description;lang-en;x-note: Engineer", string.Empty);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("description", ["lang-en", "x-note"], "Engineer", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -50,7 +50,7 @@ public class SerializeAsyncTests
     {
         // Arrange.
         var value = string.Concat(prefix, (char)surrogate, suffix);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act, Assert.
         var e = await Assert.ThrowsExactlyAsync<ArgumentException>(
@@ -68,11 +68,11 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithAttributeValueInUrlForm_ReturnsExpectedResults()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=Jane Doe", "jpegPhoto:< file:///tmp/photo.jpg", string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], "file:///tmp/photo.jpg", true)]);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", "jpegPhoto:< file:///tmp/photo.jpg", string.Empty);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], "file:///tmp/photo.jpg", true)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -87,11 +87,11 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithAttributeValueThatIsBinary_ReturnsBase64EncodedValue()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=Jane Doe", "description:: RW5naW5lZXI=", string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("description", [], [.. "Engineer"u8])]);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", "description:: RW5naW5lZXI=", string.Empty);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], [.. "Engineer"u8])]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -123,11 +123,11 @@ public class SerializeAsyncTests
 
         lines.Add(string.Empty);
 
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, [.. lines]);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], source)]);
+        var expected = MergeLines(NewLineKind.Unix, [.. lines]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], source)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -142,11 +142,11 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithAttributeValueThatIsBinaryButEmpty_ReturnsExpectedResults()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=Jane Doe", "jpegPhoto::", string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], [])]);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", "jpegPhoto::", string.Empty);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], [])]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -170,11 +170,11 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithAttributeValueThatIsNotSafe_ReturnsBase64EncodedValue(string value, string expectedBase64)
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=Jane Doe", "description:: " + expectedBase64, string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", "description:: " + expectedBase64, string.Empty);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -187,9 +187,9 @@ public class SerializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeAddRecordAndControl_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeAddRecordAndControl_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(
@@ -201,7 +201,7 @@ public class SerializeAsyncTests
             "cn;lang-en: Jane",
             string.Empty);
 
-        var record = new LdifChangeAddRecord(
+        var record = new ChangeAddRecord(
             "cn=Jane Doe",
             [new("1.2.3.4", true, [1, 2, 3])],
             [new("objectClass", [], "top", false), new("cn", ["lang-en"], "Jane", false)]);
@@ -220,9 +220,9 @@ public class SerializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeDeleteRecordAndControls_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeDeleteRecordAndControls_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(
@@ -236,7 +236,7 @@ public class SerializeAsyncTests
             "changetype: delete",
             string.Empty);
 
-        var record = new LdifChangeDeleteRecord(
+        var record = new ChangeDeleteRecord(
             "cn=Jane Doe",
             [
                 new("1.2.3.4", null),
@@ -260,13 +260,13 @@ public class SerializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeDeleteRecordAndControlValueThatIsBinaryButEmpty_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeDeleteRecordAndControlValueThatIsBinaryButEmpty_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe", "control: 1.2.3.8 true::", "changetype: delete", string.Empty);
-        var record = new LdifChangeDeleteRecord("cn=Jane Doe", [new("1.2.3.8", true, [])]);
+        var record = new ChangeDeleteRecord("cn=Jane Doe", [new("1.2.3.8", true, [])]);
 
         // Act.
         var actual = await SerializeRecordAsync(record, newLineKind);
@@ -282,9 +282,9 @@ public class SerializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeModDnRecordAndNewSuperior_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeModDnRecordAndNewSuperior_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(
@@ -296,7 +296,7 @@ public class SerializeAsyncTests
             "newsuperior: ou=Marketing",
             string.Empty);
 
-        var record = new LdifChangeModDnRecord("cn=Jane Doe,ou=Sales", [], "cn=Jane Smith", true, "ou=Marketing");
+        var record = new ChangeModDnRecord("cn=Jane Doe,ou=Sales", [], "cn=Jane Smith", true, "ou=Marketing");
 
         // Act.
         var actual = await SerializeRecordAsync(record, newLineKind);
@@ -312,9 +312,9 @@ public class SerializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeModDnRecordAndNewSuperiorButEmpty_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeModDnRecordAndNewSuperiorButEmpty_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(
@@ -326,7 +326,7 @@ public class SerializeAsyncTests
             "newsuperior:",
             string.Empty);
 
-        var record = new LdifChangeModDnRecord("cn=Jane Doe,ou=Sales", [], "cn=Jane Smith", true, string.Empty);
+        var record = new ChangeModDnRecord("cn=Jane Doe,ou=Sales", [], "cn=Jane Smith", true, string.Empty);
 
         // Act.
         var actual = await SerializeRecordAsync(record, newLineKind);
@@ -342,9 +342,9 @@ public class SerializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeModDnRecordWithoutNewSuperiorAndUnsafeNewRdn_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeModDnRecordWithoutNewSuperiorAndUnsafeNewRdn_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(
@@ -355,7 +355,7 @@ public class SerializeAsyncTests
             "deleteoldrdn: 0",
             string.Empty);
 
-        var record = new LdifChangeModDnRecord("cn=Jane Doe", [], "cn=Jos\u00e9", false, null);
+        var record = new ChangeModDnRecord("cn=Jane Doe", [], "cn=Jos\u00e9", false, null);
 
         // Act.
         var actual = await SerializeRecordAsync(record, newLineKind);
@@ -371,9 +371,9 @@ public class SerializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeModifyRecord_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeModifyRecord_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(
@@ -391,13 +391,13 @@ public class SerializeAsyncTests
             "-",
             string.Empty);
 
-        var record = new LdifChangeModifyRecord(
+        var record = new ChangeModifyRecord(
             "cn=Jane Doe",
             [],
             [
-                new LdifModSpecAddEntry("description", ["lang-en"], [new("description", ["lang-en"], "Engineer", false)]),
-                new LdifModSpecDeleteEntry("telephoneNumber", [], []),
-                new LdifModSpecReplaceEntry("mail", [], [new("mail", [], "jane@example.com", false), new("mail", [], "jane.doe@example.com", false)])
+                new ModSpecAddEntry("description", ["lang-en"], [new("description", ["lang-en"], "Engineer", false)]),
+                new ModSpecDeleteEntry("telephoneNumber", [], []),
+                new ModSpecReplaceEntry("mail", [], [new("mail", [], "jane@example.com", false), new("mail", [], "jane.doe@example.com", false)])
             ]);
 
         // Act.
@@ -414,13 +414,13 @@ public class SerializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithChangeModifyRecordWithoutModSpecs_ReturnsExpectedResults(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithChangeModifyRecordWithoutModSpecs_ReturnsExpectedResults(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe", "changetype: modify", string.Empty);
-        var record = new LdifChangeModifyRecord("cn=Jane Doe", [], []);
+        var record = new ChangeModifyRecord("cn=Jane Doe", [], []);
 
         // Act.
         var actual = await SerializeRecordAsync(record, newLineKind);
@@ -445,7 +445,7 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithControlUrlValueButInvalid_ShouldThrow(string value)
     {
         // Arrange.
-        var record = new LdifChangeDeleteRecord("cn=Jane Doe", [new("1.2.3.4", null, value, true)]);
+        var record = new ChangeDeleteRecord("cn=Jane Doe", [new("1.2.3.4", null, value, true)]);
 
         // Act, Assert.
         await Assert.ThrowsExactlyAsync<ArgumentException>(
@@ -462,7 +462,7 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithDnContainingLoneSurrogate_ShouldThrow()
     {
         // Arrange.
-        var record = new LdifAttrvalRecord("cn=\uD800", [new("description", [], "value", false)]);
+        var record = new AttrvalRecord("cn=\uD800", [new("description", [], "value", false)]);
 
         // Act, Assert.
         var e = await Assert.ThrowsExactlyAsync<ArgumentException>(
@@ -481,11 +481,11 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithEmptyAttributeValue_ReturnsExpectedResults()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=Jane Doe", "description:", string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("description", [], string.Empty, false)]);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", "description:", string.Empty);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], string.Empty, false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -499,7 +499,7 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithEmptyBinaryAndEmptyTextValues_ReturnsExpectedResults()
     {
         // Arrange.
-        var record = new LdifChangeAddRecord(
+        var record = new ChangeAddRecord(
             "cn=Jane Doe",
             [new("1.2.3.4", true, [])],
             [new("jpegPhoto", [], []), new("description", [], string.Empty, false)]);
@@ -513,7 +513,7 @@ public class SerializeAsyncTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
 
         Assert.HasCount(1, r0.Controls);
 
@@ -548,11 +548,11 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithEmptyDn_ReturnsExpectedResults()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn:", "objectClass: top", string.Empty);
-        var record = new LdifAttrvalRecord(string.Empty, [new("objectClass", [], "top", false)]);
+        var expected = MergeLines(NewLineKind.Unix, "dn:", "objectClass: top", string.Empty);
+        var record = new AttrvalRecord(string.Empty, [new("objectClass", [], "top", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -565,14 +565,14 @@ public class SerializeAsyncTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithLongAttributeValue_ReturnsFoldedLines(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithLongAttributeValue_ReturnsFoldedLines(NewLineKind newLineKind)
     {
         // Arrange.
         var value = new string('a', 100);
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe", string.Concat("description: ", new('a', 63)), string.Concat(" ", new('a', 37)), string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act.
         var actual = await SerializeRecordAsync(record, newLineKind);
@@ -590,7 +590,7 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithNewRdnContainingLoneSurrogate_ShouldThrow()
     {
         // Arrange.
-        var record = new LdifChangeModDnRecord("cn=Jane Doe", [], "cn=\uD800", false, null);
+        var record = new ChangeModDnRecord("cn=Jane Doe", [], "cn=\uD800", false, null);
 
         // Act, Assert.
         var e = await Assert.ThrowsExactlyAsync<ArgumentException>(
@@ -609,11 +609,11 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithNonAsciiDn_ReturnsBase64EncodedDn()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn:: Y249Sm9zw6k=", "objectClass: top", string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jos\u00e9", [new("objectClass", [], "top", false)]);
+        var expected = MergeLines(NewLineKind.Unix, "dn:: Y249Sm9zw6k=", "objectClass: top", string.Empty);
+        var record = new AttrvalRecord("cn=Jos\u00e9", [new("objectClass", [], "top", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -628,11 +628,11 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithUrlValueContainingNonAsciiCharacters_ReturnsExpectedResults()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=Jane Doe", "jpegPhoto:< file:///C:/Users/Jos\u00e9/photo.jpg", string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], "file:///C:/Users/Jos\u00e9/photo.jpg", true)]);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", "jpegPhoto:< file:///C:/Users/Jos\u00e9/photo.jpg", string.Empty);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], "file:///C:/Users/Jos\u00e9/photo.jpg", true)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, LdifWriterNewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -654,7 +654,7 @@ public class SerializeAsyncTests
     public async Task SerializeAsync_WithUrlValueThatIsUnsafe_ShouldThrow(string value)
     {
         // Arrange.
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], value, true)]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], value, true)]);
 
         // Act, Assert.
         await Assert.ThrowsExactlyAsync<ArgumentException>(
@@ -671,7 +671,7 @@ public class SerializeAsyncTests
     /// A <see cref="Task{TResult}"/> representing the asynchronous operation.
     /// The result contains a string representing the serialized content.
     /// </returns>
-    private async Task<string> SerializeRecordAsync(LdifRecord record, LdifWriterNewLineKind newLineKind = LdifWriterNewLineKind.Windows)
+    private async Task<string> SerializeRecordAsync(LdifRecord record, NewLineKind newLineKind = NewLineKind.Windows)
     {
         await using var writer = new StringWriter();
 

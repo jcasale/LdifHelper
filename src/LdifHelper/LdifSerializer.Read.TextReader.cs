@@ -17,8 +17,8 @@ public static partial class LdifSerializer
     /// The result contains a list of all the LDIF records parsed from the content, in the order they appear.
     /// </returns>
     /// <exception cref="ArgumentNullException">Thrown when the <paramref name="reader"/> is <see langword="null"/>.</exception>
-    /// <exception cref="LdifPhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
-    /// <exception cref="LdifLogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
+    /// <exception cref="PhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
+    /// <exception cref="LogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
     /// <exception cref="LdifSyntaxException">Thrown when the LDIF content contains invalid syntax.</exception>
     /// <exception cref="OperationCanceledException">Thrown when the <paramref name="cancellationToken"/> is canceled.</exception>
     public static ValueTask<IReadOnlyList<LdifRecord>> DeserializeAsync(TextReader reader, CancellationToken cancellationToken = default)
@@ -38,8 +38,8 @@ public static partial class LdifSerializer
     /// The result contains a list of all the LDIF records parsed from the content, in the order they appear.
     /// </returns>
     /// <exception cref="ArgumentNullException">Thrown when the <paramref name="reader"/> or <paramref name="options"/> is <see langword="null"/>.</exception>
-    /// <exception cref="LdifPhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
-    /// <exception cref="LdifLogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
+    /// <exception cref="PhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
+    /// <exception cref="LogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
     /// <exception cref="LdifSyntaxException">Thrown when the LDIF content contains invalid syntax.</exception>
     /// <exception cref="OperationCanceledException">Thrown when the <paramref name="cancellationToken"/> is canceled.</exception>
     public static ValueTask<IReadOnlyList<LdifRecord>> DeserializeAsync(TextReader reader, LdifReaderOptions options, CancellationToken cancellationToken = default)
@@ -61,8 +61,8 @@ public static partial class LdifSerializer
     /// <param name="cancellationToken">A cancellation token that can be used to cancel the asynchronous parsing operation.</param>
     /// <returns>An asynchronous sequence of LDIF records parsed from the content.</returns>
     /// <exception cref="ArgumentNullException">Thrown when the <paramref name="reader"/> is <see langword="null"/>.</exception>
-    /// <exception cref="LdifPhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
-    /// <exception cref="LdifLogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
+    /// <exception cref="PhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
+    /// <exception cref="LogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
     /// <exception cref="LdifSyntaxException">Thrown when the LDIF content contains invalid syntax.</exception>
     /// <exception cref="OperationCanceledException">Thrown when the <paramref name="cancellationToken"/> is canceled.</exception>
     public static IAsyncEnumerable<LdifRecord> DeserializeAsyncEnumerable(TextReader reader, CancellationToken cancellationToken = default)
@@ -80,8 +80,8 @@ public static partial class LdifSerializer
     /// <param name="cancellationToken">A cancellation token that can be used to cancel the asynchronous parsing operation.</param>
     /// <returns>An asynchronous sequence of LDIF records parsed from the content.</returns>
     /// <exception cref="ArgumentNullException">Thrown when the <paramref name="reader"/> or <paramref name="options"/> is <see langword="null"/>.</exception>
-    /// <exception cref="LdifPhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
-    /// <exception cref="LdifLogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
+    /// <exception cref="PhysicalLineReaderException">Thrown when an error occurs reading the LDIF content.</exception>
+    /// <exception cref="LogicalLineReaderException">Thrown when an error occurs parsing an LDIF logical line.</exception>
     /// <exception cref="LdifSyntaxException">Thrown when the LDIF content contains invalid syntax.</exception>
     /// <exception cref="OperationCanceledException">Thrown when the <paramref name="cancellationToken"/> is canceled.</exception>
     public static IAsyncEnumerable<LdifRecord> DeserializeAsyncEnumerable(TextReader reader, LdifReaderOptions options, CancellationToken cancellationToken = default)

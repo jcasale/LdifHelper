@@ -11,15 +11,15 @@ using static Common.Utilities.StringHelpers;
 public sealed class StringHelpersTests
 {
     /// <summary>
-    /// Verifies that calling <see cref="StringHelpers.MergeLines(LdifWriterNewLineKind, string[])"/> terminates
+    /// Verifies that calling <see cref="StringHelpers.MergeLines(NewLineKind, string[])"/> terminates
     /// every line, including the last and empty lines.
     /// </summary>
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <param name="newLine">The expected line terminator.</param>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows, "\r\n")]
-    [DataRow(LdifWriterNewLineKind.Unix, "\n")]
-    public void MergeLines_WithLinesIncludingEmptyLine_TerminatesEveryLine(LdifWriterNewLineKind newLineKind, string newLine)
+    [DataRow(NewLineKind.Windows, "\r\n")]
+    [DataRow(NewLineKind.Unix, "\n")]
+    public void MergeLines_WithLinesIncludingEmptyLine_TerminatesEveryLine(NewLineKind newLineKind, string newLine)
     {
         // Arrange.
         var expected = "a" + newLine + newLine + "b" + newLine;
@@ -32,11 +32,11 @@ public sealed class StringHelpersTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="StringHelpers.MergeLines(LdifWriterNewLineKind, string[])"/> with an
+    /// Verifies that calling <see cref="StringHelpers.MergeLines(NewLineKind, string[])"/> with an
     /// undefined line terminator kind throws an exception.
     /// </summary>
     [TestMethod]
     public void MergeLines_WithUndefinedNewLineKind_ShouldThrow() => Assert.ThrowsExactly<ArgumentOutOfRangeException>(
-        () => MergeLines((LdifWriterNewLineKind)99, "a"),
+        () => MergeLines((NewLineKind)99, "a"),
         "Expected an undefined line terminator kind to throw an exception.");
 }

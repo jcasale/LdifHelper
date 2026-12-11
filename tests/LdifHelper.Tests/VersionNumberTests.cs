@@ -170,7 +170,7 @@ public class VersionNumberTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(3, record.Attributes);
 
@@ -221,7 +221,7 @@ public class VersionNumberTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(3, record.Attributes);
 
@@ -274,7 +274,7 @@ public class VersionNumberTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(3, record.Attributes);
 
@@ -329,12 +329,12 @@ public class VersionNumberTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("telephoneNumber", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(1, m0.Attributes);
@@ -375,12 +375,12 @@ public class VersionNumberTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.IsEmpty(record.Controls);
         Assert.HasCount(1, record.Changes);
 
-        var m0 = Assert.IsInstanceOfType<LdifModSpecAddEntry>(record.Changes[0]);
+        var m0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
         Assert.AreEqual("telephoneNumber", m0.Name, StringComparer.Ordinal);
         Assert.IsEmpty(m0.Options);
         Assert.HasCount(1, m0.Attributes);

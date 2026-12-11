@@ -61,7 +61,7 @@ public class SerializeAsyncValueEncodingTests
             ? ":: " + Convert.ToBase64String(Encoding.UTF8.GetBytes(value))
             : ": " + value;
         var expected = string.Join('\n', "dn: cn=Jane Doe", "description" + expectedValue, string.Empty, string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act.
         var actual = await SerializeRecordAsync(record);
@@ -99,7 +99,7 @@ public class SerializeAsyncValueEncodingTests
             ? ":: " + Convert.ToBase64String(Encoding.UTF8.GetBytes(distinguishedName))
             : ": " + distinguishedName;
         var expected = string.Join('\n', "dn" + expectedValue, "description: value", string.Empty, string.Empty);
-        var record = new LdifAttrvalRecord(distinguishedName, [new("description", [], "value", false)]);
+        var record = new AttrvalRecord(distinguishedName, [new("description", [], "value", false)]);
 
         // Act.
         var actual = await SerializeRecordAsync(record);
@@ -118,7 +118,7 @@ public class SerializeAsyncValueEncodingTests
     {
         // Arrange.
         var expected = string.Join('\n', "dn:", "description: value", string.Empty, string.Empty);
-        var record = new LdifAttrvalRecord(string.Empty, [new("description", [], "value", false)]);
+        var record = new AttrvalRecord(string.Empty, [new("description", [], "value", false)]);
 
         // Act.
         var actual = await SerializeRecordAsync(record);
@@ -138,7 +138,7 @@ public class SerializeAsyncValueEncodingTests
         // Arrange.
         var url = "file:///" + new string('a', 92);
         var expected = string.Join('\n', "dn: cn=Jane Doe", "jpegPhoto:< " + url[..64], " " + url[64..], string.Empty, string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], url, true)]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], url, true)]);
 
         // Act.
         var actual = await SerializeRecordAsync(record);
@@ -159,7 +159,7 @@ public class SerializeAsyncValueEncodingTests
     {
         await using var writer = new StringWriter();
 
-        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, NewLineKind = LdifWriterNewLineKind.Unix }, TestContext.CancellationToken);
+        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
 
         return writer.ToString();
     }

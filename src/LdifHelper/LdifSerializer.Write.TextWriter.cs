@@ -173,7 +173,7 @@ public static partial class LdifSerializer
             ldifWriter.EndLine();
         }
 
-        var kind = LdifRecordKind.None;
+        var kind = RecordKind.None;
 
         await foreach (var record in records.WithCancellation(cancellationToken).ConfigureAwait(false))
         {
@@ -209,7 +209,7 @@ public static partial class LdifSerializer
             ldifWriter.EndLine();
         }
 
-        var kind = LdifRecordKind.None;
+        var kind = RecordKind.None;
 
         foreach (var record in records)
         {

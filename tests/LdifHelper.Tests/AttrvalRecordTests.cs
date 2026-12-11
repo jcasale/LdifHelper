@@ -3,7 +3,7 @@ namespace LdifHelper;
 using Common.Utilities;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifAttrvalRecord"/> class.
+/// Represents tests for the <see cref="AttrvalRecord"/> class.
 /// </summary>
 [TestClass]
 public class AttrvalRecordTests
@@ -39,7 +39,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -77,7 +77,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(2, r0.Attributes);
 
@@ -150,7 +150,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -187,7 +187,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -223,7 +223,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -290,7 +290,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -332,7 +332,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(6, r0.Attributes);
 
@@ -401,7 +401,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(3, record.Attributes);
 
@@ -461,7 +461,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Üäö,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(11, r0.Attributes);
 
@@ -562,7 +562,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual(string.Empty, record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, record.Attributes);
 
@@ -630,7 +630,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Hello World,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -726,7 +726,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Müller,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(2, r0.Attributes);
 
@@ -929,7 +929,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com ", record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, record.Attributes);
 
@@ -1004,7 +1004,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Engineering,ou=IdentityAndAccessManagement,ou=SecurityArchitecture,ou=InformationSecurity,ou=EnterpriseTechnology,ou=GlobalITServices,ou=CorporateOperations,ou=HeadOffice,ou=NorthAmerica,ou=United States of America,ou=Employees,ou=People,dc=example,dc=corp,dc=internal", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(4, r0.Attributes);
 
@@ -1093,7 +1093,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -1103,7 +1103,7 @@ public class AttrvalRecordTests
         Assert.IsEmpty(r0A0.Options);
         Assert.IsFalse(r0A0.IsUrl);
 
-        var r1 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[1]);
+        var r1 = Assert.IsInstanceOfType<AttrvalRecord>(actual[1]);
         Assert.AreEqual("cn=John Doe,ou=Sales,dc=domain,dc=com", r1.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r1.Attributes);
 
@@ -1153,7 +1153,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(3, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(3, r0.Attributes);
 
@@ -1175,7 +1175,7 @@ public class AttrvalRecordTests
         Assert.IsEmpty(r0A2.Options);
         Assert.IsFalse(r0A2.IsUrl);
 
-        var r1 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[1]);
+        var r1 = Assert.IsInstanceOfType<AttrvalRecord>(actual[1]);
         Assert.AreEqual("cn=John Doe,ou=Sales,dc=domain,dc=com", r1.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(3, r1.Attributes);
 
@@ -1197,7 +1197,7 @@ public class AttrvalRecordTests
         Assert.IsEmpty(r1A2.Options);
         Assert.IsFalse(r1A2.IsUrl);
 
-        var r2 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[2]);
+        var r2 = Assert.IsInstanceOfType<AttrvalRecord>(actual[2]);
         Assert.AreEqual("cn=Anne Doe,ou=Sales,dc=domain,dc=com", r2.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(3, r2.Attributes);
 
@@ -1252,7 +1252,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(2, r0.Attributes);
 
@@ -1268,7 +1268,7 @@ public class AttrvalRecordTests
         Assert.IsEmpty(r0A1.Options);
         Assert.IsFalse(r0A1.IsUrl);
 
-        var a1 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[1]);
+        var a1 = Assert.IsInstanceOfType<AttrvalRecord>(actual[1]);
         Assert.AreEqual("cn=John Doe,dc=example,dc=com", a1.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(2, a1.Attributes);
 
@@ -1341,7 +1341,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -1378,7 +1378,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -1415,7 +1415,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -1452,7 +1452,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -1490,7 +1490,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -1529,7 +1529,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,dc=example,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(1, r0.Attributes);
 
@@ -1630,7 +1630,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(4, r0.Attributes);
 
@@ -1743,7 +1743,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(2, record.Attributes);
 
@@ -1820,7 +1820,7 @@ public class AttrvalRecordTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(3, r0.Attributes);
 

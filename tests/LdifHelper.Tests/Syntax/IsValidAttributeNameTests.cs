@@ -1,15 +1,15 @@
 namespace LdifHelper.Syntax;
 
-using static LdifHelper.Syntax.LdifValidator;
+using static LdifHelper.Syntax.Validator;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifValidator.IsValidAttributeName(string)"/> method.
+/// Represents tests for the <see cref="Validator.IsValidAttributeName(string)"/> method.
 /// </summary>
 [TestClass]
 public sealed class IsValidAttributeNameTests
 {
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidAttributeName(string)"/> with invalid data returns false.
+    /// Verifies that calling <see cref="Validator.IsValidAttributeName(string)"/> with invalid data returns false.
     /// </summary>
     /// <param name="name">The attribute name under test.</param>
     [TestMethod]
@@ -48,7 +48,7 @@ public sealed class IsValidAttributeNameTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidAttributeName(string)"/> with valid data returns true.
+    /// Verifies that calling <see cref="Validator.IsValidAttributeName(string)"/> with valid data returns true.
     /// </summary>
     /// <param name="name">The attribute name under test.</param>
     [TestMethod]

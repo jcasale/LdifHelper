@@ -34,7 +34,7 @@ public class ValueFormTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.HasCount(1, record.Attributes);
 
         var a0 = record.Attributes[0];
@@ -70,7 +70,7 @@ public class ValueFormTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.HasCount(1, record.Attributes);
 
         var a0 = record.Attributes[0];
@@ -105,7 +105,7 @@ public class ValueFormTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeAddRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeAddRecord>(actual[0]);
         Assert.HasCount(1, record.Attributes);
 
         var a0 = record.Attributes[0];
@@ -139,7 +139,7 @@ public class ValueFormTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeDeleteRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeDeleteRecord>(actual[0]);
         Assert.HasCount(1, record.Controls);
 
         var c0 = record.Controls[0];
@@ -173,7 +173,7 @@ public class ValueFormTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("< file:///tmp/dn.txt", record.DistinguishedName, StringComparer.Ordinal);
     }
 
@@ -185,9 +185,9 @@ public class ValueFormTests
     /// <param name="expectedType">The expected type of the change.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow("add", typeof(LdifModSpecAddEntry))]
-    [DataRow("delete", typeof(LdifModSpecDeleteEntry))]
-    [DataRow("replace", typeof(LdifModSpecReplaceEntry))]
+    [DataRow("add", typeof(ModSpecAddEntry))]
+    [DataRow("delete", typeof(ModSpecDeleteEntry))]
+    [DataRow("replace", typeof(ModSpecReplaceEntry))]
     public async Task DeserializeAsyncEnumerable_WithModSpecAndBase64ValueAndUrlValue_ReturnsExpectedResults(string modSpecType, Type expectedType)
     {
         // Arrange.
@@ -208,7 +208,7 @@ public class ValueFormTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifChangeModifyRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
         Assert.HasCount(1, record.Changes);
 
         var m0 = record.Changes[0];

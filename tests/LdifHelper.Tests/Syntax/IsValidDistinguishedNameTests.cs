@@ -1,15 +1,15 @@
 namespace LdifHelper.Syntax;
 
-using static LdifHelper.Syntax.LdifValidator;
+using static LdifHelper.Syntax.Validator;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifValidator.IsValidDistinguishedName(string)"/> method.
+/// Represents tests for the <see cref="Validator.IsValidDistinguishedName(string)"/> method.
 /// </summary>
 [TestClass]
 public sealed class IsValidDistinguishedNameTests
 {
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidDistinguishedName(string)"/> with invalid data returns false.
+    /// Verifies that calling <see cref="Validator.IsValidDistinguishedName(string)"/> with invalid data returns false.
     /// </summary>
     /// <param name="distinguishedName">The distinguished name under test.</param>
     [TestMethod]
@@ -34,7 +34,7 @@ public sealed class IsValidDistinguishedNameTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidDistinguishedName(string)"/> with valid data returns true.
+    /// Verifies that calling <see cref="Validator.IsValidDistinguishedName(string)"/> with valid data returns true.
     /// </summary>
     /// <param name="distinguishedName">The distinguished name under test.</param>
     [TestMethod]

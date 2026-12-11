@@ -8,7 +8,7 @@ using System.Text;
 
 using LdifHelper.Writing;
 
-using static LdifHelper.Syntax.LdifConstants;
+using static LdifHelper.Syntax.Constants;
 
 public static partial class LdifSerializer
 {
@@ -32,27 +32,27 @@ public static partial class LdifSerializer
 
         switch (record)
         {
-            case LdifAttrvalRecord attrvalRecord:
+            case AttrvalRecord attrvalRecord:
 
                 WriteSpecLine(writer, KeywordDn, [], attrvalRecord.DistinguishedName, false);
                 WriteAttributes(writer, attrvalRecord.Attributes);
 
                 break;
 
-            case LdifChangeAddRecord addRecord:
+            case ChangeAddRecord addRecord:
 
                 WriteChangeHeader(writer, addRecord, ChangeTypeAdd);
                 WriteAttributes(writer, addRecord.Attributes);
 
                 break;
 
-            case LdifChangeDeleteRecord deleteRecord:
+            case ChangeDeleteRecord deleteRecord:
 
                 WriteChangeHeader(writer, deleteRecord, ChangeTypeDelete);
 
                 break;
 
-            case LdifChangeModDnRecord modDnRecord:
+            case ChangeModDnRecord modDnRecord:
 
                 WriteChangeHeader(writer, modDnRecord, ChangeTypeModDn);
                 WriteSpecLine(writer, KeywordNewRdn, [], modDnRecord.NewRdn, false);
@@ -68,7 +68,7 @@ public static partial class LdifSerializer
 
                 break;
 
-            case LdifChangeModifyRecord modifyRecord:
+            case ChangeModifyRecord modifyRecord:
 
                 WriteChangeHeader(writer, modifyRecord, ChangeTypeModify);
 
@@ -76,9 +76,9 @@ public static partial class LdifSerializer
                 {
                     var prefix = change switch
                     {
-                        LdifModSpecAddEntry => PrefixModSpecAdd,
-                        LdifModSpecDeleteEntry => PrefixModSpecDelete,
-                        LdifModSpecReplaceEntry => PrefixModSpecReplace,
+                        ModSpecAddEntry => PrefixModSpecAdd,
+                        ModSpecDeleteEntry => PrefixModSpecDelete,
+                        ModSpecReplaceEntry => PrefixModSpecReplace,
                         _ => throw new UnreachableException()
                     };
 
@@ -104,23 +104,23 @@ public static partial class LdifSerializer
     /// <summary>
     /// Ensures a record matches the kind of record that started the output, which the first record defines.
     /// </summary>
-    /// <param name="expected">The kind defined by the preceding records, or <see cref="LdifRecordKind.None"/> when no record has been written.</param>
+    /// <param name="expected">The kind defined by the preceding records, or <see cref="RecordKind.None"/> when no record has been written.</param>
     /// <param name="record">The record about to be written.</param>
     /// <returns>The kind the output is restricted to.</returns>
     /// <exception cref="ArgumentNullException">Thrown when the record is <see langword="null"/>.</exception>
     /// <exception cref="InvalidOperationException">Thrown when the record is of a different kind than the preceding records.</exception>
-    private static LdifRecordKind EnsureRecordKind(LdifRecordKind expected, LdifRecord record)
+    private static RecordKind EnsureRecordKind(RecordKind expected, LdifRecord record)
     {
         ArgumentNullException.ThrowIfNull(record);
 
         var kind = record switch
         {
-            LdifAttrvalRecord => LdifRecordKind.Attrval,
-            LdifChangeRecord => LdifRecordKind.Change,
+            AttrvalRecord => RecordKind.Attrval,
+            ChangeRecord => RecordKind.Change,
             _ => throw new UnreachableException()
         };
 
-        if (expected == LdifRecordKind.None)
+        if (expected == RecordKind.None)
         {
             return kind;
         }
@@ -174,7 +174,7 @@ public static partial class LdifSerializer
     /// <param name="writer">The writer to write the lines to.</param>
     /// <param name="attributes">The attributes to write.</param>
     /// <exception cref="ArgumentException">Thrown when a value cannot be written safely, or cannot be encoded as valid UTF-8.</exception>
-    private static void WriteAttributes(LdifWriter writer, IReadOnlyList<LdifAttrvalSpec> attributes)
+    private static void WriteAttributes(LdifWriter writer, IReadOnlyList<AttrvalSpec> attributes)
     {
         foreach (var attribute in attributes)
         {
@@ -199,7 +199,7 @@ public static partial class LdifSerializer
     /// <param name="writer">The writer to write the lines to.</param>
     /// <param name="record">The change record to write the header for.</param>
     /// <param name="changeType">The change type value.</param>
-    private static void WriteChangeHeader(LdifWriter writer, LdifChangeRecord record, string changeType)
+    private static void WriteChangeHeader(LdifWriter writer, ChangeRecord record, string changeType)
     {
         WriteSpecLine(writer, KeywordDn, [], record.DistinguishedName, false);
 

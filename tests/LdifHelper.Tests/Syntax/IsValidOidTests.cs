@@ -1,15 +1,15 @@
 namespace LdifHelper.Syntax;
 
-using static LdifHelper.Syntax.LdifValidator;
+using static LdifHelper.Syntax.Validator;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifValidator.IsValidOid(string)"/> method.
+/// Represents tests for the <see cref="Validator.IsValidOid(string)"/> method.
 /// </summary>
 [TestClass]
 public sealed class IsValidOidTests
 {
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidOid(string)"/> with invalid data returns false.
+    /// Verifies that calling <see cref="Validator.IsValidOid(string)"/> with invalid data returns false.
     /// </summary>
     /// <param name="oid">The ldap-oid under test.</param>
     [TestMethod]
@@ -46,7 +46,7 @@ public sealed class IsValidOidTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidOid(string)"/> with valid data returns true.
+    /// Verifies that calling <see cref="Validator.IsValidOid(string)"/> with valid data returns true.
     /// </summary>
     /// <param name="oid">The ldap-oid under test.</param>
     [TestMethod]

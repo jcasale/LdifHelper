@@ -36,9 +36,9 @@ public sealed record LdifWriterOptions
     /// <summary>
     /// Gets the kind of line terminator written between lines.
     /// </summary>
-    /// <value>The line terminator kind. The default is <see cref="LdifWriterNewLineKind.Windows"/>.</value>
-    /// <exception cref="ArgumentOutOfRangeException">Thrown when the value is not a defined <see cref="LdifWriterNewLineKind"/> member.</exception>
-    public LdifWriterNewLineKind NewLineKind
+    /// <value>The line terminator kind. The default is <see cref="NewLineKind.Windows"/>.</value>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the value is not a defined <see cref="NewLineKind"/> member.</exception>
+    public NewLineKind NewLineKind
     {
         get;
         init

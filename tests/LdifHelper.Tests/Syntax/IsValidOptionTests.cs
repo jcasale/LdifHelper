@@ -1,15 +1,15 @@
 namespace LdifHelper.Syntax;
 
-using static LdifHelper.Syntax.LdifValidator;
+using static LdifHelper.Syntax.Validator;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifValidator.IsValidOption(string)"/> method.
+/// Represents tests for the <see cref="Validator.IsValidOption(string)"/> method.
 /// </summary>
 [TestClass]
 public sealed class IsValidOptionTests
 {
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidOption(string)"/> with invalid data returns false.
+    /// Verifies that calling <see cref="Validator.IsValidOption(string)"/> with invalid data returns false.
     /// </summary>
     /// <param name="option">The option under test.</param>
     [TestMethod]
@@ -40,7 +40,7 @@ public sealed class IsValidOptionTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidOption(string)"/> with valid data returns true.
+    /// Verifies that calling <see cref="Validator.IsValidOption(string)"/> with valid data returns true.
     /// </summary>
     /// <param name="option">The option under test.</param>
     [TestMethod]

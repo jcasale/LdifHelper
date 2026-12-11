@@ -19,7 +19,7 @@ public class LdifWriterOptionsTests
         Assert.IsTrue(actual.FoldLines);
         Assert.IsTrue(actual.IncludeHeader);
         Assert.AreEqual(76, actual.MaximumLineLength);
-        Assert.AreEqual(LdifWriterNewLineKind.Windows, actual.NewLineKind);
+        Assert.AreEqual(NewLineKind.Windows, actual.NewLineKind);
     }
 
     /// <summary>
@@ -49,6 +49,6 @@ public class LdifWriterOptionsTests
     [DataRow(2)]
     public void NewLineKind_WithUndefinedValue_ShouldThrow(int value) =>
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(
-            () => _ = new LdifWriterOptions { NewLineKind = (LdifWriterNewLineKind)value },
+            () => _ = new LdifWriterOptions { NewLineKind = (NewLineKind)value },
             "Expected an undefined newline kind to throw an exception.");
 }

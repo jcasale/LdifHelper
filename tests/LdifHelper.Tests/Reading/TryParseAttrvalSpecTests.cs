@@ -1,9 +1,9 @@
 namespace LdifHelper.Reading;
 
-using static LdifHelper.Reading.LdifLineParser;
+using static LdifHelper.Reading.LineParser;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifLineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/> method.
+/// Represents tests for the <see cref="LineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/> method.
 /// </summary>
 [TestClass]
 public sealed class TryParseAttrvalSpecTests
@@ -75,46 +75,46 @@ public sealed class TryParseAttrvalSpecTests
     /// <summary>
     /// Gets the valid attribute value specification lines paired with their expected parsed values.
     /// </summary>
-    internal static IEnumerable<(string Line, string Name, ICollection<string> Options, string? StringValue, byte[]? BytesValue, LdifValueKind Kind)> AttrvalSpecValidData =>
+    internal static IEnumerable<(string Line, string Name, ICollection<string> Options, string? StringValue, byte[]? BytesValue, ValueKind Kind)> AttrvalSpecValidData =>
     [
-        ("cn;lang-en;en-us: Jane Doe", "cn", ["lang-en", "en-us"], "Jane Doe", null, LdifValueKind.String),
-        ("cn;lang-en;en-us:Jane Doe", "cn", ["lang-en", "en-us"], "Jane Doe", null, LdifValueKind.String),
-        ("cn;lang-en;en-us:  Jane Doe", "cn", ["lang-en", "en-us"], "Jane Doe", null, LdifValueKind.String),
-        ("cn;lang-en;en-us: ", "cn", ["lang-en", "en-us"], string.Empty, null, LdifValueKind.String),
-        ("cn;lang-en;en-us:", "cn", ["lang-en", "en-us"], string.Empty, null, LdifValueKind.String),
-        ("sn: Jane", "sn", [], "Jane", null, LdifValueKind.String),
-        ("sn: Jane ", "sn", [], "Jane ", null, LdifValueKind.String),
-        ("sn:Jane", "sn", [], "Jane", null, LdifValueKind.String),
-        ("sn:Jane ", "sn", [], "Jane ", null, LdifValueKind.String),
-        ("sn:  Jane", "sn", [], "Jane", null, LdifValueKind.String),
-        ("sn: ", "sn", [], string.Empty, null, LdifValueKind.String),
-        ("sn:", "sn", [], string.Empty, null, LdifValueKind.String),
-        ("givenName;lang-fr: Doe", "givenName", ["lang-fr"], "Doe", null, LdifValueKind.String),
-        ("cn;lang-en;en-us:: SmFuZSBEb2U=", "cn", ["lang-en", "en-us"], null, [.. "Jane Doe"u8], LdifValueKind.Bytes),
-        ("cn;lang-en;en-us::SmFuZSBEb2U=", "cn", ["lang-en", "en-us"], null, [.. "Jane Doe"u8], LdifValueKind.Bytes),
-        ("cn;lang-en;en-us::  SmFuZSBEb2U=", "cn", ["lang-en", "en-us"], null, [.. "Jane Doe"u8], LdifValueKind.Bytes),
-        ("cn::", "cn", [], null, [], LdifValueKind.Bytes),
-        ("cn:: ", "cn", [], null, [], LdifValueKind.Bytes),
-        ("cn;lang-en::", "cn", ["lang-en"], null, [], LdifValueKind.Bytes),
-        ("photo:< file:///usr/local/directory/photos/photo.jpg", "photo", [], "file:///usr/local/directory/photos/photo.jpg", null, LdifValueKind.Url),
-        ("photo:<file:///usr/local/directory/photos/photo.jpg", "photo", [], "file:///usr/local/directory/photos/photo.jpg", null, LdifValueKind.Url),
-        ("photo:<  file:///usr/local/directory/photos/photo.jpg", "photo", [], "file:///usr/local/directory/photos/photo.jpg", null, LdifValueKind.Url),
-        ("cn;1: Jane", "cn", ["1"], "Jane", null, LdifValueKind.String),
-        ("cn;-x: Jane", "cn", ["-x"], "Jane", null, LdifValueKind.String),
-        ("cn;1-2;3: Jane", "cn", ["1-2", "3"], "Jane", null, LdifValueKind.String),
-        ("2.5.4.3: cn", "2.5.4.3", [], "cn", null, LdifValueKind.String),
-        ("0.9.2342.19200300.100.1.1: uid", "0.9.2342.19200300.100.1.1", [], "uid", null, LdifValueKind.String),
-        ("1.3.6.1.4.1.42.2.27.4.1.11: sunPreferredDomain", "1.3.6.1.4.1.42.2.27.4.1.11", [], "sunPreferredDomain", null, LdifValueKind.String),
-        ("cn:<<", "cn", [], "<", null, LdifValueKind.Url),
-        ("cn:< <", "cn", [], "<", null, LdifValueKind.Url),
-        ("cn:<<a", "cn", [], "<a", null, LdifValueKind.Url),
-        ("cn:\tvalue", "cn", [], "\tvalue", null, LdifValueKind.String),
-        ("cn:\t", "cn", [], "\t", null, LdifValueKind.String),
-        ("cn:  \t a", "cn", [], "\t a", null, LdifValueKind.String)
+        ("cn;lang-en;en-us: Jane Doe", "cn", ["lang-en", "en-us"], "Jane Doe", null, ValueKind.String),
+        ("cn;lang-en;en-us:Jane Doe", "cn", ["lang-en", "en-us"], "Jane Doe", null, ValueKind.String),
+        ("cn;lang-en;en-us:  Jane Doe", "cn", ["lang-en", "en-us"], "Jane Doe", null, ValueKind.String),
+        ("cn;lang-en;en-us: ", "cn", ["lang-en", "en-us"], string.Empty, null, ValueKind.String),
+        ("cn;lang-en;en-us:", "cn", ["lang-en", "en-us"], string.Empty, null, ValueKind.String),
+        ("sn: Jane", "sn", [], "Jane", null, ValueKind.String),
+        ("sn: Jane ", "sn", [], "Jane ", null, ValueKind.String),
+        ("sn:Jane", "sn", [], "Jane", null, ValueKind.String),
+        ("sn:Jane ", "sn", [], "Jane ", null, ValueKind.String),
+        ("sn:  Jane", "sn", [], "Jane", null, ValueKind.String),
+        ("sn: ", "sn", [], string.Empty, null, ValueKind.String),
+        ("sn:", "sn", [], string.Empty, null, ValueKind.String),
+        ("givenName;lang-fr: Doe", "givenName", ["lang-fr"], "Doe", null, ValueKind.String),
+        ("cn;lang-en;en-us:: SmFuZSBEb2U=", "cn", ["lang-en", "en-us"], null, [.. "Jane Doe"u8], ValueKind.Bytes),
+        ("cn;lang-en;en-us::SmFuZSBEb2U=", "cn", ["lang-en", "en-us"], null, [.. "Jane Doe"u8], ValueKind.Bytes),
+        ("cn;lang-en;en-us::  SmFuZSBEb2U=", "cn", ["lang-en", "en-us"], null, [.. "Jane Doe"u8], ValueKind.Bytes),
+        ("cn::", "cn", [], null, [], ValueKind.Bytes),
+        ("cn:: ", "cn", [], null, [], ValueKind.Bytes),
+        ("cn;lang-en::", "cn", ["lang-en"], null, [], ValueKind.Bytes),
+        ("photo:< file:///usr/local/directory/photos/photo.jpg", "photo", [], "file:///usr/local/directory/photos/photo.jpg", null, ValueKind.Url),
+        ("photo:<file:///usr/local/directory/photos/photo.jpg", "photo", [], "file:///usr/local/directory/photos/photo.jpg", null, ValueKind.Url),
+        ("photo:<  file:///usr/local/directory/photos/photo.jpg", "photo", [], "file:///usr/local/directory/photos/photo.jpg", null, ValueKind.Url),
+        ("cn;1: Jane", "cn", ["1"], "Jane", null, ValueKind.String),
+        ("cn;-x: Jane", "cn", ["-x"], "Jane", null, ValueKind.String),
+        ("cn;1-2;3: Jane", "cn", ["1-2", "3"], "Jane", null, ValueKind.String),
+        ("2.5.4.3: cn", "2.5.4.3", [], "cn", null, ValueKind.String),
+        ("0.9.2342.19200300.100.1.1: uid", "0.9.2342.19200300.100.1.1", [], "uid", null, ValueKind.String),
+        ("1.3.6.1.4.1.42.2.27.4.1.11: sunPreferredDomain", "1.3.6.1.4.1.42.2.27.4.1.11", [], "sunPreferredDomain", null, ValueKind.String),
+        ("cn:<<", "cn", [], "<", null, ValueKind.Url),
+        ("cn:< <", "cn", [], "<", null, ValueKind.Url),
+        ("cn:<<a", "cn", [], "<a", null, ValueKind.Url),
+        ("cn:\tvalue", "cn", [], "\tvalue", null, ValueKind.String),
+        ("cn:\t", "cn", [], "\t", null, ValueKind.String),
+        ("cn:  \t a", "cn", [], "\t a", null, ValueKind.String)
     ];
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/>
     /// with an empty line throws an exception.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -133,7 +133,7 @@ public sealed class TryParseAttrvalSpecTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/>
     /// with invalid data returns false.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -150,14 +150,14 @@ public sealed class TryParseAttrvalSpecTests
         var actual = TryParseAttrvalSpec(line, out _, options, out var stringValue, out var bytesValue, out var error);
 
         // Assert.
-        Assert.AreEqual(LdifValueKind.Invalid, actual, message);
+        Assert.AreEqual(ValueKind.Invalid, actual, message);
         Assert.IsNull(stringValue);
         Assert.IsNull(bytesValue);
         Assert.AreEqual(expected, error, StringComparer.Ordinal);
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/>
     /// with an options list that already holds options appends the parsed options and keeps duplicates.
     /// </summary>
     [TestMethod]
@@ -170,7 +170,7 @@ public sealed class TryParseAttrvalSpecTests
         var actual = TryParseAttrvalSpec("cn;binary;BINARY: a", out var name, options, out var stringValue, out _, out var error);
 
         // Assert.
-        Assert.AreEqual(LdifValueKind.String, actual);
+        Assert.AreEqual(ValueKind.String, actual);
         Assert.IsNull(error);
         Assert.AreEqual("cn", name, StringComparer.Ordinal);
         Assert.AreEqual("a", stringValue, StringComparer.Ordinal);
@@ -178,7 +178,7 @@ public sealed class TryParseAttrvalSpecTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseAttrvalSpec(ReadOnlySpan{char}, out string, IList{string}, out string?, out byte[], out string?)"/>
     /// with valid data returns the expected results.
     /// </summary>
     /// <param name="line">The original line of text representing the attribute value specification.</param>
@@ -186,7 +186,7 @@ public sealed class TryParseAttrvalSpecTests
     /// <param name="options">The expected collection of zero or more attribute options.</param>
     /// <param name="stringValue">The expected text value, or <see langword="null"/> if the value is binary.</param>
     /// <param name="bytesValue">The expected decoded value, or <see langword="null"/> if the value is text.</param>
-    /// <param name="kind">The expected <see cref="LdifValueKind"/>, which is boxed because the type is not public.</param>
+    /// <param name="kind">The expected <see cref="ValueKind"/>, which is boxed because the type is not public.</param>
     [TestMethod]
     [DynamicData(nameof(AttrvalSpecValidData))]
     public void TryParseAttrvalSpec_WithValidData_ReturnsExpectedResults(
@@ -204,7 +204,7 @@ public sealed class TryParseAttrvalSpecTests
         var actual = TryParseAttrvalSpec(line, out var actualAttributeName, actualOptions, out var actualStringValue, out var actualBytesValue, out var error);
 
         // Assert.
-        Assert.AreEqual((LdifValueKind)kind, actual);
+        Assert.AreEqual((ValueKind)kind, actual);
         Assert.IsNull(error);
         Assert.AreEqual(name, actualAttributeName, StringComparer.Ordinal);
         Assert.AreSequenceEqual(options, actualOptions, StringComparer.Ordinal);

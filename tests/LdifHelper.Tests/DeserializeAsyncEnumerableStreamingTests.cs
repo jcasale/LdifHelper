@@ -43,7 +43,7 @@ public class DeserializeAsyncEnumerableStreamingTests
         using var reader = new FailingStringReader(Content, 4, innerException);
 
         // Act.
-        var actual = await Assert.ThrowsExactlyAsync<LdifPhysicalLineReaderException>(
+        var actual = await Assert.ThrowsExactlyAsync<PhysicalLineReaderException>(
             async () => await LdifSerializer.DeserializeAsync(reader, TestContext.CancellationToken),
             "Expected a failing reader to throw an exception.");
 
@@ -129,7 +129,7 @@ public class DeserializeAsyncEnumerableStreamingTests
         // Assert.
         Assert.AreEqual(0, linesReadBeforeEnumerating);
         Assert.IsTrue(hasFirst);
-        Assert.AreEqual("cn=a", Assert.IsInstanceOfType<LdifAttrvalRecord>(enumerator.Current).DistinguishedName, StringComparer.Ordinal);
+        Assert.AreEqual("cn=a", Assert.IsInstanceOfType<AttrvalRecord>(enumerator.Current).DistinguishedName, StringComparer.Ordinal);
         Assert.IsLessThan(9, linesReadAfterFirst);
     }
 
@@ -147,7 +147,7 @@ public class DeserializeAsyncEnumerableStreamingTests
         List<LdifRecord> records = [];
 
         // Act.
-        var actual = await Assert.ThrowsExactlyAsync<LdifPhysicalLineReaderException>(
+        var actual = await Assert.ThrowsExactlyAsync<PhysicalLineReaderException>(
             async () =>
             {
                 await foreach (var record in LdifSerializer.DeserializeAsyncEnumerable(reader, TestContext.CancellationToken))
@@ -162,7 +162,7 @@ public class DeserializeAsyncEnumerableStreamingTests
         Assert.AreSame(innerException, actual.InnerException);
         Assert.HasCount(1, records);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(records[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(records[0]);
         Assert.AreEqual("cn=a", r0.DistinguishedName, StringComparer.Ordinal);
     }
 
@@ -225,7 +225,7 @@ public class DeserializeAsyncEnumerableStreamingTests
         Assert.AreEqual((5, null), actual.LineRange);
         Assert.HasCount(1, records);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(records[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(records[0]);
         Assert.AreEqual("cn=a", r0.DistinguishedName, StringComparer.Ordinal);
     }
 

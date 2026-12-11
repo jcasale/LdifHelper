@@ -86,13 +86,13 @@ public class SerializeAsyncStreamingTests
     public async Task SerializeAsync_WithMidStreamCancellation_ShouldThrowAfterFirstRecord()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
         await using var writer = new StringWriter();
         using var source = new CancellationTokenSource();
 
         // Act, Assert.
         await Assert.ThrowsAsync<OperationCanceledException>(
-            async () => await LdifSerializer.SerializeAsync(writer, CancelAfterFirstRecord(source), new() { IncludeHeader = false, NewLineKind = LdifWriterNewLineKind.Unix }, source.Token),
+            async () => await LdifSerializer.SerializeAsync(writer, CancelAfterFirstRecord(source), new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, source.Token),
             "Expected a cancellation requested between records to throw an exception.");
         Assert.AreEqual(expected, writer.ToString(), StringComparer.Ordinal);
     }
@@ -125,9 +125,9 @@ public class SerializeAsyncStreamingTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsync_WithSingleRecordAndHeader_WritesHeaderBeforeRecord(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsync_WithSingleRecordAndHeader_WritesHeaderBeforeRecord(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "version: 1", string.Empty, "dn: " + FirstDn, "changetype: delete", string.Empty);
@@ -161,12 +161,12 @@ public class SerializeAsyncStreamingTests
     public async Task SerializeAsync_WithSourceThatFails_ShouldPropagateFailureAfterFirstRecord()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
         await using var writer = new StringWriter();
 
         // Act, Assert.
         var actual = await Assert.ThrowsExactlyAsync<InvalidOperationException>(
-            async () => await LdifSerializer.SerializeAsync(writer, FailAfterFirstRecord(), new() { IncludeHeader = false, NewLineKind = LdifWriterNewLineKind.Unix }, TestContext.CancellationToken),
+            async () => await LdifSerializer.SerializeAsync(writer, FailAfterFirstRecord(), new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken),
             "Expected a failing source sequence to throw an exception.");
 
         Assert.AreEqual("The source failed.", actual.Message, StringComparer.Ordinal);
@@ -202,12 +202,12 @@ public class SerializeAsyncStreamingTests
     {
         // Arrange.
         var value = new string('a', 200);
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=Jane Doe", "description: " + value, string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", "description: " + value, string.Empty);
         await using var writer = new StringWriter();
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act.
-        await LdifSerializer.SerializeAsyncEnumerable(writer, ToAsyncEnumerable(record), new() { IncludeHeader = false, FoldLines = false, NewLineKind = LdifWriterNewLineKind.Unix }, TestContext.CancellationToken);
+        await LdifSerializer.SerializeAsyncEnumerable(writer, ToAsyncEnumerable(record), new() { IncludeHeader = false, FoldLines = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
         var actual = writer.ToString();
 
         // Assert.
@@ -221,9 +221,9 @@ public class SerializeAsyncStreamingTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsyncEnumerable_WithHeader_WritesHeaderBeforeFirstRecord(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsyncEnumerable_WithHeader_WritesHeaderBeforeFirstRecord(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "version: 1", string.Empty, "dn: " + FirstDn, "changetype: delete", string.Empty, "dn: " + SecondDn, "changetype: delete", string.Empty);
@@ -247,12 +247,12 @@ public class SerializeAsyncStreamingTests
     {
         // Arrange.
         var value = new string('a', 30);
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: cn=Jane Doe", "description: " + new string('a', 7), " " + new string('a', 19), " " + new string('a', 4), string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", "description: " + new string('a', 7), " " + new string('a', 19), " " + new string('a', 4), string.Empty);
         await using var writer = new StringWriter();
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act.
-        await LdifSerializer.SerializeAsyncEnumerable(writer, ToAsyncEnumerable(record), new() { IncludeHeader = false, MaximumLineLength = 20, NewLineKind = LdifWriterNewLineKind.Unix }, TestContext.CancellationToken);
+        await LdifSerializer.SerializeAsyncEnumerable(writer, ToAsyncEnumerable(record), new() { IncludeHeader = false, MaximumLineLength = 20, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
         var actual = writer.ToString();
 
         // Assert.
@@ -268,13 +268,13 @@ public class SerializeAsyncStreamingTests
     public async Task SerializeAsyncEnumerable_WithMidStreamCancellation_ShouldThrowAfterFirstRecord()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
         await using var writer = new StringWriter();
         using var source = new CancellationTokenSource();
 
         // Act, Assert.
         await Assert.ThrowsAsync<OperationCanceledException>(
-            async () => await LdifSerializer.SerializeAsyncEnumerable(writer, CancelAfterFirstRecordAsync(source), new() { IncludeHeader = false, NewLineKind = LdifWriterNewLineKind.Unix }, source.Token),
+            async () => await LdifSerializer.SerializeAsyncEnumerable(writer, CancelAfterFirstRecordAsync(source), new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, source.Token),
             "Expected a cancellation requested between records to throw an exception.");
         Assert.AreEqual(expected, writer.ToString(), StringComparer.Ordinal);
     }
@@ -288,12 +288,12 @@ public class SerializeAsyncStreamingTests
     public async Task SerializeAsyncEnumerable_WithNullRecordInSequence_ShouldThrow()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
         await using var writer = new StringWriter();
 
         // Act, Assert.
         await Assert.ThrowsExactlyAsync<ArgumentNullException>(
-            async () => await LdifSerializer.SerializeAsyncEnumerable(writer, ToAsyncEnumerable(CreateRecord(FirstDn), null!), new() { IncludeHeader = false, NewLineKind = LdifWriterNewLineKind.Unix }, TestContext.CancellationToken),
+            async () => await LdifSerializer.SerializeAsyncEnumerable(writer, ToAsyncEnumerable(CreateRecord(FirstDn), null!), new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken),
             "Expected a null record in the sequence to throw an exception.");
         Assert.AreEqual(expected, writer.ToString(), StringComparer.Ordinal);
     }
@@ -307,12 +307,12 @@ public class SerializeAsyncStreamingTests
     public async Task SerializeAsyncEnumerable_WithSourceThatFails_ShouldPropagateFailureAfterFirstRecord()
     {
         // Arrange.
-        var expected = MergeLines(LdifWriterNewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: " + FirstDn, "changetype: delete", string.Empty);
         await using var writer = new StringWriter();
 
         // Act, Assert.
         var actual = await Assert.ThrowsExactlyAsync<InvalidOperationException>(
-            async () => await LdifSerializer.SerializeAsyncEnumerable(writer, FailAfterFirstRecordAsync(), new() { IncludeHeader = false, NewLineKind = LdifWriterNewLineKind.Unix }, TestContext.CancellationToken),
+            async () => await LdifSerializer.SerializeAsyncEnumerable(writer, FailAfterFirstRecordAsync(), new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken),
             "Expected a failing source sequence to throw an exception.");
 
         Assert.AreEqual("The source failed.", actual.Message, StringComparer.Ordinal);
@@ -324,7 +324,7 @@ public class SerializeAsyncStreamingTests
     /// </summary>
     /// <param name="distinguishedName">The distinguished name of the record.</param>
     /// <returns>The new record.</returns>
-    private static LdifChangeDeleteRecord CreateRecord(string distinguishedName) => new(distinguishedName, []);
+    private static ChangeDeleteRecord CreateRecord(string distinguishedName) => new(distinguishedName, []);
 
     /// <summary>
     /// Creates a sequence that yields a record, requests cancellation, and then yields a second record.

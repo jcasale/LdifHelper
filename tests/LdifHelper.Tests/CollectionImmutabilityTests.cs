@@ -13,7 +13,7 @@ public sealed class CollectionImmutabilityTests
     public void Attributes_WithAttrvalRecord_CannotBeModified()
     {
         // Arrange.
-        var record = new LdifAttrvalRecord("cn=a", [new("cn", [], "a", false)]);
+        var record = new AttrvalRecord("cn=a", [new("cn", [], "a", false)]);
 
         // Act, Assert.
         AssertCannotBeModified(record.Attributes, new("sn", [], "b", false));
@@ -26,7 +26,7 @@ public sealed class CollectionImmutabilityTests
     public void Attributes_WithChangeAddRecord_CannotBeModified()
     {
         // Arrange.
-        var record = new LdifChangeAddRecord("cn=a", [], [new("cn", [], "a", false)]);
+        var record = new ChangeAddRecord("cn=a", [], [new("cn", [], "a", false)]);
 
         // Act, Assert.
         AssertCannotBeModified(record.Attributes, new("sn", [], "b", false));
@@ -39,7 +39,7 @@ public sealed class CollectionImmutabilityTests
     public void Attributes_WithModSpec_CannotBeModified()
     {
         // Arrange.
-        var modSpec = new LdifModSpecAddEntry("cn", [], [new("cn", [], "a", false)]);
+        var modSpec = new ModSpecAddEntry("cn", [], [new("cn", [], "a", false)]);
 
         // Act, Assert.
         AssertCannotBeModified(modSpec.Attributes, new("cn", [], "b", false));
@@ -52,10 +52,10 @@ public sealed class CollectionImmutabilityTests
     public void Changes_WithChangeModifyRecord_CannotBeModified()
     {
         // Arrange.
-        var record = new LdifChangeModifyRecord("cn=a", [], [new LdifModSpecAddEntry("cn", [], [])]);
+        var record = new ChangeModifyRecord("cn=a", [], [new ModSpecAddEntry("cn", [], [])]);
 
         // Act, Assert.
-        AssertCannotBeModified(record.Changes, new LdifModSpecDeleteEntry("sn", [], []));
+        AssertCannotBeModified(record.Changes, new ModSpecDeleteEntry("sn", [], []));
     }
 
     /// <summary>
@@ -65,7 +65,7 @@ public sealed class CollectionImmutabilityTests
     public void Controls_WithChangeDeleteRecord_CannotBeModified()
     {
         // Arrange.
-        var record = new LdifChangeDeleteRecord("cn=a", [new("1.2.3", null)]);
+        var record = new ChangeDeleteRecord("cn=a", [new("1.2.3", null)]);
 
         // Act, Assert.
         AssertCannotBeModified(record.Controls, new("1.2.4", null));
@@ -78,7 +78,7 @@ public sealed class CollectionImmutabilityTests
     public void Options_WithAttrvalSpec_CannotBeModified()
     {
         // Arrange.
-        var spec = new LdifAttrvalSpec("cn", ["lang-en"], "a", false);
+        var spec = new AttrvalSpec("cn", ["lang-en"], "a", false);
 
         // Act, Assert.
         AssertCannotBeModified(spec.Options, "binary");

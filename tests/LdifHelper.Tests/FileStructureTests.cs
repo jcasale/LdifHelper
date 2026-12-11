@@ -39,7 +39,7 @@ public class FileStructureTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r1 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[1]);
+        var r1 = Assert.IsInstanceOfType<AttrvalRecord>(actual[1]);
         Assert.AreEqual("changetype", r1.Attributes[0].Name, StringComparer.Ordinal);
     }
 
@@ -118,13 +118,13 @@ public class FileStructureTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.AreEqual("cn=a", r0.DistinguishedName, StringComparer.Ordinal);
         Assert.HasCount(2, r0.Attributes);
         Assert.IsTrue(r0.Attributes[1].TryGetString(out var value));
         Assert.AreEqual("abcdef", value, StringComparer.Ordinal);
 
-        var r1 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[1]);
+        var r1 = Assert.IsInstanceOfType<AttrvalRecord>(actual[1]);
         Assert.AreEqual("cn=b", r1.DistinguishedName, StringComparer.Ordinal);
     }
 
@@ -154,12 +154,12 @@ public class FileStructureTests
         // Assert.
         Assert.HasCount(2, actual);
 
-        var r0 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var r0 = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.HasCount(2, r0.Attributes);
         Assert.IsTrue(r0.Attributes[1].TryGetString(out var value));
         Assert.AreEqual("abcdef", value, StringComparer.Ordinal);
 
-        var r1 = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[1]);
+        var r1 = Assert.IsInstanceOfType<AttrvalRecord>(actual[1]);
         Assert.AreEqual("cn=b", r1.DistinguishedName, StringComparer.Ordinal);
     }
 
@@ -200,11 +200,11 @@ public class FileStructureTests
     /// <param name="expectedType">The expected type of the record.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow("dn:\nchangetype: delete\n\n", typeof(LdifChangeDeleteRecord))]
-    [DataRow("dn:\nchangetype: add\ncn: a\n\n", typeof(LdifChangeAddRecord))]
-    [DataRow("dn:\nchangetype: modify\nadd: cn\ncn: a\n-\n\n", typeof(LdifChangeModifyRecord))]
-    [DataRow("dn:\nchangetype: moddn\nnewrdn: cn=b\ndeleteoldrdn: 1\n\n", typeof(LdifChangeModDnRecord))]
-    [DataRow("dn:\ncn: a\n\n", typeof(LdifAttrvalRecord))]
+    [DataRow("dn:\nchangetype: delete\n\n", typeof(ChangeDeleteRecord))]
+    [DataRow("dn:\nchangetype: add\ncn: a\n\n", typeof(ChangeAddRecord))]
+    [DataRow("dn:\nchangetype: modify\nadd: cn\ncn: a\n-\n\n", typeof(ChangeModifyRecord))]
+    [DataRow("dn:\nchangetype: moddn\nnewrdn: cn=b\ndeleteoldrdn: 1\n\n", typeof(ChangeModDnRecord))]
+    [DataRow("dn:\ncn: a\n\n", typeof(AttrvalRecord))]
     public async Task DeserializeAsyncEnumerable_WithRootDse_ReturnsRecordWithEmptyDn(string content, Type expectedType)
     {
         // Arrange, Act.
@@ -282,7 +282,7 @@ public class FileStructureTests
         // Assert.
         Assert.HasCount(1, actual);
 
-        var record = Assert.IsInstanceOfType<LdifAttrvalRecord>(actual[0]);
+        var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.HasCount(2, record.Attributes);
         Assert.AreEqual("version", record.Attributes[0].Name, StringComparer.Ordinal);
     }

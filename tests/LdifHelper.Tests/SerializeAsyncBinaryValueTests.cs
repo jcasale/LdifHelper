@@ -49,7 +49,7 @@ public class SerializeAsyncBinaryValueTests
 
         // Base64 output exceeds the 256 character stack buffer once the value is longer than 192 bytes.
         var expected = string.Join('\n', "dn: cn=Jane Doe", "jpegPhoto:: " + Convert.ToBase64String(value), string.Empty, string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], value)]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], value)]);
 
         // Act.
         var actual = await SerializeRecordAsync(record);
@@ -78,7 +78,7 @@ public class SerializeAsyncBinaryValueTests
         }
 
         var expected = string.Join('\n', "dn: cn=Jane Doe", "control: 1.2.3.4 true:: " + Convert.ToBase64String(value), "changetype: delete", string.Empty, string.Empty);
-        var record = new LdifChangeDeleteRecord("cn=Jane Doe", [new("1.2.3.4", true, value)]);
+        var record = new ChangeDeleteRecord("cn=Jane Doe", [new("1.2.3.4", true, value)]);
 
         // Act.
         var actual = await SerializeRecordAsync(record);
@@ -98,7 +98,7 @@ public class SerializeAsyncBinaryValueTests
         // Arrange.
         byte[] value = [.. Enumerable.Range(0, 256).Select(static i => (byte)i)];
         var expected = string.Join('\n', "dn: cn=Jane Doe", "jpegPhoto:: " + Convert.ToBase64String(value), string.Empty, string.Empty);
-        var record = new LdifAttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], value)]);
+        var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], value)]);
 
         // Act.
         var actual = await SerializeRecordAsync(record);
@@ -119,7 +119,7 @@ public class SerializeAsyncBinaryValueTests
     {
         await using var writer = new StringWriter();
 
-        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, FoldLines = false, NewLineKind = LdifWriterNewLineKind.Unix }, TestContext.CancellationToken);
+        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, FoldLines = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
 
         return writer.ToString();
     }

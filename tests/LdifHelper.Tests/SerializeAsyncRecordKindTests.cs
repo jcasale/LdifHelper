@@ -21,7 +21,7 @@ public class SerializeAsyncRecordKindTests
     {
         // Arrange.
         var expected = Lines("dn: cn=a", "control: 1.2.3 true", "control: 1.2.4 false: value", "control: 1.2.5", "changetype: add", "cn: a");
-        var record = new LdifChangeAddRecord("cn=a", [new("1.2.3", true), new("1.2.4", false, "value", false), new("1.2.5", null)], [new("cn", [], "a", false)]);
+        var record = new ChangeAddRecord("cn=a", [new("1.2.3", true), new("1.2.4", false, "value", false), new("1.2.5", null)], [new("cn", [], "a", false)]);
 
         // Act.
         var actual = await SerializeAsync(record);
@@ -40,7 +40,7 @@ public class SerializeAsyncRecordKindTests
     {
         // Arrange.
         var expected = Lines("dn: cn=a,ou=old", "changetype: moddn", "newrdn: cn=b", "deleteoldrdn: 0", "newsuperior: ou=new");
-        var record = new LdifChangeModDnRecord("cn=a,ou=old", [], "cn=b", false, "ou=new");
+        var record = new ChangeModDnRecord("cn=a,ou=old", [], "cn=b", false, "ou=new");
 
         // Act.
         var actual = await SerializeAsync(record);
@@ -58,7 +58,7 @@ public class SerializeAsyncRecordKindTests
     {
         // Arrange.
         var expected = Lines("dn: cn=a", "control: 1.2.3 true", "control: 1.2.4", "changetype: modify", "delete: mail", "-");
-        var record = new LdifChangeModifyRecord("cn=a", [new("1.2.3", true), new("1.2.4", null)], [new LdifModSpecDeleteEntry("mail", [], [])]);
+        var record = new ChangeModifyRecord("cn=a", [new("1.2.3", true), new("1.2.4", null)], [new ModSpecDeleteEntry("mail", [], [])]);
 
         // Act.
         var actual = await SerializeAsync(record);
@@ -84,10 +84,10 @@ public class SerializeAsyncRecordKindTests
         LdapControl[] controls = [new("1.2.3", null, [1, 2, 3])];
         LdifRecord record = recordKind switch
         {
-            "add" => new LdifChangeAddRecord("cn=a", controls, [new("cn", [], "a", false)]),
-            "delete" => new LdifChangeDeleteRecord("cn=a", controls),
-            "modify" => new LdifChangeModifyRecord("cn=a", controls, []),
-            _ => new LdifChangeModDnRecord("cn=a", controls, "cn=b", true, null)
+            "add" => new ChangeAddRecord("cn=a", controls, [new("cn", [], "a", false)]),
+            "delete" => new ChangeDeleteRecord("cn=a", controls),
+            "modify" => new ChangeModifyRecord("cn=a", controls, []),
+            _ => new ChangeModDnRecord("cn=a", controls, "cn=b", true, null)
         };
 
         // Act.
@@ -114,7 +114,7 @@ public class SerializeAsyncRecordKindTests
     {
         // Arrange.
         var expected = Lines("dn: cn=a", "control: 1.2.3 true:: " + expectedBase64, "changetype: delete");
-        var record = new LdifChangeDeleteRecord("cn=a", [new("1.2.3", true, value, false)]);
+        var record = new ChangeDeleteRecord("cn=a", [new("1.2.3", true, value, false)]);
 
         // Act.
         var actual = await SerializeAsync(record);
@@ -142,11 +142,11 @@ public class SerializeAsyncRecordKindTests
             "-",
             string.Empty,
             string.Empty);
-        var record = new LdifChangeModifyRecord("cn=a", [], [new LdifModSpecAddEntry("description", [], [new("description", [], new('x', 30), false)])]);
+        var record = new ChangeModifyRecord("cn=a", [], [new ModSpecAddEntry("description", [], [new("description", [], new('x', 30), false)])]);
 
         // Act.
         await using var writer = new StringWriter();
-        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, MaximumLineLength = 20, NewLineKind = LdifWriterNewLineKind.Unix }, TestContext.CancellationToken);
+        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, MaximumLineLength = 20, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
         var actual = writer.ToString();
 
         // Assert.
@@ -166,16 +166,16 @@ public class SerializeAsyncRecordKindTests
     {
         // Arrange.
         var expected = Lines("dn: cn=a", "changetype: modify", modSpecType + ": jpegPhoto;binary", "jpegPhoto;binary:: AQID", "jpegPhoto;binary:< file:///tmp/photo.jpg", "-");
-        LdifAttrvalSpec[] attributes = [new("jpegPhoto", ["binary"], [1, 2, 3]), new("jpegPhoto", ["binary"], "file:///tmp/photo.jpg", true)];
-        LdifModSpec modSpec = modSpecType switch
+        AttrvalSpec[] attributes = [new("jpegPhoto", ["binary"], [1, 2, 3]), new("jpegPhoto", ["binary"], "file:///tmp/photo.jpg", true)];
+        ModSpec modSpec = modSpecType switch
         {
-            "add" => new LdifModSpecAddEntry("jpegPhoto", ["binary"], attributes),
-            "delete" => new LdifModSpecDeleteEntry("jpegPhoto", ["binary"], attributes),
-            _ => new LdifModSpecReplaceEntry("jpegPhoto", ["binary"], attributes)
+            "add" => new ModSpecAddEntry("jpegPhoto", ["binary"], attributes),
+            "delete" => new ModSpecDeleteEntry("jpegPhoto", ["binary"], attributes),
+            _ => new ModSpecReplaceEntry("jpegPhoto", ["binary"], attributes)
         };
 
         // Act.
-        var actual = await SerializeAsync(new LdifChangeModifyRecord("cn=a", [], [modSpec]));
+        var actual = await SerializeAsync(new ChangeModifyRecord("cn=a", [], [modSpec]));
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -190,7 +190,7 @@ public class SerializeAsyncRecordKindTests
     {
         // Arrange.
         var expected = Lines("dn: cn=a", "changetype: modify", "replace: description", "-");
-        var record = new LdifChangeModifyRecord("cn=a", [], [new LdifModSpecReplaceEntry("description", [], [])]);
+        var record = new ChangeModifyRecord("cn=a", [], [new ModSpecReplaceEntry("description", [], [])]);
 
         // Act.
         var actual = await SerializeAsync(record);
@@ -218,7 +218,7 @@ public class SerializeAsyncRecordKindTests
     {
         await using var writer = new StringWriter();
 
-        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, NewLineKind = LdifWriterNewLineKind.Unix }, TestContext.CancellationToken);
+        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
 
         return writer.ToString();
     }

@@ -20,15 +20,15 @@ public class SerializeAsyncEnumerableTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsyncEnumerable_WithAttrvalRecordFollowedByChangeRecord_ShouldThrow(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsyncEnumerable_WithAttrvalRecordFollowedByChangeRecord_ShouldThrow(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe,dc=domain,dc=com", "cn: Jane Doe", string.Empty);
         var records = ToAsyncEnumerable(
-            new LdifAttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]),
-            new LdifChangeDeleteRecord("cn=John Doe,dc=domain,dc=com", []));
+            new AttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]),
+            new ChangeDeleteRecord("cn=John Doe,dc=domain,dc=com", []));
         await using var writer = new StringWriter();
 
         // Act, Assert.
@@ -69,15 +69,15 @@ public class SerializeAsyncEnumerableTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsyncEnumerable_WithChangeRecordFollowedByAttrvalRecord_ShouldThrow(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsyncEnumerable_WithChangeRecordFollowedByAttrvalRecord_ShouldThrow(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe,dc=domain,dc=com", "changetype: delete", string.Empty);
         var records = ToAsyncEnumerable(
-            new LdifChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []),
-            new LdifAttrvalRecord("cn=John Doe,dc=domain,dc=com", [new("cn", [], "John Doe", false)]));
+            new ChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []),
+            new AttrvalRecord("cn=John Doe,dc=domain,dc=com", [new("cn", [], "John Doe", false)]));
         await using var writer = new StringWriter();
 
         // Act, Assert.
@@ -95,9 +95,9 @@ public class SerializeAsyncEnumerableTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsyncEnumerable_WithEmptyRecordsAndHeader_WritesNothing(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsyncEnumerable_WithEmptyRecordsAndHeader_WritesNothing(NewLineKind newLineKind)
     {
         // Arrange.
         await using var writer = new StringWriter();
@@ -117,15 +117,15 @@ public class SerializeAsyncEnumerableTests
     /// <param name="newLineKind">The kind of line terminator under test.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    [DataRow(LdifWriterNewLineKind.Windows)]
-    [DataRow(LdifWriterNewLineKind.Unix)]
-    public async Task SerializeAsyncEnumerable_WithMultipleRecords_SeparatesRecordsWithSingleEmptyLine(LdifWriterNewLineKind newLineKind)
+    [DataRow(NewLineKind.Windows)]
+    [DataRow(NewLineKind.Unix)]
+    public async Task SerializeAsyncEnumerable_WithMultipleRecords_SeparatesRecordsWithSingleEmptyLine(NewLineKind newLineKind)
     {
         // Arrange.
         var expected = MergeLines(newLineKind, "dn: cn=Jane Doe,dc=domain,dc=com", "cn: Jane Doe", string.Empty, "dn: cn=John Doe,dc=domain,dc=com", "cn: John Doe", string.Empty);
         var records = ToAsyncEnumerable(
-            new LdifAttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]),
-            new LdifAttrvalRecord("cn=John Doe,dc=domain,dc=com", [new("cn", [], "John Doe", false)]));
+            new AttrvalRecord("cn=Jane Doe,dc=domain,dc=com", [new("cn", [], "Jane Doe", false)]),
+            new AttrvalRecord("cn=John Doe,dc=domain,dc=com", [new("cn", [], "John Doe", false)]));
         await using var writer = new StringWriter();
 
         // Act.
@@ -207,6 +207,6 @@ public class SerializeAsyncEnumerableTests
 
         await Task.Yield();
 
-        yield return new LdifChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []);
+        yield return new ChangeDeleteRecord("cn=Jane Doe,dc=domain,dc=com", []);
     }
 }

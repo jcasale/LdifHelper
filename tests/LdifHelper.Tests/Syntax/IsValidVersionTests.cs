@@ -1,9 +1,9 @@
 namespace LdifHelper.Syntax;
 
-using static LdifHelper.Syntax.LdifValidator;
+using static LdifHelper.Syntax.Validator;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifValidator.IsValidVersion(ReadOnlySpan{char})"/> method.
+/// Represents tests for the <see cref="Validator.IsValidVersion(ReadOnlySpan{char})"/> method.
 /// </summary>
 [TestClass]
 public sealed class IsValidVersionTests
@@ -33,7 +33,7 @@ public sealed class IsValidVersionTests
     ];
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidVersion(ReadOnlySpan{char})"/> with invalid data returns false.
+    /// Verifies that calling <see cref="Validator.IsValidVersion(ReadOnlySpan{char})"/> with invalid data returns false.
     /// </summary>
     /// <param name="version">The version-number under test.</param>
     [TestMethod]
@@ -48,7 +48,7 @@ public sealed class IsValidVersionTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifValidator.IsValidVersion(ReadOnlySpan{char})"/> with valid data returns true.
+    /// Verifies that calling <see cref="Validator.IsValidVersion(ReadOnlySpan{char})"/> with valid data returns true.
     /// </summary>
     [TestMethod]
     public void IsValidVersion_WithValidData_ReturnsTrue()

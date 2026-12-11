@@ -1,9 +1,9 @@
 namespace LdifHelper.Reading;
 
-using static LdifHelper.Reading.LdifErrorMessages;
+using static LdifHelper.Reading.ErrorMessages;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifErrorMessages.CreateLdifErrorMessage(string, ValueTuple{long, long?}?, string?)"/> method.
+/// Represents tests for the <see cref="ErrorMessages.CreateLdifErrorMessage(string, ValueTuple{long, long?}?, string?)"/> method.
 /// </summary>
 [TestClass]
 public class CreateLdifErrorMessageTests
@@ -24,11 +24,11 @@ public class CreateLdifErrorMessageTests
         ("An error occurred.", (3000000000, null), null, "Line 3000000000: An error occurred.", "Expected a start above Int32.MaxValue to be formatted in full."),
         ("An error occurred.", (3000000000, long.MaxValue), null, "Lines 3000000000-9223372036854775807: An error occurred.", "Expected an end of Int64.MaxValue to be formatted in full."),
         ("An error occurred.", (5, null), "The value is invalid.", "Line 5: An error occurred. The value is invalid.", "Expected the line prefix and the detail to both be applied."),
-        ("An error occurred.", new LdifLogicalLine(5, 7, "text"), null, "Lines 5-7: An error occurred.", "Expected a folded logical line to produce a \"Lines\" prefix.")
+        ("An error occurred.", new LogicalLine(5, 7, "text"), null, "Lines 5-7: An error occurred.", "Expected a folded logical line to produce a \"Lines\" prefix.")
     ];
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifErrorMessages.CreateLdifErrorMessage(string, ValueTuple{long, long?}?, string?)"/>
+    /// Verifies that calling <see cref="ErrorMessages.CreateLdifErrorMessage(string, ValueTuple{long, long?}?, string?)"/>
     /// with an empty or white-space message throws an exception.
     /// </summary>
     /// <param name="message">The message under test.</param>
@@ -40,7 +40,7 @@ public class CreateLdifErrorMessageTests
         Assert.ThrowsExactly<ArgumentException>(() => CreateLdifErrorMessage(message), "Expected a blank message to throw an exception.");
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifErrorMessages.CreateLdifErrorMessage(string, ValueTuple{long, long?}?, string?)"/>
+    /// Verifies that calling <see cref="ErrorMessages.CreateLdifErrorMessage(string, ValueTuple{long, long?}?, string?)"/>
     /// with a message, an optional line range and an optional detail returns the expected message.
     /// </summary>
     /// <param name="message">The error message.</param>
@@ -60,7 +60,7 @@ public class CreateLdifErrorMessageTests
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifErrorMessages.CreateLdifErrorMessage(string, ValueTuple{long, long?}?, string?)"/>
+    /// Verifies that calling <see cref="ErrorMessages.CreateLdifErrorMessage(string, ValueTuple{long, long?}?, string?)"/>
     /// with a null message throws an exception.
     /// </summary>
     [TestMethod]

@@ -1,9 +1,9 @@
 namespace LdifHelper.Reading;
 
-using static LdifHelper.Reading.LdifLineParser;
+using static LdifHelper.Reading.LineParser;
 
 /// <summary>
-/// Represents tests for the <see cref="LdifLineParser.TryParseControl(ReadOnlySpan{char}, out string, out bool?, out string?, out byte[], out string?)"/> method.
+/// Represents tests for the <see cref="LineParser.TryParseControl(ReadOnlySpan{char}, out string, out bool?, out string?, out byte[], out string?)"/> method.
 /// </summary>
 [TestClass]
 public sealed class TryParseControlTests
@@ -65,134 +65,134 @@ public sealed class TryParseControlTests
     /// <summary>
     /// Gets the valid control lines paired with their expected parsed values.
     /// </summary>
-    internal static IEnumerable<(string Line, string ControlType, bool? Criticality, string? StringValue, byte[]? BytesValue, LdifControlKind Kind)> ControlValidData =>
+    internal static IEnumerable<(string Line, string ControlType, bool? Criticality, string? StringValue, byte[]? BytesValue, ControlKind Kind)> ControlValidData =>
     [
         // Control with OID only.
-        ("control: 1.2.3.4.5", "1.2.3.4.5", null, null, null, LdifControlKind.NoValue),
-        ("control:1.2.3.4.5", "1.2.3.4.5", null, null, null, LdifControlKind.NoValue),
-        ("control:  1.2.3.4.5", "1.2.3.4.5", null, null, null, LdifControlKind.NoValue),
-        ("control:   1.2.3.4.5", "1.2.3.4.5", null, null, null, LdifControlKind.NoValue),
+        ("control: 1.2.3.4.5", "1.2.3.4.5", null, null, null, ControlKind.NoValue),
+        ("control:1.2.3.4.5", "1.2.3.4.5", null, null, null, ControlKind.NoValue),
+        ("control:  1.2.3.4.5", "1.2.3.4.5", null, null, null, ControlKind.NoValue),
+        ("control:   1.2.3.4.5", "1.2.3.4.5", null, null, null, ControlKind.NoValue),
 
         // Control with a different case for the prefix and criticality.
-        ("Control: 1.2.3.4", "1.2.3.4", null, null, null, LdifControlKind.NoValue),
-        ("CONTROL: 1.2.3.4", "1.2.3.4", null, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4 TRUE", "1.2.3.4", true, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4 True", "1.2.3.4", true, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4 FALSE", "1.2.3.4", false, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4 False", "1.2.3.4", false, null, null, LdifControlKind.NoValue),
+        ("Control: 1.2.3.4", "1.2.3.4", null, null, null, ControlKind.NoValue),
+        ("CONTROL: 1.2.3.4", "1.2.3.4", null, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4 TRUE", "1.2.3.4", true, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4 True", "1.2.3.4", true, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4 FALSE", "1.2.3.4", false, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4 False", "1.2.3.4", false, null, null, ControlKind.NoValue),
 
         // Control with simple OID.
-        ("control: 1", "1", null, null, null, LdifControlKind.NoValue),
-        ("control: 123", "123", null, null, null, LdifControlKind.NoValue),
-        ("control: 1.2", "1.2", null, null, null, LdifControlKind.NoValue),
+        ("control: 1", "1", null, null, null, ControlKind.NoValue),
+        ("control: 123", "123", null, null, null, ControlKind.NoValue),
+        ("control: 1.2", "1.2", null, null, null, ControlKind.NoValue),
 
         // Control with complex OID.
-        ("control: 1.2.840.113556.1.4.805", "1.2.840.113556.1.4.805", null, null, null, LdifControlKind.NoValue),
-        ("control: 2.16.840.1.113730.3.4.18", "2.16.840.1.113730.3.4.18", null, null, null, LdifControlKind.NoValue),
+        ("control: 1.2.840.113556.1.4.805", "1.2.840.113556.1.4.805", null, null, null, ControlKind.NoValue),
+        ("control: 2.16.840.1.113730.3.4.18", "2.16.840.1.113730.3.4.18", null, null, null, ControlKind.NoValue),
 
         // Control with OID and criticality true.
-        ("control: 1.2.3.4.5 true", "1.2.3.4.5", true, null, null, LdifControlKind.NoValue),
-        ("control:1.2.3.4.5 true", "1.2.3.4.5", true, null, null, LdifControlKind.NoValue),
-        ("control:  1.2.3.4.5 true", "1.2.3.4.5", true, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4.5  true", "1.2.3.4.5", true, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4.5   true", "1.2.3.4.5", true, null, null, LdifControlKind.NoValue),
+        ("control: 1.2.3.4.5 true", "1.2.3.4.5", true, null, null, ControlKind.NoValue),
+        ("control:1.2.3.4.5 true", "1.2.3.4.5", true, null, null, ControlKind.NoValue),
+        ("control:  1.2.3.4.5 true", "1.2.3.4.5", true, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4.5  true", "1.2.3.4.5", true, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4.5   true", "1.2.3.4.5", true, null, null, ControlKind.NoValue),
 
         // Control with OID and criticality false.
-        ("control: 1.2.3.4.5 false", "1.2.3.4.5", false, null, null, LdifControlKind.NoValue),
-        ("control:1.2.3.4.5 false", "1.2.3.4.5", false, null, null, LdifControlKind.NoValue),
-        ("control:  1.2.3.4.5 false", "1.2.3.4.5", false, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4.5  false", "1.2.3.4.5", false, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4.5   false", "1.2.3.4.5", false, null, null, LdifControlKind.NoValue),
+        ("control: 1.2.3.4.5 false", "1.2.3.4.5", false, null, null, ControlKind.NoValue),
+        ("control:1.2.3.4.5 false", "1.2.3.4.5", false, null, null, ControlKind.NoValue),
+        ("control:  1.2.3.4.5 false", "1.2.3.4.5", false, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4.5  false", "1.2.3.4.5", false, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4.5   false", "1.2.3.4.5", false, null, null, ControlKind.NoValue),
 
         // Control with OID, criticality, and plain value.
-        ("control: 1.2.3.4.5 true: value", "1.2.3.4.5", true, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true:value", "1.2.3.4.5", true, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true:  value", "1.2.3.4.5", true, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true:   value", "1.2.3.4.5", true, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 false: value", "1.2.3.4.5", false, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 false:value", "1.2.3.4.5", false, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true: some longer value with spaces", "1.2.3.4.5", true, "some longer value with spaces", null, LdifControlKind.String),
+        ("control: 1.2.3.4.5 true: value", "1.2.3.4.5", true, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5 true:value", "1.2.3.4.5", true, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5 true:  value", "1.2.3.4.5", true, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5 true:   value", "1.2.3.4.5", true, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5 false: value", "1.2.3.4.5", false, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5 false:value", "1.2.3.4.5", false, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5 true: some longer value with spaces", "1.2.3.4.5", true, "some longer value with spaces", null, ControlKind.String),
 
         // Control with OID, criticality, and Base64-encoded value.
-        ("control: 1.2.3.4.5 true:: dmFsdWU=", "1.2.3.4.5", true, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5 true::dmFsdWU=", "1.2.3.4.5", true, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5 true::  dmFsdWU=", "1.2.3.4.5", true, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5 true::   dmFsdWU=", "1.2.3.4.5", true, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5 false:: dmFsdWU=", "1.2.3.4.5", false, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5 false::dmFsdWU=", "1.2.3.4.5", false, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
+        ("control: 1.2.3.4.5 true:: dmFsdWU=", "1.2.3.4.5", true, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
+        ("control: 1.2.3.4.5 true::dmFsdWU=", "1.2.3.4.5", true, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
+        ("control: 1.2.3.4.5 true::  dmFsdWU=", "1.2.3.4.5", true, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
+        ("control: 1.2.3.4.5 true::   dmFsdWU=", "1.2.3.4.5", true, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
+        ("control: 1.2.3.4.5 false:: dmFsdWU=", "1.2.3.4.5", false, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
+        ("control: 1.2.3.4.5 false::dmFsdWU=", "1.2.3.4.5", false, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
 
         // Control with OID, criticality, and an empty Base64-encoded value.
-        ("control: 1.2.3.4.5 true::", "1.2.3.4.5", true, null, [], LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5 true:: ", "1.2.3.4.5", true, null, [], LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5 false::", "1.2.3.4.5", false, null, [], LdifControlKind.Bytes),
+        ("control: 1.2.3.4.5 true::", "1.2.3.4.5", true, null, [], ControlKind.Bytes),
+        ("control: 1.2.3.4.5 true:: ", "1.2.3.4.5", true, null, [], ControlKind.Bytes),
+        ("control: 1.2.3.4.5 false::", "1.2.3.4.5", false, null, [], ControlKind.Bytes),
 
         // Control with OID and an empty Base64-encoded value (no criticality).
-        ("control: 1.2.3.4.5::", "1.2.3.4.5", null, null, [], LdifControlKind.Bytes),
+        ("control: 1.2.3.4.5::", "1.2.3.4.5", null, null, [], ControlKind.Bytes),
 
         // Control with OID, criticality, and URL value.
-        ("control: 1.2.3.4.5 true:< file:///path/to/file", "1.2.3.4.5", true, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5 true:<file:///path/to/file", "1.2.3.4.5", true, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5 true:<  file:///path/to/file", "1.2.3.4.5", true, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5 true:<   file:///path/to/file", "1.2.3.4.5", true, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5 false:< file:///path/to/file", "1.2.3.4.5", false, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5 false:<file:///path/to/file", "1.2.3.4.5", false, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5 true:< https://example.com/control", "1.2.3.4.5", true, "https://example.com/control", null, LdifControlKind.Url),
+        ("control: 1.2.3.4.5 true:< file:///path/to/file", "1.2.3.4.5", true, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5 true:<file:///path/to/file", "1.2.3.4.5", true, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5 true:<  file:///path/to/file", "1.2.3.4.5", true, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5 true:<   file:///path/to/file", "1.2.3.4.5", true, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5 false:< file:///path/to/file", "1.2.3.4.5", false, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5 false:<file:///path/to/file", "1.2.3.4.5", false, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5 true:< https://example.com/control", "1.2.3.4.5", true, "https://example.com/control", null, ControlKind.Url),
 
         // Control with OID and plain value (no criticality).
-        ("control: 1.2.3.4.5: value", "1.2.3.4.5", null, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5:value", "1.2.3.4.5", null, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5:  value", "1.2.3.4.5", null, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5:   value", "1.2.3.4.5", null, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5: some longer value with spaces", "1.2.3.4.5", null, "some longer value with spaces", null, LdifControlKind.String),
+        ("control: 1.2.3.4.5: value", "1.2.3.4.5", null, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5:value", "1.2.3.4.5", null, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5:  value", "1.2.3.4.5", null, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5:   value", "1.2.3.4.5", null, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5: some longer value with spaces", "1.2.3.4.5", null, "some longer value with spaces", null, ControlKind.String),
 
         // Control with plain values and trailing spaces.
-        ("control: 1.2.3.4.5 true: value ", "1.2.3.4.5", true, "value ", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true: value  ", "1.2.3.4.5", true, "value  ", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true:value ", "1.2.3.4.5", true, "value ", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5: value ", "1.2.3.4.5", null, "value ", null, LdifControlKind.String),
+        ("control: 1.2.3.4.5 true: value ", "1.2.3.4.5", true, "value ", null, ControlKind.String),
+        ("control: 1.2.3.4.5 true: value  ", "1.2.3.4.5", true, "value  ", null, ControlKind.String),
+        ("control: 1.2.3.4.5 true:value ", "1.2.3.4.5", true, "value ", null, ControlKind.String),
+        ("control: 1.2.3.4.5: value ", "1.2.3.4.5", null, "value ", null, ControlKind.String),
 
         // Control with OID and Base64-encoded value (no criticality).
-        ("control: 1.2.3.4.5:: dmFsdWU=", "1.2.3.4.5", null, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5::dmFsdWU=", "1.2.3.4.5", null, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5::  dmFsdWU=", "1.2.3.4.5", null, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
-        ("control: 1.2.3.4.5::   dmFsdWU=", "1.2.3.4.5", null, null, Convert.FromBase64String("dmFsdWU="), LdifControlKind.Bytes),
+        ("control: 1.2.3.4.5:: dmFsdWU=", "1.2.3.4.5", null, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
+        ("control: 1.2.3.4.5::dmFsdWU=", "1.2.3.4.5", null, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
+        ("control: 1.2.3.4.5::  dmFsdWU=", "1.2.3.4.5", null, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
+        ("control: 1.2.3.4.5::   dmFsdWU=", "1.2.3.4.5", null, null, Convert.FromBase64String("dmFsdWU="), ControlKind.Bytes),
 
         // Control with OID and URL value (no criticality).
-        ("control: 1.2.3.4.5:< file:///path/to/file", "1.2.3.4.5", null, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5:<file:///path/to/file", "1.2.3.4.5", null, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5:<  file:///path/to/file", "1.2.3.4.5", null, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5:<   file:///path/to/file", "1.2.3.4.5", null, "file:///path/to/file", null, LdifControlKind.Url),
-        ("control: 1.2.3.4.5:< https://example.com/control", "1.2.3.4.5", null, "https://example.com/control", null, LdifControlKind.Url),
+        ("control: 1.2.3.4.5:< file:///path/to/file", "1.2.3.4.5", null, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5:<file:///path/to/file", "1.2.3.4.5", null, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5:<  file:///path/to/file", "1.2.3.4.5", null, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5:<   file:///path/to/file", "1.2.3.4.5", null, "file:///path/to/file", null, ControlKind.Url),
+        ("control: 1.2.3.4.5:< https://example.com/control", "1.2.3.4.5", null, "https://example.com/control", null, ControlKind.Url),
 
         // Control with variations in FILL and plain values.
-        ("control:    1.2.3.4.5", "1.2.3.4.5", null, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4.5    true", "1.2.3.4.5", true, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3.4.5 true:    value", "1.2.3.4.5", true, "value", null, LdifControlKind.String),
-        ("control:1.2.3.4.5 true: value", "1.2.3.4.5", true, "value", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true: value:with:colons", "1.2.3.4.5", true, "value:with:colons", null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true: value with spaces", "1.2.3.4.5", true, "value with spaces", null, LdifControlKind.String),
+        ("control:    1.2.3.4.5", "1.2.3.4.5", null, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4.5    true", "1.2.3.4.5", true, null, null, ControlKind.NoValue),
+        ("control: 1.2.3.4.5 true:    value", "1.2.3.4.5", true, "value", null, ControlKind.String),
+        ("control:1.2.3.4.5 true: value", "1.2.3.4.5", true, "value", null, ControlKind.String),
+        ("control: 1.2.3.4.5 true: value:with:colons", "1.2.3.4.5", true, "value:with:colons", null, ControlKind.String),
+        ("control: 1.2.3.4.5 true: value with spaces", "1.2.3.4.5", true, "value with spaces", null, ControlKind.String),
 
         // Control with an empty plain value.
-        ("control: 1.2.3.4.5:", "1.2.3.4.5", null, string.Empty, null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true:", "1.2.3.4.5", true, string.Empty, null, LdifControlKind.String),
-        ("control: 1.2.3.4.5 true: ", "1.2.3.4.5", true, string.Empty, null, LdifControlKind.String),
+        ("control: 1.2.3.4.5:", "1.2.3.4.5", null, string.Empty, null, ControlKind.String),
+        ("control: 1.2.3.4.5 true:", "1.2.3.4.5", true, string.Empty, null, ControlKind.String),
+        ("control: 1.2.3.4.5 true: ", "1.2.3.4.5", true, string.Empty, null, ControlKind.String),
 
         // Real-world LDAP control OIDs.
-        ("control: 1.2.840.113556.1.4.805 true", "1.2.840.113556.1.4.805", true, null, null, LdifControlKind.NoValue),
-        ("control: 2.16.840.1.113730.3.4.18 false", "2.16.840.1.113730.3.4.18", false, null, null, LdifControlKind.NoValue),
-        ("control: 1.3.6.1.4.1.42.2.27.9.5.8 true: somevalue", "1.3.6.1.4.1.42.2.27.9.5.8", true, "somevalue", null, LdifControlKind.String),
-        ("control: 1.2.840.113556.1.4.319 false:: MIQAAAADAgEK", "1.2.840.113556.1.4.319", false, null, Convert.FromBase64String("MIQAAAADAgEK"), LdifControlKind.Bytes),
-        ("control: 2.16.840.1.113730.3.4.18 true: dn:cn=admin,dc=example,dc=com", "2.16.840.1.113730.3.4.18", true, "dn:cn=admin,dc=example,dc=com", null, LdifControlKind.String),
+        ("control: 1.2.840.113556.1.4.805 true", "1.2.840.113556.1.4.805", true, null, null, ControlKind.NoValue),
+        ("control: 2.16.840.1.113730.3.4.18 false", "2.16.840.1.113730.3.4.18", false, null, null, ControlKind.NoValue),
+        ("control: 1.3.6.1.4.1.42.2.27.9.5.8 true: somevalue", "1.3.6.1.4.1.42.2.27.9.5.8", true, "somevalue", null, ControlKind.String),
+        ("control: 1.2.840.113556.1.4.319 false:: MIQAAAADAgEK", "1.2.840.113556.1.4.319", false, null, Convert.FromBase64String("MIQAAAADAgEK"), ControlKind.Bytes),
+        ("control: 2.16.840.1.113730.3.4.18 true: dn:cn=admin,dc=example,dc=com", "2.16.840.1.113730.3.4.18", true, "dn:cn=admin,dc=example,dc=com", null, ControlKind.String),
 
         // Control with unusual but valid layouts.
-        ("CONTROL: 1.2.3.4 TRUE", "1.2.3.4", true, null, null, LdifControlKind.NoValue),
-        ("control: 01.2.3", "01.2.3", null, null, null, LdifControlKind.NoValue),
-        ("control: 1.2.3 true: \tx", "1.2.3", true, "\tx", null, LdifControlKind.String),
-        ("control: 1.2.3 true:<<a", "1.2.3", true, "<a", null, LdifControlKind.Url)
+        ("CONTROL: 1.2.3.4 TRUE", "1.2.3.4", true, null, null, ControlKind.NoValue),
+        ("control: 01.2.3", "01.2.3", null, null, null, ControlKind.NoValue),
+        ("control: 1.2.3 true: \tx", "1.2.3", true, "\tx", null, ControlKind.String),
+        ("control: 1.2.3 true:<<a", "1.2.3", true, "<a", null, ControlKind.Url)
     ];
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseControl(ReadOnlySpan{char}, out string, out bool?, out string?, out byte[], out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseControl(ReadOnlySpan{char}, out string, out bool?, out string?, out byte[], out string?)"/>
     /// with an empty line throws an exception.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -204,7 +204,7 @@ public sealed class TryParseControlTests
         "Expected an empty or null line to throw an exception.");
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseControl(ReadOnlySpan{char}, out string, out bool?, out string?, out byte[], out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseControl(ReadOnlySpan{char}, out string, out bool?, out string?, out byte[], out string?)"/>
     /// with invalid data fails.
     /// </summary>
     /// <param name="line">The LDIF line under test.</param>
@@ -217,12 +217,12 @@ public sealed class TryParseControlTests
         var actual = TryParseControl(line, out _, out _, out _, out _, out var error);
 
         // Assert.
-        Assert.AreEqual(LdifControlKind.Invalid, actual);
+        Assert.AreEqual(ControlKind.Invalid, actual);
         Assert.AreEqual(expected, error, StringComparer.Ordinal);
     }
 
     /// <summary>
-    /// Verifies that calling <see cref="LdifLineParser.TryParseControl(ReadOnlySpan{char}, out string, out bool?, out string?, out byte[], out string?)"/>
+    /// Verifies that calling <see cref="LineParser.TryParseControl(ReadOnlySpan{char}, out string, out bool?, out string?, out byte[], out string?)"/>
     /// with valid data returns the expected results.
     /// </summary>
     /// <param name="line">The original line of text representing the control.</param>
@@ -230,7 +230,7 @@ public sealed class TryParseControlTests
     /// <param name="criticality">The expected criticality, or <see langword="null"/> if not specified.</param>
     /// <param name="stringValue">The expected text value, or <see langword="null"/> if the value is binary or not specified.</param>
     /// <param name="bytesValue">The expected decoded value, or <see langword="null"/> if the value is text or not specified.</param>
-    /// <param name="kind">The expected <see cref="LdifControlKind"/>, which is boxed because the type is not public.</param>
+    /// <param name="kind">The expected <see cref="ControlKind"/>, which is boxed because the type is not public.</param>
     [TestMethod]
     [DynamicData(nameof(ControlValidData))]
     public void TryParseControl_WithValidData_ReturnsExpectedResults(string line, string controlType, bool? criticality, string? stringValue, byte[]? bytesValue, object kind)
@@ -239,7 +239,7 @@ public sealed class TryParseControlTests
         var actual = TryParseControl(line, out var actualControlType, out var actualCriticality, out var actualStringValue, out var actualBytesValue, out var error);
 
         // Assert.
-        Assert.AreEqual((LdifControlKind)kind, actual);
+        Assert.AreEqual((ControlKind)kind, actual);
         Assert.IsNull(error);
         Assert.AreEqual(controlType, actualControlType, StringComparer.Ordinal);
         Assert.AreEqual(criticality, actualCriticality);

@@ -2,7 +2,7 @@ namespace LdifHelper.Syntax;
 
 using System.Runtime.CompilerServices;
 
-using static LdifHelper.Syntax.LdifValidator;
+using static LdifHelper.Syntax.Validator;
 
 /// <summary>
 /// Represents extension members for <see cref="Exception"/> types.
