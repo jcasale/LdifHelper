@@ -1,5 +1,7 @@
 namespace LdifHelper;
 
+using LdifHelper.Reading;
+
 public static partial class LdifSerializer
 {
     /// <summary>

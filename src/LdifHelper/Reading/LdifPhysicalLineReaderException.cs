@@ -1,4 +1,4 @@
-namespace LdifHelper;
+namespace LdifHelper.Reading;
 
 /// <summary>
 /// Represents the exception thrown when an error occurs with the LDIF physical line reader.

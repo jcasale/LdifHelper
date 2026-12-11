@@ -1,4 +1,4 @@
-namespace LdifHelper;
+namespace LdifHelper.Reading;
 
 /// <summary>
 /// Represents tests for the <see cref="LdifPhysicalLineReaderException"/> class.

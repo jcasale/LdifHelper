@@ -2,6 +2,8 @@ namespace LdifHelper;
 
 using Common.Stubs;
 
+using LdifHelper.Reading;
+
 /// <summary>
 /// Represents tests for the laziness, cancellation, partial result and failure behavior of
 /// <see cref="LdifSerializer.DeserializeAsyncEnumerable(TextReader, CancellationToken)"/>.
