@@ -1,37 +1,37 @@
-﻿namespace LdifHelper;
+namespace LdifHelper;
 
 /// <summary>
-/// Represents the current LDIF record type being processed by the reader.
+/// Represents the possible LDIF (LDAP Data Interchange Format) change record types.
 /// </summary>
-public enum ChangeType
+internal enum ChangeType
 {
     /// <summary>
-    /// Indicates no open record is currently being processed.
+    /// Represents the default, unused type.
     /// </summary>
-    None,
+    None = 0,
 
     /// <summary>
-    /// Indicates a change-add record is currently being processed.
+    /// Represents an LDIF change-add type.
     /// </summary>
     Add,
 
     /// <summary>
-    /// Indicates a change-delete record is currently being processed.
+    /// Represents an LDIF change-delete type.
     /// </summary>
     Delete,
 
     /// <summary>
-    /// Indicates a change-moddn record is currently being processed.
-    /// </summary>
-    ModDn,
-
-    /// <summary>
-    /// Indicates a change-moddn record is currently being processed.
+    /// Represents an LDIF change-modrdn type.
     /// </summary>
     ModRdn,
 
     /// <summary>
-    /// Indicates a change-modify record is currently being processed.
+    /// Represents an LDIF change-moddn type.
+    /// </summary>
+    ModDn,
+
+    /// <summary>
+    /// Represents an LDIF change-modify type.
     /// </summary>
     Modify
 }

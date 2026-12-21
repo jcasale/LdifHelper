@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".runsettings" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="exclusion.dic" />
+    <File Path="global.json" />
+    <File Path="testconfig.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/LdifHelper.Examples.Reading/LdifHelper.Examples.Reading.csproj" />
+    <Project Path="src/LdifHelper.Examples.Writing/LdifHelper.Examples.Writing.csproj" />
+    <Project Path="src/LdifHelper/LdifHelper.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <File Path="tests/.editorconfig" />
+    <Project Path="tests/Common/Common.csproj" />
+    <Project Path="tests/Common.Tests/Common.Tests.csproj" />
+    <Project Path="tests/LdifHelper.Tests/LdifHelper.Tests.csproj" />
+  </Folder>
+</Solution>
