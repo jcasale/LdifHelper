@@ -1,5 +1,7 @@
 namespace LdifHelper;
 
+using static Common.Utilities.LdifSerializerHelpers;
+
 /// <summary>
 /// Represents tests for the structure of an LDIF file read by
 /// <see cref="LdifSerializer.DeserializeAsyncEnumerable(TextReader, CancellationToken)"/>: line endings, the version line,
@@ -34,7 +36,7 @@ public class FileStructureTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(2, actual);
@@ -60,7 +62,7 @@ public class FileStructureTests
     public async Task DeserializeAsyncEnumerable_WithBlankLinesBetweenRecords_ReturnsExpectedResults(string content, int expectedCount)
     {
         // Arrange, Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(expectedCount, actual);
@@ -113,7 +115,7 @@ public class FileStructureTests
         var content = string.Join(newLine, "version: 1", "dn: cn=a", "cn: a", "description: abc", " def", string.Empty, "dn: cn=b", "cn: b", string.Empty, string.Empty);
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(2, actual);
@@ -149,7 +151,7 @@ public class FileStructureTests
             + "\n";
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(2, actual);
@@ -209,7 +211,7 @@ public class FileStructureTests
     public async Task DeserializeAsyncEnumerable_WithRootDse_ReturnsRecordWithEmptyDn(string content, Type expectedType)
     {
         // Arrange, Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -254,7 +256,7 @@ public class FileStructureTests
     public async Task DeserializeAsyncEnumerable_WithVersionLineInOtherCaseOrFill_ReturnsRecord(string content)
     {
         // Arrange, Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -279,7 +281,7 @@ public class FileStructureTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -301,7 +303,7 @@ public class FileStructureTests
     public async Task DeserializeAsyncEnumerable_WithVersionOnly_ReturnsNoRecords(string content)
     {
         // Arrange, Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.IsEmpty(actual);
@@ -330,20 +332,5 @@ public class FileStructureTests
         Assert.AreEqual(1, actual.StartLineNumber);
         Assert.AreEqual(1, actual.EndLineNumber);
         Assert.AreEqual("Line 1: The version-number value must be \"1\".", actual.Message, StringComparer.Ordinal);
-    }
-
-    /// <summary>
-    /// Deserializes the specified content.
-    /// </summary>
-    /// <param name="content">The LDIF content to deserialize.</param>
-    /// <returns>
-    /// A <see cref="Task{TResult}"/> representing the asynchronous operation.
-    /// The result contains the records read from the content.
-    /// </returns>
-    private async Task<List<LdifRecord>> DeserializeAsync(string content)
-    {
-        using var reader = new StringReader(content);
-
-        return await LdifSerializer.DeserializeAsyncEnumerable(reader, TestContext.CancellationToken).ToListAsync(TestContext.CancellationToken);
     }
 }

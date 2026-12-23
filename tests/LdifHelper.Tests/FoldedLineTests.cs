@@ -2,6 +2,9 @@ namespace LdifHelper;
 
 using System.Globalization;
 
+using static Common.Utilities.LdifSerializerHelpers;
+using static Common.Utilities.StringHelpers;
+
 /// <summary>
 /// Represents tests for folded lines in each field of each kind of record read by <see cref="LdifSerializer.DeserializeAsyncEnumerable(TextReader, CancellationToken)"/>.
 /// </summary>
@@ -31,7 +34,7 @@ public class FoldedLineTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -59,7 +62,7 @@ public class FoldedLineTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -86,7 +89,7 @@ public class FoldedLineTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -113,7 +116,7 @@ public class FoldedLineTests
     public async Task DeserializeAsyncEnumerable_WithFoldedDn_ReturnsUnfoldedDn(string content)
     {
         // Arrange, Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -140,7 +143,7 @@ public class FoldedLineTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -170,7 +173,7 @@ public class FoldedLineTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -202,7 +205,7 @@ public class FoldedLineTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -229,11 +232,10 @@ public class FoldedLineTests
         }
 
         lines.Add(string.Empty);
-        lines.Add(string.Empty);
         var expected = string.Concat(Enumerable.Range(0, 200).Select(static i => i.ToString(CultureInfo.InvariantCulture)));
 
         // Act.
-        var actual = await DeserializeAsync(string.Join('\n', lines));
+        var actual = await DeserializeAsync(MergeLines(NewLineKind.Unix, [.. lines]), TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -241,20 +243,5 @@ public class FoldedLineTests
         var record = Assert.IsInstanceOfType<AttrvalRecord>(actual[0]);
         Assert.IsTrue(record.Attributes[0].TryGetString(out var value));
         Assert.AreEqual(expected, value, StringComparer.Ordinal);
-    }
-
-    /// <summary>
-    /// Deserializes the specified content.
-    /// </summary>
-    /// <param name="content">The LDIF content to deserialize.</param>
-    /// <returns>
-    /// A <see cref="Task{TResult}"/> representing the asynchronous operation.
-    /// The result contains the records read from the content.
-    /// </returns>
-    private async Task<List<LdifRecord>> DeserializeAsync(string content)
-    {
-        using var reader = new StringReader(content);
-
-        return await LdifSerializer.DeserializeAsyncEnumerable(reader, TestContext.CancellationToken).ToListAsync(TestContext.CancellationToken);
     }
 }

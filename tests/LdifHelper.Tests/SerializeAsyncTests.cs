@@ -2,6 +2,7 @@ namespace LdifHelper;
 
 using System.Text;
 
+using static Common.Utilities.LdifSerializerHelpers;
 using static Common.Utilities.StringHelpers;
 
 /// <summary>
@@ -27,7 +28,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("description", ["lang-en", "x-note"], "Engineer", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -53,7 +54,7 @@ public class SerializeAsyncTests
 
         // Act, Assert.
         var e = await Assert.ThrowsExactlyAsync<ArgumentException>(
-            async () => await SerializeRecordAsync(record),
+            async () => await SerializeRecordAsync(record, NewLineKind.Windows, TestContext.CancellationToken),
             "Expected an attribute value containing a lone surrogate to throw an exception.");
         Assert.IsInstanceOfType<EncoderFallbackException>(e.InnerException);
     }
@@ -71,7 +72,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], "file:///tmp/photo.jpg", true)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -90,7 +91,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], [.. "Engineer"u8])]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -126,7 +127,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], source)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -145,7 +146,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], [])]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -173,7 +174,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -206,7 +207,7 @@ public class SerializeAsyncTests
             [new("objectClass", [], "top", false), new("cn", ["lang-en"], "Jane", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, newLineKind);
+        var actual = await SerializeRecordAsync(record, newLineKind, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -246,7 +247,7 @@ public class SerializeAsyncTests
             ]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, newLineKind);
+        var actual = await SerializeRecordAsync(record, newLineKind, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -268,7 +269,7 @@ public class SerializeAsyncTests
         var record = new ChangeDeleteRecord("cn=Jane Doe", [new("1.2.3.8", true, [])]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, newLineKind);
+        var actual = await SerializeRecordAsync(record, newLineKind, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -298,7 +299,7 @@ public class SerializeAsyncTests
         var record = new ChangeModDnRecord("cn=Jane Doe,ou=Sales", [], "cn=Jane Smith", true, "ou=Marketing");
 
         // Act.
-        var actual = await SerializeRecordAsync(record, newLineKind);
+        var actual = await SerializeRecordAsync(record, newLineKind, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -328,7 +329,7 @@ public class SerializeAsyncTests
         var record = new ChangeModDnRecord("cn=Jane Doe,ou=Sales", [], "cn=Jane Smith", true, string.Empty);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, newLineKind);
+        var actual = await SerializeRecordAsync(record, newLineKind, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -357,7 +358,7 @@ public class SerializeAsyncTests
         var record = new ChangeModDnRecord("cn=Jane Doe", [], "cn=Jos\u00e9", false, null);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, newLineKind);
+        var actual = await SerializeRecordAsync(record, newLineKind, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -400,7 +401,7 @@ public class SerializeAsyncTests
             ]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, newLineKind);
+        var actual = await SerializeRecordAsync(record, newLineKind, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -422,7 +423,7 @@ public class SerializeAsyncTests
         var record = new ChangeModifyRecord("cn=Jane Doe", [], []);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, newLineKind);
+        var actual = await SerializeRecordAsync(record, newLineKind, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -448,7 +449,7 @@ public class SerializeAsyncTests
 
         // Act, Assert.
         await Assert.ThrowsExactlyAsync<ArgumentException>(
-            async () => await SerializeRecordAsync(record),
+            async () => await SerializeRecordAsync(record, NewLineKind.Windows, TestContext.CancellationToken),
             "Expected an invalid control URL value to throw an exception.");
     }
 
@@ -465,7 +466,7 @@ public class SerializeAsyncTests
 
         // Act, Assert.
         var e = await Assert.ThrowsExactlyAsync<ArgumentException>(
-            async () => await SerializeRecordAsync(record),
+            async () => await SerializeRecordAsync(record, NewLineKind.Windows, TestContext.CancellationToken),
             "Expected a DN containing a lone surrogate to throw an exception.");
 
         Assert.IsInstanceOfType<EncoderFallbackException>(e.InnerException);
@@ -484,7 +485,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], string.Empty, false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -503,7 +504,7 @@ public class SerializeAsyncTests
             [new("1.2.3.4", true, [])],
             [new("jpegPhoto", [], []), new("description", [], string.Empty, false)]);
 
-        var content = await SerializeRecordAsync(record);
+        var content = await SerializeRecordAsync(record, NewLineKind.Windows, TestContext.CancellationToken);
         using var reader = new StringReader(content);
 
         // Act.
@@ -550,7 +551,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord(string.Empty, [new("objectClass", [], "top", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -572,7 +573,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, newLineKind);
+        var actual = await SerializeRecordAsync(record, newLineKind, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -591,7 +592,7 @@ public class SerializeAsyncTests
 
         // Act, Assert.
         var e = await Assert.ThrowsExactlyAsync<ArgumentException>(
-            async () => await SerializeRecordAsync(record),
+            async () => await SerializeRecordAsync(record, NewLineKind.Windows, TestContext.CancellationToken),
             "Expected a new RDN containing a lone surrogate to throw an exception.");
 
         Assert.IsInstanceOfType<EncoderFallbackException>(e.InnerException);
@@ -609,7 +610,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jos\u00e9", [new("objectClass", [], "top", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -628,7 +629,7 @@ public class SerializeAsyncTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], "file:///C:/Users/Jos\u00e9/photo.jpg", true)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record, NewLineKind.Unix);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -654,25 +655,7 @@ public class SerializeAsyncTests
 
         // Act, Assert.
         await Assert.ThrowsExactlyAsync<ArgumentException>(
-            async () => await SerializeRecordAsync(record),
+            async () => await SerializeRecordAsync(record, NewLineKind.Windows, TestContext.CancellationToken),
             "Expected a URL value that cannot be written safely to throw an exception.");
-    }
-
-    /// <summary>
-    /// Serializes a record without the version header.
-    /// </summary>
-    /// <param name="record">The record to serialize.</param>
-    /// <param name="newLineKind">The kind of line terminator to write.</param>
-    /// <returns>
-    /// A <see cref="Task{TResult}"/> representing the asynchronous operation.
-    /// The result contains a string representing the serialized content.
-    /// </returns>
-    private async Task<string> SerializeRecordAsync(LdifRecord record, NewLineKind newLineKind = NewLineKind.Windows)
-    {
-        await using var writer = new StringWriter();
-
-        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, NewLineKind = newLineKind }, TestContext.CancellationToken);
-
-        return writer.ToString();
     }
 }

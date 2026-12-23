@@ -1,5 +1,8 @@
 namespace LdifHelper;
 
+using static Common.Utilities.LdifSerializerHelpers;
+using static Common.Utilities.StringHelpers;
+
 /// <summary>
 /// Represents tests for how <see cref="LdifSerializer.SerializeAsync(TextWriter, LdifRecord, LdifWriterOptions, CancellationToken)"/>
 /// writes combinations of record kinds, controls and mod-spec values.
@@ -20,11 +23,11 @@ public class SerializeAsyncRecordKindTests
     public async Task SerializeAsync_WithChangeAddRecordAndMultipleControls_WritesControlsInOrder()
     {
         // Arrange.
-        var expected = Lines("dn: cn=a", "control: 1.2.3 true", "control: 1.2.4 false: value", "control: 1.2.5", "changetype: add", "cn: a");
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=a", "control: 1.2.3 true", "control: 1.2.4 false: value", "control: 1.2.5", "changetype: add", "cn: a", string.Empty);
         var record = new ChangeAddRecord("cn=a", [new("1.2.3", true), new("1.2.4", false, "value", false), new("1.2.5", null)], [new("cn", [], "a", false)]);
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -38,11 +41,11 @@ public class SerializeAsyncRecordKindTests
     public async Task SerializeAsync_WithChangeModDnRecordAndDeleteOldRdnOfFalseAndNewSuperior_ReturnsExpectedResults()
     {
         // Arrange.
-        var expected = Lines("dn: cn=a,ou=old", "changetype: moddn", "newrdn: cn=b", "deleteoldrdn: 0", "newsuperior: ou=new");
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=a,ou=old", "changetype: moddn", "newrdn: cn=b", "deleteoldrdn: 0", "newsuperior: ou=new", string.Empty);
         var record = new ChangeModDnRecord("cn=a,ou=old", [], "cn=b", false, "ou=new");
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -56,11 +59,11 @@ public class SerializeAsyncRecordKindTests
     public async Task SerializeAsync_WithChangeModifyRecordAndMultipleControls_WritesControlsInOrder()
     {
         // Arrange.
-        var expected = Lines("dn: cn=a", "control: 1.2.3 true", "control: 1.2.4", "changetype: modify", "delete: mail", "-");
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=a", "control: 1.2.3 true", "control: 1.2.4", "changetype: modify", "delete: mail", "-", string.Empty);
         var record = new ChangeModifyRecord("cn=a", [new("1.2.3", true), new("1.2.4", null)], [new ModSpecDeleteEntry("mail", [], [])]);
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -89,7 +92,7 @@ public class SerializeAsyncRecordKindTests
         };
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.StartsWith("dn: cn=a\ncontrol: 1.2.3:: AQID\nchangetype: ", actual, StringComparison.Ordinal);
@@ -111,11 +114,29 @@ public class SerializeAsyncRecordKindTests
     public async Task SerializeAsync_WithControlTextValueThatIsNotSafe_WritesBase64EncodedValue(string value, string expectedBase64)
     {
         // Arrange.
-        var expected = Lines("dn: cn=a", $"control: 1.2.3 true:: {expectedBase64}", "changetype: delete");
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=a", $"control: 1.2.3 true:: {expectedBase64}", "changetype: delete", string.Empty);
         var record = new ChangeDeleteRecord("cn=a", [new("1.2.3", true, value, false)]);
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
+
+        // Assert.
+        Assert.AreEqual(expected, actual, StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// Verifies that serializing a mod-spec with attributes that have different options writes each attribute with its options.
+    /// </summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [TestMethod]
+    public async Task SerializeAsync_WithModSpecAndAttributesWithDifferentOptions_WritesEachAttributeWithItsOptions()
+    {
+        // Arrange.
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=a", "changetype: modify", "add: givenName", "givenName;lang-en: Sonia", "givenName;lang-en-in: Soniya", "-", string.Empty);
+        var record = new ChangeModifyRecord("cn=a", [], [new ModSpecAddEntry("givenName", [], [new("givenName", ["lang-en"], "Sonia", false), new("givenName", ["lang-en-in"], "Soniya", false)])]);
+
+        // Act.
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -129,8 +150,8 @@ public class SerializeAsyncRecordKindTests
     public async Task SerializeAsync_WithModSpecAndLongValue_FoldsValueAndKeepsSeparatorOnItsOwnLine()
     {
         // Arrange.
-        var expected = string.Join(
-            '\n',
+        var expected = MergeLines(
+            NewLineKind.Unix,
             "dn: cn=a",
             "changetype: modify",
             "add: description",
@@ -138,7 +159,6 @@ public class SerializeAsyncRecordKindTests
             $" {new string('x', 19)}",
             $" {new string('x', 4)}",
             "-",
-            string.Empty,
             string.Empty);
         var record = new ChangeModifyRecord("cn=a", [], [new ModSpecAddEntry("description", [], [new("description", [], new('x', 30), false)])]);
 
@@ -163,7 +183,7 @@ public class SerializeAsyncRecordKindTests
     public async Task SerializeAsync_WithModSpecBinaryAndUrlValues_WritesEachValueInItsForm(string modSpecType)
     {
         // Arrange.
-        var expected = Lines("dn: cn=a", "changetype: modify", $"{modSpecType}: jpegPhoto;binary", "jpegPhoto;binary:: AQID", "jpegPhoto;binary:< file:///tmp/photo.jpg", "-");
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=a", "changetype: modify", $"{modSpecType}: jpegPhoto;binary", "jpegPhoto;binary:: AQID", "jpegPhoto;binary:< file:///tmp/photo.jpg", "-", string.Empty);
         AttrvalSpec[] attributes = [new("jpegPhoto", ["binary"], [1, 2, 3]), new("jpegPhoto", ["binary"], "file:///tmp/photo.jpg", true)];
         ModSpec modSpec = modSpecType switch
         {
@@ -173,7 +193,7 @@ public class SerializeAsyncRecordKindTests
         };
 
         // Act.
-        var actual = await SerializeAsync(new ChangeModifyRecord("cn=a", [], [modSpec]));
+        var actual = await SerializeRecordAsync(new ChangeModifyRecord("cn=a", [], [modSpec]), NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -187,37 +207,13 @@ public class SerializeAsyncRecordKindTests
     public async Task SerializeAsync_WithReplaceModSpecWithoutAttributes_WritesReplaceLineAndSeparator()
     {
         // Arrange.
-        var expected = Lines("dn: cn=a", "changetype: modify", "replace: description", "-");
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=a", "changetype: modify", "replace: description", "-", string.Empty);
         var record = new ChangeModifyRecord("cn=a", [], [new ModSpecReplaceEntry("description", [], [])]);
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
-    }
-
-    /// <summary>
-    /// Joins lines with a newline and ends the record with an empty line.
-    /// </summary>
-    /// <param name="lines">The lines of the record.</param>
-    /// <returns>The text of the record.</returns>
-    private static string Lines(params string[] lines) => string.Join('\n', [.. lines, string.Empty, string.Empty]);
-
-    /// <summary>
-    /// Serializes a record without the version header using a Unix line terminator.
-    /// </summary>
-    /// <param name="record">The record to serialize.</param>
-    /// <returns>
-    /// A <see cref="Task{TResult}"/> representing the asynchronous operation.
-    /// The result contains a string representing the serialized content.
-    /// </returns>
-    private async Task<string> SerializeAsync(LdifRecord record)
-    {
-        await using var writer = new StringWriter();
-
-        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
-
-        return writer.ToString();
     }
 }

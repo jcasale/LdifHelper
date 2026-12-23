@@ -2,6 +2,9 @@ namespace LdifHelper;
 
 using System.Text;
 
+using static Common.Utilities.LdifSerializerHelpers;
+using static Common.Utilities.StringHelpers;
+
 /// <summary>
 /// Represents tests for the plain text and Base64 value encoding boundaries of the <see cref="LdifSerializer.SerializeAsync(TextWriter, LdifRecord, LdifWriterOptions, CancellationToken)"/> method.
 /// </summary>
@@ -59,11 +62,11 @@ public class SerializeAsyncValueEncodingTests
         var expectedValue = isBase64
             ? $":: {Convert.ToBase64String(Encoding.UTF8.GetBytes(value))}"
             : $": {value}";
-        var expected = string.Join('\n', "dn: cn=Jane Doe", $"description{expectedValue}", string.Empty, string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", $"description{expectedValue}", string.Empty);
         var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -97,11 +100,11 @@ public class SerializeAsyncValueEncodingTests
         var expectedValue = isBase64
             ? $":: {Convert.ToBase64String(Encoding.UTF8.GetBytes(distinguishedName))}"
             : $": {distinguishedName}";
-        var expected = string.Join('\n', $"dn{expectedValue}", "description: value", string.Empty, string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, $"dn{expectedValue}", "description: value", string.Empty);
         var record = new AttrvalRecord(distinguishedName, [new("description", [], "value", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -116,11 +119,11 @@ public class SerializeAsyncValueEncodingTests
     public async Task SerializeAsync_WithEmptyDistinguishedName_ReturnsBareColon()
     {
         // Arrange.
-        var expected = string.Join('\n', "dn:", "description: value", string.Empty, string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn:", "description: value", string.Empty);
         var record = new AttrvalRecord(string.Empty, [new("description", [], "value", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -135,30 +138,13 @@ public class SerializeAsyncValueEncodingTests
     {
         // Arrange.
         var url = $"file:///{new string('a', 92)}";
-        var expected = string.Join('\n', "dn: cn=Jane Doe", $"jpegPhoto:< {url[..64]}", $" {url[64..]}", string.Empty, string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", $"jpegPhoto:< {url[..64]}", $" {url[64..]}", string.Empty);
         var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], url, true)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
-    }
-
-    /// <summary>
-    /// Serializes a record without the version header.
-    /// </summary>
-    /// <param name="record">The record to serialize.</param>
-    /// <returns>
-    /// A <see cref="Task{TResult}"/> representing the asynchronous operation.
-    /// The result contains a string representing the serialized content.
-    /// </returns>
-    private async Task<string> SerializeRecordAsync(LdifRecord record)
-    {
-        await using var writer = new StringWriter();
-
-        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
-
-        return writer.ToString();
     }
 }

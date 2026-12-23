@@ -1,5 +1,6 @@
 namespace LdifHelper;
 
+using static Common.Utilities.AsyncEnumerableHelpers;
 using static Common.Utilities.StringHelpers;
 
 /// <summary>
@@ -177,21 +178,6 @@ public class SerializeAsyncEnumerableTests
         await Assert.ThrowsExactlyAsync<ArgumentNullException>(
             async () => await LdifSerializer.SerializeAsyncEnumerable(null!, ToAsyncEnumerable(), TestContext.CancellationToken),
             "Expected a null writer to throw an exception.");
-
-    /// <summary>
-    /// Creates an asynchronous sequence of the specified records.
-    /// </summary>
-    /// <param name="records">The records to return.</param>
-    /// <returns>An asynchronous sequence of the records.</returns>
-    private static async IAsyncEnumerable<LdifRecord> ToAsyncEnumerable(params LdifRecord[] records)
-    {
-        foreach (var record in records)
-        {
-            await Task.Yield();
-
-            yield return record;
-        }
-    }
 
     /// <summary>
     /// Creates an asynchronous sequence of a single record that reports when it is enumerated.
