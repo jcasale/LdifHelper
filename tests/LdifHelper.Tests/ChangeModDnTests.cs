@@ -2,6 +2,8 @@ namespace LdifHelper;
 
 using Common.Utilities;
 
+using static Common.Utilities.StringHelpers;
+
 /// <summary>
 /// Represents tests for the <see cref="ChangeModDnRecord"/> class.
 /// </summary>
@@ -74,11 +76,10 @@ public class ChangeModDnTests
             "newrdn: cn=Mary Doe",
             "deleteoldrdn: 1",
             "newsuperior: ou=Marketing,dc=domain,dc=com",
-            string.Empty,
             string.Empty
         ]);
 
-        using var reader = new StringReader(string.Join('\n', lines));
+        using var reader = new StringReader(MergeLines(NewLineKind.Unix, [.. lines]));
 
         // Act.
         var actual = await LdifSerializer.DeserializeAsyncEnumerable(reader, TestContext.CancellationToken).ToListAsync(TestContext.CancellationToken);

@@ -2,6 +2,8 @@ namespace LdifHelper;
 
 using Common.Utilities;
 
+using static Common.Utilities.StringHelpers;
+
 /// <summary>
 /// Represents tests for the <see cref="ChangeModifyRecord"/> class.
 /// </summary>
@@ -1158,13 +1160,12 @@ public class ChangeModifyTests
     public async Task DeserializeAsyncEnumerable_WithModSpecAndNoValues_ReturnsExpectedResults(string modSpecType, Type expectedType)
     {
         // Arrange.
-        var content = string.Join(
-            '\n',
+        var content = MergeLines(
+            NewLineKind.Unix,
             "dn: cn=Jane Doe,ou=Sales,dc=domain,dc=com",
             "changetype: modify",
             $"{modSpecType}: description",
             "-",
-            string.Empty,
             string.Empty);
 
         using var reader = new StringReader(content);
@@ -2044,8 +2045,8 @@ public class ChangeModifyTests
     public async Task DeserializeAsyncEnumerable_WithTwoModSpecs_ReturnsExpectedResults(string firstKind, string secondKind, Type firstType, Type secondType)
     {
         // Arrange.
-        var content = string.Join(
-            '\n',
+        var content = MergeLines(
+            NewLineKind.Unix,
             "dn: cn=Jane Doe,ou=Sales,dc=domain,dc=com",
             "changetype: modify",
             $"{firstKind}: telephoneNumber",
@@ -2054,7 +2055,6 @@ public class ChangeModifyTests
             $"{secondKind}: mobile",
             "mobile: +1 555 8888",
             "-",
-            string.Empty,
             string.Empty);
 
         using var reader = new StringReader(content);

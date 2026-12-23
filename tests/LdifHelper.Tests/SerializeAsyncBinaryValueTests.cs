@@ -1,5 +1,7 @@
 namespace LdifHelper;
 
+using static Common.Utilities.StringHelpers;
+
 /// <summary>
 /// Represents tests for the binary value paths of the <see cref="LdifSerializer.SerializeAsync(TextWriter, LdifRecord, LdifWriterOptions, CancellationToken)"/> method.
 /// </summary>
@@ -47,7 +49,7 @@ public class SerializeAsyncBinaryValueTests
         }
 
         // Base64 output exceeds the 256 character stack buffer once the value is longer than 192 bytes.
-        var expected = string.Join('\n', "dn: cn=Jane Doe", $"jpegPhoto:: {Convert.ToBase64String(value)}", string.Empty, string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", $"jpegPhoto:: {Convert.ToBase64String(value)}", string.Empty);
         var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], value)]);
 
         // Act.
@@ -76,7 +78,7 @@ public class SerializeAsyncBinaryValueTests
             value[i] = (byte)(i * 11);
         }
 
-        var expected = string.Join('\n', "dn: cn=Jane Doe", $"control: 1.2.3.4 true:: {Convert.ToBase64String(value)}", "changetype: delete", string.Empty, string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", $"control: 1.2.3.4 true:: {Convert.ToBase64String(value)}", "changetype: delete", string.Empty);
         var record = new ChangeDeleteRecord("cn=Jane Doe", [new("1.2.3.4", true, value)]);
 
         // Act.
@@ -96,7 +98,7 @@ public class SerializeAsyncBinaryValueTests
     {
         // Arrange.
         byte[] value = [.. Enumerable.Range(0, 256).Select(static i => (byte)i)];
-        var expected = string.Join('\n', "dn: cn=Jane Doe", $"jpegPhoto:: {Convert.ToBase64String(value)}", string.Empty, string.Empty);
+        var expected = MergeLines(NewLineKind.Unix, "dn: cn=Jane Doe", $"jpegPhoto:: {Convert.ToBase64String(value)}", string.Empty);
         var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], value)]);
 
         // Act.

@@ -2,6 +2,8 @@ namespace LdifHelper;
 
 using System.Globalization;
 
+using static Common.Utilities.StringHelpers;
+
 /// <summary>
 /// Represents tests for folded lines in each field of each kind of record read by <see cref="LdifSerializer.DeserializeAsyncEnumerable(TextReader, CancellationToken)"/>.
 /// </summary>
@@ -229,11 +231,10 @@ public class FoldedLineTests
         }
 
         lines.Add(string.Empty);
-        lines.Add(string.Empty);
         var expected = string.Concat(Enumerable.Range(0, 200).Select(static i => i.ToString(CultureInfo.InvariantCulture)));
 
         // Act.
-        var actual = await DeserializeAsync(string.Join('\n', lines));
+        var actual = await DeserializeAsync(MergeLines(NewLineKind.Unix, [.. lines]));
 
         // Assert.
         Assert.HasCount(1, actual);

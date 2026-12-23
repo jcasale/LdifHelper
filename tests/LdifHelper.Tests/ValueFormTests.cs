@@ -1,5 +1,7 @@
 namespace LdifHelper;
 
+using static Common.Utilities.StringHelpers;
+
 /// <summary>
 /// Represents tests for the URL and Base64 value forms in each kind of record read by <see cref="LdifSerializer.DeserializeAsyncEnumerable(TextReader, CancellationToken)"/>.
 /// </summary>
@@ -187,15 +189,14 @@ public class ValueFormTests
     public async Task DeserializeAsyncEnumerable_WithModSpecAndBase64ValueAndUrlValue_ReturnsExpectedResults(string modSpecType, Type expectedType)
     {
         // Arrange.
-        var content = string.Join(
-            '\n',
+        var content = MergeLines(
+            NewLineKind.Unix,
             "dn: cn=a",
             "changetype: modify",
             $"{modSpecType}: jpegPhoto;binary",
             "jpegPhoto;binary:: AQID",
             "jpegPhoto;binary:< file:///tmp/photo.jpg",
             "-",
-            string.Empty,
             string.Empty);
 
         // Act.
