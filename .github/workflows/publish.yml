@@ -68,7 +68,23 @@ jobs:
 
       - name: Publish GitHub release
         if: github.ref_type == 'tag'
-        run: gh.exe release create $env:GIT_REF_NAME --verify-tag --title $env:GIT_REF_NAME '${{ steps.nuget-packages.outputs.nupkg }}' '${{ steps.nuget-packages.outputs.snupkg }}'
+        run: |
+          $parameters = @(
+            $env:GIT_REF_NAME
+            '${{ steps.nuget-packages.outputs.nupkg }}'
+            '${{ steps.nuget-packages.outputs.snupkg }}'
+            '--verify-tag'
+            '--title',
+            $env:GIT_REF_NAME
+          )
+
+          # Exclude build metadata before checking for the prerelease separator.
+          if ($env:GIT_REF_NAME.Split('+')[0].Contains('-'))
+          {
+            $parameters += '--prerelease'
+          }
+
+          gh.exe release create @parameters
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GIT_REF_NAME: ${{ github.ref_name }}
