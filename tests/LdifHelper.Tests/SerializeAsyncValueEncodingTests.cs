@@ -2,6 +2,7 @@ namespace LdifHelper;
 
 using System.Text;
 
+using static Common.Utilities.LdifSerializerHelpers;
 using static Common.Utilities.StringHelpers;
 
 /// <summary>
@@ -65,7 +66,7 @@ public class SerializeAsyncValueEncodingTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("description", [], value, false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -103,7 +104,7 @@ public class SerializeAsyncValueEncodingTests
         var record = new AttrvalRecord(distinguishedName, [new("description", [], "value", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -122,7 +123,7 @@ public class SerializeAsyncValueEncodingTests
         var record = new AttrvalRecord(string.Empty, [new("description", [], "value", false)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -141,26 +142,9 @@ public class SerializeAsyncValueEncodingTests
         var record = new AttrvalRecord("cn=Jane Doe", [new("jpegPhoto", [], url, true)]);
 
         // Act.
-        var actual = await SerializeRecordAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
-    }
-
-    /// <summary>
-    /// Serializes a record without the version header.
-    /// </summary>
-    /// <param name="record">The record to serialize.</param>
-    /// <returns>
-    /// A <see cref="Task{TResult}"/> representing the asynchronous operation.
-    /// The result contains a string representing the serialized content.
-    /// </returns>
-    private async Task<string> SerializeRecordAsync(LdifRecord record)
-    {
-        await using var writer = new StringWriter();
-
-        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
-
-        return writer.ToString();
     }
 }

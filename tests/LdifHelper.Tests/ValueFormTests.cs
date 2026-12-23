@@ -1,5 +1,6 @@
 namespace LdifHelper;
 
+using static Common.Utilities.LdifSerializerHelpers;
 using static Common.Utilities.StringHelpers;
 
 /// <summary>
@@ -30,7 +31,7 @@ public class ValueFormTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -65,7 +66,7 @@ public class ValueFormTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -100,7 +101,7 @@ public class ValueFormTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -133,7 +134,7 @@ public class ValueFormTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -167,7 +168,7 @@ public class ValueFormTests
             """;
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -200,7 +201,7 @@ public class ValueFormTests
             string.Empty);
 
         // Act.
-        var actual = await DeserializeAsync(content);
+        var actual = await DeserializeAsync(content, TestContext.CancellationToken);
 
         // Assert.
         Assert.HasCount(1, actual);
@@ -224,20 +225,5 @@ public class ValueFormTests
         Assert.IsTrue(m0A1.IsUrl);
         Assert.IsTrue(m0A1.TryGetString(out var value));
         Assert.AreEqual("file:///tmp/photo.jpg", value, StringComparer.Ordinal);
-    }
-
-    /// <summary>
-    /// Deserializes the specified content.
-    /// </summary>
-    /// <param name="content">The LDIF content to deserialize.</param>
-    /// <returns>
-    /// A <see cref="Task{TResult}"/> representing the asynchronous operation.
-    /// The result contains the records read from the content.
-    /// </returns>
-    private async Task<List<LdifRecord>> DeserializeAsync(string content)
-    {
-        using var reader = new StringReader(content);
-
-        return await LdifSerializer.DeserializeAsyncEnumerable(reader, TestContext.CancellationToken).ToListAsync(TestContext.CancellationToken);
     }
 }

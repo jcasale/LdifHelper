@@ -1,5 +1,6 @@
 namespace LdifHelper;
 
+using static Common.Utilities.LdifSerializerHelpers;
 using static Common.Utilities.StringHelpers;
 
 /// <summary>
@@ -26,7 +27,7 @@ public class SerializeAsyncRecordKindTests
         var record = new ChangeAddRecord("cn=a", [new("1.2.3", true), new("1.2.4", false, "value", false), new("1.2.5", null)], [new("cn", [], "a", false)]);
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -44,7 +45,7 @@ public class SerializeAsyncRecordKindTests
         var record = new ChangeModDnRecord("cn=a,ou=old", [], "cn=b", false, "ou=new");
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -62,7 +63,7 @@ public class SerializeAsyncRecordKindTests
         var record = new ChangeModifyRecord("cn=a", [new("1.2.3", true), new("1.2.4", null)], [new ModSpecDeleteEntry("mail", [], [])]);
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -91,7 +92,7 @@ public class SerializeAsyncRecordKindTests
         };
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.StartsWith("dn: cn=a\ncontrol: 1.2.3:: AQID\nchangetype: ", actual, StringComparison.Ordinal);
@@ -117,7 +118,7 @@ public class SerializeAsyncRecordKindTests
         var record = new ChangeDeleteRecord("cn=a", [new("1.2.3", true, value, false)]);
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -135,7 +136,7 @@ public class SerializeAsyncRecordKindTests
         var record = new ChangeModifyRecord("cn=a", [], [new ModSpecAddEntry("givenName", [], [new("givenName", ["lang-en"], "Sonia", false), new("givenName", ["lang-en-in"], "Soniya", false)])]);
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -192,7 +193,7 @@ public class SerializeAsyncRecordKindTests
         };
 
         // Act.
-        var actual = await SerializeAsync(new ChangeModifyRecord("cn=a", [], [modSpec]));
+        var actual = await SerializeRecordAsync(new ChangeModifyRecord("cn=a", [], [modSpec]), NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
@@ -210,26 +211,9 @@ public class SerializeAsyncRecordKindTests
         var record = new ChangeModifyRecord("cn=a", [], [new ModSpecReplaceEntry("description", [], [])]);
 
         // Act.
-        var actual = await SerializeAsync(record);
+        var actual = await SerializeRecordAsync(record, NewLineKind.Unix, TestContext.CancellationToken);
 
         // Assert.
         Assert.AreEqual(expected, actual, StringComparer.Ordinal);
-    }
-
-    /// <summary>
-    /// Serializes a record without the version header using a Unix line terminator.
-    /// </summary>
-    /// <param name="record">The record to serialize.</param>
-    /// <returns>
-    /// A <see cref="Task{TResult}"/> representing the asynchronous operation.
-    /// The result contains a string representing the serialized content.
-    /// </returns>
-    private async Task<string> SerializeAsync(LdifRecord record)
-    {
-        await using var writer = new StringWriter();
-
-        await LdifSerializer.SerializeAsync(writer, record, new() { IncludeHeader = false, NewLineKind = NewLineKind.Unix }, TestContext.CancellationToken);
-
-        return writer.ToString();
     }
 }

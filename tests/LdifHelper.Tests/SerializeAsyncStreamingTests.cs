@@ -2,6 +2,7 @@ namespace LdifHelper;
 
 using System.Text;
 
+using static Common.Utilities.AsyncEnumerableHelpers;
 using static Common.Utilities.StringHelpers;
 
 /// <summary>
@@ -373,21 +374,6 @@ public class SerializeAsyncStreamingTests
         yield return CreateRecord(FirstDn);
 
         throw new InvalidOperationException("The source failed.");
-    }
-
-    /// <summary>
-    /// Creates an asynchronous sequence of the specified records.
-    /// </summary>
-    /// <param name="records">The records to return.</param>
-    /// <returns>An asynchronous sequence of the records.</returns>
-    private static async IAsyncEnumerable<LdifRecord> ToAsyncEnumerable(params LdifRecord[] records)
-    {
-        foreach (var record in records)
-        {
-            await Task.Yield();
-
-            yield return record;
-        }
     }
 
     /// <summary>
