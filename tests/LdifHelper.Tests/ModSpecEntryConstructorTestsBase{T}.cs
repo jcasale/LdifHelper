@@ -29,47 +29,119 @@ public abstract class ModSpecEntryConstructorTestsBase<T>
         "Expected a second attribute with a different attribute name than the mod-spec to throw an exception.");
 
     /// <summary>
-    /// Verifies that calling the constructor with an attribute that has different options throws an exception.
+    /// Verifies that calling the constructor with an attribute that has different options returns the expected results.
     /// </summary>
     [TestMethod]
-    public void Ctor_WithAttributeAndDifferentOptions_ShouldThrow() => Assert.ThrowsExactly<ArgumentException>(
-        () => Create("description", ["lang-en"], [new("description", ["lang-fr"], "Ingenieur", false)]),
-        "Expected an attribute with different options than the mod-spec to throw an exception.");
+    public void Ctor_WithAttributeAndDifferentOptions_ReturnsExpectedResults()
+    {
+        // Arrange.
+        const string name = "description";
+        const string option = "lang-en";
+        var attribute = new AttrvalSpec(name, ["lang-fr"], "Ingenieur", false);
+
+        // Act.
+        var actual = Create(name, [option], [attribute]);
+
+        // Assert.
+        Assert.AreEqual(name, actual.Name, StringComparer.Ordinal);
+        Assert.HasCount(1, actual.Options);
+        Assert.AreEqual(option, actual.Options[0], StringComparer.Ordinal);
+        Assert.HasCount(1, actual.Attributes);
+        Assert.AreSame(attribute, actual.Attributes[0]);
+    }
 
     /// <summary>
-    /// Verifies that calling the constructor with an attribute that has different options in the second position throws an exception.
+    /// Verifies that calling the constructor with an attribute that has different options in the second position returns the expected results.
     /// </summary>
     [TestMethod]
-    public void Ctor_WithAttributeAndDifferentOptionsInSecondPosition_ShouldThrow() => Assert.ThrowsExactly<ArgumentException>(
-        () => Create(
-            "description",
-            ["lang-en"],
-            [new("description", ["lang-en"], "Engineer", false), new("description", ["lang-fr"], "Ingenieur", false)]),
-        "Expected a second attribute with different options than the mod-spec to throw an exception.");
+    public void Ctor_WithAttributeAndDifferentOptionsInSecondPosition_ReturnsExpectedResults()
+    {
+        // Arrange.
+        const string name = "description";
+        const string option = "lang-en";
+        var a0 = new AttrvalSpec(name, [option], "Engineer", false);
+        var a1 = new AttrvalSpec(name, ["lang-fr"], "Ingenieur", false);
+
+        // Act.
+        var actual = Create(name, [option], [a0, a1]);
+
+        // Assert.
+        Assert.AreEqual(name, actual.Name, StringComparer.Ordinal);
+        Assert.HasCount(1, actual.Options);
+        Assert.AreEqual(option, actual.Options[0], StringComparer.Ordinal);
+        Assert.HasCount(2, actual.Attributes);
+        Assert.AreSame(a0, actual.Attributes[0]);
+        Assert.AreSame(a1, actual.Attributes[1]);
+    }
 
     /// <summary>
-    /// Verifies that calling the constructor with an attribute that has a subset of the options throws an exception.
+    /// Verifies that calling the constructor with an attribute that has a subset of the options returns the expected results.
     /// </summary>
     [TestMethod]
-    public void Ctor_WithAttributeAndOptionsThatAreSubset_ShouldThrow() => Assert.ThrowsExactly<ArgumentException>(
-        () => Create("description", ["lang-en", "binary"], [new("description", ["lang-en"], "Engineer", false)]),
-        "Expected an attribute with a subset of the mod-spec options to throw an exception.");
+    public void Ctor_WithAttributeAndOptionsThatAreSubset_ReturnsExpectedResults()
+    {
+        // Arrange.
+        const string name = "description";
+        const string option0 = "lang-en";
+        const string option1 = "binary";
+        var attribute = new AttrvalSpec(name, [option0], "Engineer", false);
+
+        // Act.
+        var actual = Create(name, [option0, option1], [attribute]);
+
+        // Assert.
+        Assert.AreEqual(name, actual.Name, StringComparer.Ordinal);
+        Assert.HasCount(2, actual.Options);
+        Assert.AreEqual(option0, actual.Options[0], StringComparer.Ordinal);
+        Assert.AreEqual(option1, actual.Options[1], StringComparer.Ordinal);
+        Assert.HasCount(1, actual.Attributes);
+        Assert.AreSame(attribute, actual.Attributes[0]);
+    }
 
     /// <summary>
-    /// Verifies that calling the constructor with an attribute that has a superset of the options throws an exception.
+    /// Verifies that calling the constructor with an attribute that has a superset of the options returns the expected results.
     /// </summary>
     [TestMethod]
-    public void Ctor_WithAttributeAndOptionsThatAreSuperset_ShouldThrow() => Assert.ThrowsExactly<ArgumentException>(
-        () => Create("description", ["lang-en"], [new("description", ["lang-en", "binary"], "Engineer", false)]),
-        "Expected an attribute with a superset of the mod-spec options to throw an exception.");
+    public void Ctor_WithAttributeAndOptionsThatAreSuperset_ReturnsExpectedResults()
+    {
+        // Arrange.
+        const string name = "description";
+        const string option = "lang-en";
+        var attribute = new AttrvalSpec(name, [option, "binary"], "Engineer", false);
+
+        // Act.
+        var actual = Create(name, [option], [attribute]);
+
+        // Assert.
+        Assert.AreEqual(name, actual.Name, StringComparer.Ordinal);
+        Assert.HasCount(1, actual.Options);
+        Assert.AreEqual(option, actual.Options[0], StringComparer.Ordinal);
+        Assert.HasCount(1, actual.Attributes);
+        Assert.AreSame(attribute, actual.Attributes[0]);
+    }
 
     /// <summary>
-    /// Verifies that calling the constructor with an attribute that has options with a different duplicate count throws an exception.
+    /// Verifies that calling the constructor with an attribute that has options with a different duplicate count returns the expected results.
     /// </summary>
     [TestMethod]
-    public void Ctor_WithAttributeAndOptionsWithDifferentDuplicateCount_ShouldThrow() => Assert.ThrowsExactly<ArgumentException>(
-        () => Create("description", ["lang-en", "lang-en"], [new("description", ["lang-en"], "Engineer", false)]),
-        "Expected an attribute with a different number of duplicate options than the mod-spec to throw an exception.");
+    public void Ctor_WithAttributeAndOptionsWithDifferentDuplicateCount_ReturnsExpectedResults()
+    {
+        // Arrange.
+        const string name = "description";
+        const string option = "lang-en";
+        var attribute = new AttrvalSpec(name, [option], "Engineer", false);
+
+        // Act.
+        var actual = Create(name, [option, option], [attribute]);
+
+        // Assert.
+        Assert.AreEqual(name, actual.Name, StringComparer.Ordinal);
+        Assert.HasCount(2, actual.Options);
+        Assert.AreEqual(option, actual.Options[0], StringComparer.Ordinal);
+        Assert.AreEqual(option, actual.Options[1], StringComparer.Ordinal);
+        Assert.HasCount(1, actual.Attributes);
+        Assert.AreSame(attribute, actual.Attributes[0]);
+    }
 
     /// <summary>
     /// Verifies that calling the constructor with an attribute that has the same attribute name and options ignoring case and order returns the expected results.
@@ -117,6 +189,28 @@ public abstract class ModSpecEntryConstructorTestsBase<T>
     public void Ctor_WithAttributeNameButNull_ShouldThrow() => Assert.ThrowsExactly<ArgumentNullException>(
         () => Create(null!, [], []),
         "Expected a null attribute name to throw an exception.");
+
+    /// <summary>
+    /// Verifies that calling the constructor with attributes that each have different options returns the expected results.
+    /// </summary>
+    [TestMethod]
+    public void Ctor_WithAttributesAndEachWithDifferentOptions_ReturnsExpectedResults()
+    {
+        // Arrange.
+        const string name = "givenName";
+        var a0 = new AttrvalSpec(name, ["lang-en"], "Sonia", false);
+        var a1 = new AttrvalSpec(name, ["lang-en-in"], "Soniya", false);
+
+        // Act.
+        var actual = Create(name, [], [a0, a1]);
+
+        // Assert.
+        Assert.AreEqual(name, actual.Name, StringComparer.Ordinal);
+        Assert.IsEmpty(actual.Options);
+        Assert.HasCount(2, actual.Attributes);
+        Assert.AreSame(a0, actual.Attributes[0]);
+        Assert.AreSame(a1, actual.Attributes[1]);
+    }
 
     /// <summary>
     /// Verifies that calling the constructor with a lazily evaluated sequence of attributes returns the expected results.

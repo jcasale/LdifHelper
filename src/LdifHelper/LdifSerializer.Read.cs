@@ -758,11 +758,6 @@ public static partial class LdifSerializer
                         throw new LdifSyntaxException("A change-modify record contains an attrval-spec with a different attribute name than the mod-spec.", lineReader.StartLineNumber, lineReader.EndLineNumber);
                     }
 
-                    if (!StringMultisetComparer.OrdinalIgnoreCase.Equals(modSpecOptions, options))
-                    {
-                        throw new LdifSyntaxException("A change-modify record contains an attrval-spec with different options than the mod-spec.", lineReader.StartLineNumber, lineReader.EndLineNumber);
-                    }
-
                     attributes.Add(CreateAttrvalSpec(kind, name, options, stringValue, bytesValue));
 
                     options.Clear();

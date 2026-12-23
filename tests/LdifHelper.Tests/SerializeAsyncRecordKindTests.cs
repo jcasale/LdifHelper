@@ -122,6 +122,24 @@ public class SerializeAsyncRecordKindTests
     }
 
     /// <summary>
+    /// Verifies that serializing a mod-spec with attributes that have different options writes each attribute with its options.
+    /// </summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [TestMethod]
+    public async Task SerializeAsync_WithModSpecAndAttributesWithDifferentOptions_WritesEachAttributeWithItsOptions()
+    {
+        // Arrange.
+        var expected = Lines("dn: cn=a", "changetype: modify", "add: givenName", "givenName;lang-en: Sonia", "givenName;lang-en-in: Soniya", "-");
+        var record = new ChangeModifyRecord("cn=a", [], [new ModSpecAddEntry("givenName", [], [new("givenName", ["lang-en"], "Sonia", false), new("givenName", ["lang-en-in"], "Soniya", false)])]);
+
+        // Act.
+        var actual = await SerializeAsync(record);
+
+        // Assert.
+        Assert.AreEqual(expected, actual, StringComparer.Ordinal);
+    }
+
+    /// <summary>
     /// Verifies that serializing a mod-spec with a long value folds the value and keeps the separator on its own line.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>

@@ -161,11 +161,11 @@ public class ChangeModifyTests
 
     /// <summary>
     /// Verifies that calling <see cref="LdifSerializer.DeserializeAsyncEnumerable(TextReader, CancellationToken)"/>
-    /// with an attrval spec whose options are mismatched throws an exception.
+    /// with an attrval spec whose options are mismatched returns the expected results.
     /// </summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [TestMethod]
-    public async Task DeserializeAsyncEnumerable_WithAttrvalSpecMismatchedOptions_ShouldThrow()
+    public async Task DeserializeAsyncEnumerable_WithAttrvalSpecMismatchedOptions_ReturnsExpectedResults()
     {
         // Arrange.
         const string content =
@@ -182,14 +182,28 @@ public class ChangeModifyTests
         using var reader = new StringReader(content);
 
         // Act.
-        var actual = await Assert.ThrowsExactlyAsync<LdifSyntaxException>(
-            async () => await LdifSerializer.DeserializeAsyncEnumerable(reader, TestContext.CancellationToken).ToListAsync(TestContext.CancellationToken),
-            "Expected an attrval-spec with options that differ from the mod-spec to throw an exception.");
+        var actual = await LdifSerializer.DeserializeAsyncEnumerable(reader, TestContext.CancellationToken).ToListAsync(TestContext.CancellationToken);
 
         // Assert.
-        Assert.AreEqual(4, actual.StartLineNumber);
-        Assert.AreEqual(4, actual.EndLineNumber);
-        Assert.AreEqual("Line 4: A change-modify record contains an attrval-spec with different options than the mod-spec.", actual.Message, StringComparer.Ordinal);
+        Assert.HasCount(1, actual);
+
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
+        Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
+        Assert.IsEmpty(record.Controls);
+        Assert.HasCount(1, record.Changes);
+
+        var c0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
+        Assert.AreEqual("description", c0.Name, StringComparer.Ordinal);
+        Assert.HasCount(1, c0.Options);
+        Assert.AreEqual("lang-en", c0.Options[0], StringComparer.Ordinal);
+        Assert.HasCount(1, c0.Attributes);
+
+        var c0A0 = c0.Attributes[0];
+        Assert.AreEqual("description", c0A0.Name, StringComparer.Ordinal);
+        Assert.HasCount(1, c0A0.Options);
+        Assert.AreEqual("lang-fr", c0A0.Options[0], StringComparer.Ordinal);
+        Assert.AreEqual("Ingenieur", c0A0.GetString(), StringComparer.Ordinal);
+        Assert.IsFalse(c0A0.IsUrl);
     }
 
     /// <summary>
@@ -223,6 +237,60 @@ public class ChangeModifyTests
         Assert.AreEqual(4, actual.StartLineNumber);
         Assert.AreEqual(4, actual.EndLineNumber);
         Assert.AreEqual("Line 4: A change-modify record contains an invalid attrval-spec. An attr-type may only contain ALPHA, DIGIT or \"-\" characters after the first initial ALPHA character.", actual.Message, StringComparer.Ordinal);
+    }
+
+    /// <summary>
+    /// Verifies that calling <see cref="LdifSerializer.DeserializeAsyncEnumerable(TextReader, CancellationToken)"/>
+    /// with attrval specs that each have different options returns the expected results.
+    /// </summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [TestMethod]
+    public async Task DeserializeAsyncEnumerable_WithAttrvalSpecsEachWithDifferentOptions_ReturnsExpectedResults()
+    {
+        // Arrange.
+        const string content =
+            """
+            dn: cn=Jane Doe,ou=Sales,dc=domain,dc=com
+            changetype: modify
+            add: givenName
+            givenName;lang-en: Sonia
+            givenName;lang-en-in: Soniya
+            -
+
+
+            """;
+
+        using var reader = new StringReader(content);
+
+        // Act.
+        var actual = await LdifSerializer.DeserializeAsyncEnumerable(reader, TestContext.CancellationToken).ToListAsync(TestContext.CancellationToken);
+
+        // Assert.
+        Assert.HasCount(1, actual);
+
+        var record = Assert.IsInstanceOfType<ChangeModifyRecord>(actual[0]);
+        Assert.AreEqual("cn=Jane Doe,ou=Sales,dc=domain,dc=com", record.DistinguishedName, StringComparer.Ordinal);
+        Assert.IsEmpty(record.Controls);
+        Assert.HasCount(1, record.Changes);
+
+        var c0 = Assert.IsInstanceOfType<ModSpecAddEntry>(record.Changes[0]);
+        Assert.AreEqual("givenName", c0.Name, StringComparer.Ordinal);
+        Assert.IsEmpty(c0.Options);
+        Assert.HasCount(2, c0.Attributes);
+
+        var c0A0 = c0.Attributes[0];
+        Assert.AreEqual("givenName", c0A0.Name, StringComparer.Ordinal);
+        Assert.HasCount(1, c0A0.Options);
+        Assert.AreEqual("lang-en", c0A0.Options[0], StringComparer.Ordinal);
+        Assert.AreEqual("Sonia", c0A0.GetString(), StringComparer.Ordinal);
+        Assert.IsFalse(c0A0.IsUrl);
+
+        var c0A1 = c0.Attributes[1];
+        Assert.AreEqual("givenName", c0A1.Name, StringComparer.Ordinal);
+        Assert.HasCount(1, c0A1.Options);
+        Assert.AreEqual("lang-en-in", c0A1.Options[0], StringComparer.Ordinal);
+        Assert.AreEqual("Soniya", c0A1.GetString(), StringComparer.Ordinal);
+        Assert.IsFalse(c0A1.IsUrl);
     }
 
     /// <summary>

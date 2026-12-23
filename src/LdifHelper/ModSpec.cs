@@ -14,8 +14,8 @@ public abstract record ModSpec : AttributeDescription
     /// </summary>
     /// <param name="name">The attribute name.</param>
     /// <param name="options">A collection of zero or more attribute options.</param>
-    /// <param name="attributes">A collection of zero or more attribute-value specifications, each with the same name and options as the mod-spec.</param>
-    /// <exception cref="ArgumentException">Thrown when <paramref name="name"/> is not a valid attribute name, an option is not valid, an attribute is <see langword="null"/>, or an attribute has a different name or different options than the mod-spec.</exception>
+    /// <param name="attributes">A collection of zero or more attribute-value specifications, each with the same name as the mod-spec.</param>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="name"/> is not a valid attribute name, an option is not valid, an attribute is <see langword="null"/>, or an attribute has a different name than the mod-spec.</exception>
     private protected ModSpec(string name, IEnumerable<string> options, IEnumerable<AttrvalSpec> attributes)
         : base(name, options)
     {
@@ -30,11 +30,6 @@ public abstract record ModSpec : AttributeDescription
             if (!string.Equals(Name, attribute.Name, StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException($"The attribute-value specification \"{attribute.Name}\" has a different name than the mod-spec \"{Name}\".", nameof(attributes));
-            }
-
-            if (!StringMultisetComparer.OrdinalIgnoreCase.Equals(Options, attribute.Options))
-            {
-                throw new ArgumentException($"The attribute-value specification \"{attribute.Name}\" has different options than the mod-spec.", nameof(attributes));
             }
         }
     }
